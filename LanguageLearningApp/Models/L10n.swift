@@ -136,6 +136,12 @@ enum L10n {
         case hearCorrection
         case relevance
         case fluency
+        case pronunciation
+        case sounds
+        case stress
+        case accent
+        case pronunciationNotes
+        case conversationTurn
         case question
         case examMode
         case timeRemaining
@@ -963,20 +969,20 @@ enum L10n {
             "zh": "实时 AI 面试", "hi": "रियल-टाइम AI साक्षात्कार"
         ],
         .realtimeInterviewHint: [
-            "en": "The AI examiner will ask questions out loud. Answer by speaking. After the interview you get a full evaluation report with corrections.",
-            "es": "El examinador IA hará preguntas en voz alta. Responde hablando. Al final recibirás un informe con correcciones.",
-            "fr": "L’examinateur IA pose des questions à voix haute. Répondez en parlant. Vous recevrez un rapport avec corrections.",
-            "de": "Der KI-Prüfer stellt Fragen laut. Antworten Sie sprechend. Danach erhalten Sie einen Bericht mit Korrekturen.",
-            "pt": "O examinador IA fará perguntas em voz alta. Responda falando. No final você recebe um relatório com correções.",
-            "it": "L’esaminatore IA farà domande a voce alta. Rispondi parlando. Alla fine riceverai un report con correzioni.",
-            "cs": "AI zkoušející položí otázky nahlas. Odpovídejte mluvením. Nakonec dostanete zprávu s opravami.",
-            "fi": "AI-tutkija kysyy ääneen. Vastaa puhumalla. Lopuksi saat arviointiraportin korjauksineen.",
-            "ja": "AI面接官が声で質問します。声で答えてください。終了後に添削付き評価レポートが出ます。",
-            "ko": "AI 면접관이 소리로 질문합니다. 말로 답하세요. 끝나면 교정 포함 평가 보고서가 제공됩니다.",
-            "ar": "سيسأل الممتحن الذكي بصوت عالٍ. أجب بالتحدث. ستحصل على تقرير مع التصحيحات.",
-            "ur": "AI امتحان لینے والا زور سے سوال پوچھے گا۔ بول کر جواب دیں۔ آخر میں تصحیح کے ساتھ رپورٹ ملے گی۔",
-            "zh": "AI 考官会出声提问。请口头作答。结束后会给出带批改的评估报告。",
-            "hi": "AI परीक्षक ज़ोर से प्रश्न पूछेगा। बोलकर उत्तर दें। अंत में सुधार सहित रिपोर्ट मिलेगी।"
+            "en": "Speak freely. The examiner replies to what you say and asks a follow-up. Your report scores pronunciation: sounds, stress, and accent.",
+            "es": "Habla con libertad. El examinador responde a lo que dices y pregunta de nuevo. El informe puntúa la pronunciación: sonidos, acentuación y acento.",
+            "fr": "Parlez librement. L’examinateur répond à ce que vous dites et relance. Le rapport note la prononciation : sons, accentuation et accent.",
+            "de": "Sprechen Sie frei. Der Prüfer geht auf Ihre Antwort ein und fragt nach. Der Bericht bewertet Aussprache: Laute, Betonung und Akzent.",
+            "pt": "Fale livremente. O examinador responde ao que você diz e continua a conversa. O relatório avalia a pronúncia: sons, tonicidade e sotaque.",
+            "it": "Parla liberamente. L’esaminatore risponde a ciò che dici e rilancia. Il rapporto valuta la pronuncia: suoni, accento tonico e accento.",
+            "cs": "Mluvte volně. Zkoušející reaguje na vaši odpověď a ptá se dál. Zpráva hodnotí výslovnost: hlásky, přízvuk a akcent.",
+            "fi": "Puhu vapaasti. Tutkija vastaa siihen, mitä sanot, ja kysyy jatkoa. Raportti arvioi ääntämisen: äänteet, painon ja aksentin.",
+            "ja": "自由に話してください。面接官はあなたの答えに返事をして、さらに質問します。レポートでは発音（音・強勢・なまり）を採点します。",
+            "ko": "자유롭게 말하세요. 면접관이 답변에 반응하고 이어서 질문합니다. 보고서에서 발음(소리, 강세, 억양)을 채점합니다.",
+            "ar": "تحدث بحرية. يرد الممتحن على كلامك ثم يسأل سؤالاً تابعاً. يقيّم التقرير النطق: الأصوات والنبر واللكنة.",
+            "ur": "آزادانہ بولیں۔ ممتحن آپ کے جواب کا ردِعمل دے گا اور آگے پوچھے گا۔ رپورٹ تلفظ جانچتی ہے: آوازیں، زور، اور لہجہ۔",
+            "zh": "请自由作答。考官会接你的话并追问。报告会给出发音分数：音素、重音和口音。",
+            "hi": "खुलकर बोलें। परीक्षक आपके उत्तर पर जवाब देगा और आगे पूछेगा। रिपोर्ट उच्चारण जाँचती है: ध्वनियाँ, बलाघात और लहजा।"
         ],
         .startRealtimeInterview: [
             "en": "Start realtime interview", "es": "Empezar entrevista en tiempo real", "fr": "Démarrer l’entretien en direct",
@@ -1084,6 +1090,43 @@ enum L10n {
             "pt": "Fluência", "it": "Fluenza", "cs": "Plynulost", "fi": "Sujuvuus",
             "ja": "流暢さ", "ko": "유창성", "ar": "الطلاقة", "ur": " روانی",
             "zh": "流利度", "hi": "धाराप्रवाहता"
+        ],
+        .pronunciation: [
+            "en": "Pronunciation", "es": "Pronunciación", "fr": "Prononciation", "de": "Aussprache",
+            "pt": "Pronúncia", "it": "Pronuncia", "cs": "Výslovnost", "fi": "Ääntäminen",
+            "ja": "発音", "ko": "발음", "ar": "النطق", "ur": "تلفظ",
+            "zh": "发音", "hi": "उच्चारण"
+        ],
+        .sounds: [
+            "en": "Sounds", "es": "Sonidos", "fr": "Sons", "de": "Laute",
+            "pt": "Sons", "it": "Suoni", "cs": "Hlásky", "fi": "Äänteet",
+            "ja": "音", "ko": "소리", "ar": "الأصوات", "ur": "آوازیں",
+            "zh": "音素", "hi": "ध्वनियाँ"
+        ],
+        .stress: [
+            "en": "Stress", "es": "Acentuación", "fr": "Accentuation", "de": "Betonung",
+            "pt": "Tonicidade", "it": "Accento tonico", "cs": "Přízvuk", "fi": "Paino",
+            "ja": "強勢", "ko": "강세", "ar": "النبر", "ur": "زور",
+            "zh": "重音", "hi": "बलाघात"
+        ],
+        .accent: [
+            "en": "Accent", "es": "Acento", "fr": "Accent", "de": "Akzent",
+            "pt": "Sotaque", "it": "Accento", "cs": "Akcent", "fi": "Aksentti",
+            "ja": "なまり", "ko": "억양", "ar": "اللكنة", "ur": "لہجہ",
+            "zh": "口音", "hi": "लहजा"
+        ],
+        .pronunciationNotes: [
+            "en": "Pronunciation breakdown", "es": "Detalle de pronunciación", "fr": "Détail de prononciation",
+            "de": "Aussprache im Detail", "pt": "Detalhe da pronúncia", "it": "Dettaglio della pronuncia",
+            "cs": "Rozbor výslovnosti", "fi": "Ääntämisen erittely", "ja": "発音の内訳",
+            "ko": "발음 분석", "ar": "تفصيل النطق", "ur": "تلفظ کی تفصیل",
+            "zh": "发音细项", "hi": "उच्चारण का विवरण"
+        ],
+        .conversationTurn: [
+            "en": "Turn", "es": "Turno", "fr": "Tour", "de": "Runde",
+            "pt": "Turno", "it": "Turno", "cs": "Tah", "fi": "Vuoro",
+            "ja": "ターン", "ko": "차례", "ar": "دورة", "ur": "باری",
+            "zh": "回合", "hi": "बारी"
         ],
         .question: [
             "en": "Question", "es": "Pregunta", "fr": "Question", "de": "Frage",

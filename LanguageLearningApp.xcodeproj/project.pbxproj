@@ -23,6 +23,8 @@
 		AA0000000000000000000036 /* SpeechPracticeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000035 /* SpeechPracticeEngine.swift */; };
 		AA0000000000000000000038 /* GrammarCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000037 /* GrammarCoach.swift */; };
 		AA0000000000000000000052 /* InterviewEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000051 /* InterviewEvaluator.swift */; };
+		AA0000000000000000000082 /* PronunciationScorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000081 /* PronunciationScorer.swift */; };
+		AA0000000000000000000084 /* ConversationCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000083 /* ConversationCoach.swift */; };
 		AA0000000000000000000054 /* StudyPDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000053 /* StudyPDFExporter.swift */; };
 		AA0000000000000000000056 /* StudyMaterialsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000055 /* StudyMaterialsView.swift */; };
 		AA0000000000000000000058 /* ExamModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000057 /* ExamModels.swift */; };
@@ -64,6 +66,8 @@
 		AA0000000000000000000035 /* SpeechPracticeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechPracticeEngine.swift; sourceTree = "<group>"; };
 		AA0000000000000000000037 /* GrammarCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrammarCoach.swift; sourceTree = "<group>"; };
 		AA0000000000000000000051 /* InterviewEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewEvaluator.swift; sourceTree = "<group>"; };
+		AA0000000000000000000081 /* PronunciationScorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationScorer.swift; sourceTree = "<group>"; };
+		AA0000000000000000000083 /* ConversationCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationCoach.swift; sourceTree = "<group>"; };
 		AA0000000000000000000053 /* StudyPDFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyPDFExporter.swift; sourceTree = "<group>"; };
 		AA0000000000000000000055 /* StudyMaterialsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyMaterialsView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000057 /* ExamModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamModels.swift; sourceTree = "<group>"; };
@@ -150,6 +154,8 @@
 				AA0000000000000000000035 /* SpeechPracticeEngine.swift */,
 				AA0000000000000000000037 /* GrammarCoach.swift */,
 				AA0000000000000000000051 /* InterviewEvaluator.swift */,
+				AA0000000000000000000081 /* PronunciationScorer.swift */,
+				AA0000000000000000000083 /* ConversationCoach.swift */,
 				AA0000000000000000000053 /* StudyPDFExporter.swift */,
 				AA0000000000000000000065 /* CustomPlanEngine.swift */,
 			);
@@ -276,6 +282,8 @@
 				AA0000000000000000000036 /* SpeechPracticeEngine.swift in Sources */,
 				AA0000000000000000000038 /* GrammarCoach.swift in Sources */,
 				AA0000000000000000000052 /* InterviewEvaluator.swift in Sources */,
+				AA0000000000000000000082 /* PronunciationScorer.swift in Sources */,
+				AA0000000000000000000084 /* ConversationCoach.swift in Sources */,
 				AA0000000000000000000054 /* StudyPDFExporter.swift in Sources */,
 				AA000000000000000000003A /* RootView.swift in Sources */,
 				AA0000000000000000000070 /* LaunchView.swift in Sources */,

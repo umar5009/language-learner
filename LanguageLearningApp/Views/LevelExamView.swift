@@ -284,7 +284,8 @@ struct LevelExamView: View {
             modelAnswer: item.modelAnswer,
             courseId: languageId,
             level: exam.level,
-            grammarTitle: nil
+            grammarTitle: nil,
+            pronunciationSample: speech.lastSample
         )
         speakingScores.append(turn.overall)
         if speakingIndex + 1 < exam.speaking.count {

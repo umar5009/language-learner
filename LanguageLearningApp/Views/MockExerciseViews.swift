@@ -149,6 +149,13 @@ struct SpeakingExerciseView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("\(profile.text(.score)): \(turn.overall)%").font(.title2.bold())
                         Text(turn.feedback).font(.subheadline)
+                        if let pronunciation = turn.pronunciation {
+                            Text("\(profile.text(.pronunciation)): \(profile.text(.sounds)) \(pronunciation.sounds)% · \(profile.text(.stress)) \(pronunciation.stress)% · \(profile.text(.accent)) \(pronunciation.accent)%")
+                                .font(.caption.monospacedDigit())
+                            ForEach(Array(pronunciation.notes.enumerated()), id: \.offset) { _, note in
+                                Text("• \(note)").font(.caption)
+                            }
+                        }
                         Text(profile.text(.yourSpeech)).font(.caption.bold())
                         Text(turn.userAnswer)
                         Text(profile.text(.corrections)).font(.caption.bold())
@@ -266,7 +273,8 @@ struct SpeakingExerciseView: View {
             modelAnswer: exercise.modelAnswer,
             courseId: languageId,
             level: level,
-            grammarTitle: nil
+            grammarTitle: nil,
+            pronunciationSample: speech.lastSample
         )
         phase = 3
     }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Realtime AI speaking interview: examiner speaks → user answers aloud → AI evaluates report.
+/// Spoken conversation: the examiner replies to the learner, then scores sounds, stress, and accent.
 struct SpeakingPracticeView: View {
     let languageId: String
     let week: CourseWeek
@@ -21,13 +21,17 @@ struct SpeakingPracticeView: View {
     }
 
     @State private var phase: Phase = .intro
-    @State private var index = 0
     @State private var turns: [InterviewTurnResult] = []
     @State private var report: InterviewReport?
     @State private var permissionDenied = false
     @State private var levelJustPassed = false
     @State private var saved = false
     @State private var liveTranscript = ""
+    @State private var session: ConversationCoach.Session?
+    @State private var examinerLine = ""
+    @State private var modelForCurrentTurn = ""
+    @State private var anchorForCurrentTurn: String?
+    @State private var history: [SpokenLine] = []
 
     private var prompts: [SpeakingInterviewPrompt] {
         week.interviewPrompts
@@ -79,7 +83,7 @@ struct SpeakingPracticeView: View {
                     .clipShape(Capsule())
                 Spacer()
                 if phase != .intro {
-                    Text("\(profile.text(.question)) \(min(index + 1, prompts.count))/\(prompts.count)")
+                    Text("\(profile.text(.conversationTurn)) \(turns.count + 1)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -116,11 +120,24 @@ struct SpeakingPracticeView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
             } else {
+                if !history.isEmpty {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ForEach(history.suffix(4)) { line in
+                                Text(line.text)
+                                    .font(.caption)
+                                    .foregroundStyle(line.fromExaminer ? Color.accentColor : .primary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        }
+                    }
+                    .frame(maxHeight: 110)
+                }
                 VStack(alignment: .leading, spacing: 10) {
                     Label(profile.text(.aiTutorPrompt), systemImage: "person.wave.2.fill")
                         .font(.caption.bold())
                         .foregroundStyle(.secondary)
-                    Text(currentQuestionText)
+                    Text(examinerLine)
                         .font(.title3.bold())
                 }
                 .padding()
@@ -175,7 +192,7 @@ struct SpeakingPracticeView: View {
         case .intro: return profile.text(.endOfWeekInterview)
         case .aiAsking: return profile.text(.aiAsking)
         case .userSpeaking: return profile.text(.yourTurnToSpeak)
-        case .bridging: return profile.text(.aiEvaluating)
+        case .bridging: return profile.text(.aiSpeaking)
         case .report: return profile.text(.evaluationReport)
         }
     }
@@ -189,11 +206,6 @@ struct SpeakingPracticeView: View {
         }
     }
 
-    private var currentQuestionText: String {
-        guard index < prompts.count else { return "" }
-        return prompts[index].examinerQuestion
-    }
-
     private func beginInterview() async {
         let ok = await speech.requestPermissions()
         guard ok else {
@@ -201,25 +213,33 @@ struct SpeakingPracticeView: View {
             return
         }
         turns = []
-        index = 0
-        phase = .aiAsking
-        let intro = InterviewEvaluator.introPhrase(courseId: languageId, level: week.level)
-        voice.speak(intro, courseId: languageId) {
-            askCurrentQuestion()
-        }
+        history = []
+        liveTranscript = ""
+        var coach = ConversationCoach.Session(
+            courseId: languageId,
+            level: week.level,
+            weekTitle: week.title,
+            prompts: prompts,
+            vocabulary: week.vocabulary
+        )
+        let opening = coach.opening()
+        session = coach
+        speakExaminer(opening, listenAfter: true)
     }
 
-    private func askCurrentQuestion() {
-        guard index < prompts.count else {
-            finalizeReport()
-            return
-        }
+    private func speakExaminer(_ move: ConversationCoach.Move, listenAfter: Bool) {
+        examinerLine = move.utterance
+        modelForCurrentTurn = move.modelAnswer
+        anchorForCurrentTurn = move.anchor
         phase = .aiAsking
         liveTranscript = ""
         speech.transcript = ""
-        let question = prompts[index].examinerQuestion
-        voice.speak(question, courseId: languageId) {
-            Task { await startListeningForAnswer() }
+        voice.speak(move.utterance, courseId: languageId) {
+            if listenAfter, !move.endsConversation {
+                Task { await startListeningForAnswer() }
+            } else {
+                finalizeReport()
+            }
         }
     }
 
@@ -235,29 +255,31 @@ struct SpeakingPracticeView: View {
 
     private func finishUserAnswer() async {
         speech.stop()
-        let prompt = prompts[index]
         let answer = speech.transcript
+        let sample = speech.lastSample
         let turn = InterviewEvaluator.evaluateTurn(
-            question: prompt.examinerQuestion,
+            question: examinerLine,
             userAnswer: answer,
-            modelAnswer: prompt.modelAnswer,
+            modelAnswer: modelForCurrentTurn,
             courseId: languageId,
             level: week.level,
-            grammarTitle: week.grammar.title
+            grammarTitle: week.grammar.title,
+            pronunciationSample: sample,
+            conversationAnchor: anchorForCurrentTurn,
+            freeConversation: true
         )
         turns.append(turn)
+        history.append(SpokenLine(fromExaminer: true, text: examinerLine))
+        history.append(SpokenLine(fromExaminer: false, text: answer.isEmpty ? profile.text(.speakNow) : answer))
 
-        let isLast = index + 1 >= prompts.count
-        phase = .bridging
-        let bridge = InterviewEvaluator.bridgePhrase(courseId: languageId, isLast: isLast)
-        voice.speak(bridge, courseId: languageId) {
-            if isLast {
-                finalizeReport()
-            } else {
-                index += 1
-                askCurrentQuestion()
-            }
+        guard var coach = session else {
+            finalizeReport()
+            return
         }
+        let move = coach.reply(to: answer)
+        session = coach
+        phase = .bridging
+        speakExaminer(move, listenAfter: true)
     }
 
     private func finalizeReport() {
@@ -307,6 +329,7 @@ struct SpeakingPracticeView: View {
                 }
 
                 criteriaGrid(report)
+                pronunciationSection(report)
 
                 if !report.strengths.isEmpty {
                     sectionTitle(profile.text(.strengths))
@@ -359,6 +382,21 @@ struct SpeakingPracticeView: View {
             metric(profile.text(.fluency), report.fluencyAvg)
             metric(profile.text(.grammar), report.grammarAvg)
             metric(profile.text(.vocabulary), report.vocabularyAvg)
+            if let pronunciation = report.pronunciationAvg {
+                metric(profile.text(.pronunciation), pronunciation)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func pronunciationSection(_ report: InterviewReport) -> some View {
+        if let sounds = report.soundsAvg, let stress = report.stressAvg, let accent = report.accentAvg {
+            sectionTitle(profile.text(.pronunciationNotes))
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                metric(profile.text(.sounds), sounds)
+                metric(profile.text(.stress), stress)
+                metric(profile.text(.accent), accent)
+            }
         }
     }
 
@@ -388,6 +426,15 @@ struct SpeakingPracticeView: View {
             Text(profile.text(.yourSpeech)).font(.caption.bold())
             Text(turn.userAnswer).font(.body)
             Text(turn.feedback).font(.caption).foregroundStyle(.secondary)
+
+            if let pronunciation = turn.pronunciation {
+                Text(profile.text(.pronunciation)).font(.caption.bold())
+                Text("\(profile.text(.sounds)) \(pronunciation.sounds)%  ·  \(profile.text(.stress)) \(pronunciation.stress)%  ·  \(profile.text(.accent)) \(pronunciation.accent)%")
+                    .font(.caption.monospacedDigit())
+                ForEach(Array(pronunciation.notes.enumerated()), id: \.offset) { _, note in
+                    Text("• \(note)").font(.caption)
+                }
+            }
 
             if !turn.corrections.isEmpty {
                 Text(profile.text(.corrections)).font(.caption.bold())
@@ -451,12 +498,22 @@ struct SpeakingPracticeView: View {
     private func restartInterview() {
         voice.stop()
         speech.stop()
-        index = 0
         turns = []
         report = nil
         saved = false
         levelJustPassed = false
         liveTranscript = ""
+        session = nil
+        examinerLine = ""
+        modelForCurrentTurn = ""
+        anchorForCurrentTurn = nil
+        history = []
         phase = .intro
     }
+}
+
+private struct SpokenLine: Identifiable {
+    let id = UUID()
+    let fromExaminer: Bool
+    let text: String
 }

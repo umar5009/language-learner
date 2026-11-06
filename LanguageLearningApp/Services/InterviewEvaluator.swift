@@ -10,6 +10,7 @@ struct InterviewTurnResult: Identifiable {
     let grammar: Int
     let vocabulary: Int
     let overall: Int
+    let pronunciation: PronunciationFeedback?
     let corrections: [GrammarIssue]
     let improvedAnswer: String
     let feedback: String
@@ -23,6 +24,10 @@ struct InterviewReport {
     let grammarAvg: Int
     let vocabularyAvg: Int
     let relevanceAvg: Int
+    let pronunciationAvg: Int?
+    let soundsAvg: Int?
+    let stressAvg: Int?
+    let accentAvg: Int?
     let strengths: [String]
     let improvements: [String]
     let passed: Bool
@@ -40,12 +45,17 @@ enum InterviewEvaluator {
         modelAnswer: String,
         courseId: String,
         level: String,
-        grammarTitle: String?
+        grammarTitle: String?,
+        pronunciationSample: SpeechSample? = nil,
+        conversationAnchor: String? = nil,
+        freeConversation: Bool = false
     ) -> InterviewTurnResult {
         let lang = GrammarCoach.languageCode(forCourseId: courseId)
         let trimmed = userAnswer.trimmingCharacters(in: .whitespacesAndNewlines)
 
-        let relevance = relevanceScore(answer: trimmed, model: modelAnswer, question: question)
+        let relevance = freeConversation
+            ? conversationRelevance(answer: trimmed, question: question, model: modelAnswer, anchor: conversationAnchor)
+            : relevanceScore(answer: trimmed, model: modelAnswer, question: question)
         let fluency = fluencyScore(answer: trimmed, level: level)
         let grammarReport = GrammarCoach.analyze(
             text: trimmed,
@@ -57,16 +67,38 @@ enum InterviewEvaluator {
         let grammarIssues = grammarReport.issues.filter { $0.kind != .style || $0.suggestion != nil || !$0.message.contains("focuses on") }
         let grammarScore = max(0, min(100, grammarReport.scorePercent + (grammarReport.issues.count - grammarIssues.count) * 4))
         let vocabulary = vocabularyScore(answer: trimmed, model: modelAnswer)
+        let pronunciation = pronunciationSample.flatMap {
+            PronunciationScorer.score(sample: $0, languageCode: lang)
+        }
 
-        let overall = Int((
-            Double(relevance) * 0.30 +
-            Double(fluency) * 0.25 +
-            Double(grammarScore) * 0.25 +
-            Double(vocabulary) * 0.20
-        ).rounded())
+        let overall: Int
+        if let pronunciation {
+            overall = Int((
+                Double(relevance) * 0.22 +
+                Double(fluency) * 0.18 +
+                Double(grammarScore) * 0.20 +
+                Double(vocabulary) * 0.15 +
+                Double(pronunciation.overall) * 0.25
+            ).rounded())
+        } else {
+            overall = Int((
+                Double(relevance) * 0.30 +
+                Double(fluency) * 0.25 +
+                Double(grammarScore) * 0.25 +
+                Double(vocabulary) * 0.20
+            ).rounded())
+        }
 
         let improved: String
-        if !modelAnswer.isEmpty, relevance < 75 {
+        if freeConversation {
+            if !grammarReport.correctedText.isEmpty {
+                improved = grammarReport.correctedText
+            } else if !trimmed.isEmpty {
+                improved = trimmed
+            } else {
+                improved = modelAnswer
+            }
+        } else if !modelAnswer.isEmpty, relevance < 75 {
             improved = modelAnswer
         } else if !grammarReport.correctedText.isEmpty {
             improved = grammarReport.correctedText
@@ -75,13 +107,19 @@ enum InterviewEvaluator {
         }
 
         var corrections = grammarIssues
-        if relevance < 60 {
+        if !freeConversation, relevance < 60 {
             corrections.insert(GrammarIssue(
                 kind: .grammar,
                 message: "Answer was only partly related to the question.",
                 suggestion: modelAnswer
             ), at: 0)
-        } else if SpeechPracticeEngine.similarity(trimmed, modelAnswer) < 55, !modelAnswer.isEmpty {
+        } else if freeConversation, relevance < 40, !modelAnswer.isEmpty {
+            corrections.insert(GrammarIssue(
+                kind: .style,
+                message: "Add a fuller answer that stays on this point.",
+                suggestion: modelAnswer
+            ), at: 0)
+        } else if !freeConversation, SpeechPracticeEngine.similarity(trimmed, modelAnswer) < 55, !modelAnswer.isEmpty {
             corrections.append(GrammarIssue(
                 kind: .style,
                 message: "Try a clearer, more complete answer for this level.",
@@ -89,12 +127,15 @@ enum InterviewEvaluator {
             ))
         }
 
-        let feedback: String
+        var feedback: String
         switch overall {
         case 85...: feedback = "Strong response — clear and appropriate for \(level)."
         case 70..<85: feedback = "Good response. A few corrections will make it sound more natural."
         case 50..<70: feedback = "Understandable, but expand your answer and fix key errors."
         default: feedback = "Try answering in fuller sentences that directly address the question."
+        }
+        if let pronunciation, pronunciation.overall < 70 {
+            feedback += " Pronunciation: focus on \(pronunciation.weakestLabel)."
         }
 
         return InterviewTurnResult(
@@ -106,6 +147,7 @@ enum InterviewEvaluator {
             grammar: grammarScore,
             vocabulary: vocabulary,
             overall: overall,
+            pronunciation: pronunciation,
             corrections: corrections,
             improvedAnswer: improved,
             feedback: feedback
@@ -122,6 +164,10 @@ enum InterviewEvaluator {
                 grammarAvg: 0,
                 vocabularyAvg: 0,
                 relevanceAvg: 0,
+                pronunciationAvg: nil,
+                soundsAvg: nil,
+                stressAvg: nil,
+                accentAvg: nil,
                 strengths: [],
                 improvements: ["Complete the interview by speaking your answers."],
                 passed: false
@@ -137,6 +183,16 @@ enum InterviewEvaluator {
         let grammar = avg(\.grammar)
         let vocabulary = avg(\.vocabulary)
         let relevance = avg(\.relevance)
+        let pronunciationTurns = turns.compactMap(\.pronunciation)
+        func avgPronunciation(_ keyPath: KeyPath<PronunciationFeedback, Int>) -> Int? {
+            guard !pronunciationTurns.isEmpty else { return nil }
+            let total = pronunciationTurns.map { $0[keyPath: keyPath] }.reduce(0, +)
+            return Int((Double(total) / Double(pronunciationTurns.count)).rounded())
+        }
+        let pronunciation = avgPronunciation(\.overall)
+        let sounds = avgPronunciation(\.sounds)
+        let stress = avgPronunciation(\.stress)
+        let accent = avgPronunciation(\.accent)
 
         var strengths: [String] = []
         var improvements: [String] = []
@@ -148,6 +204,10 @@ enum InterviewEvaluator {
         else { improvements.append("Reuse week vocabulary more naturally") }
         if relevance >= 75 { strengths.append("Task relevance") }
         else { improvements.append("Answer the examiner question more directly") }
+        if let pronunciation {
+            if pronunciation >= 75 { strengths.append("Pronunciation: sounds, stress, and accent") }
+            else { improvements.append("Practice the sounds, stress, or accent noted below") }
+        }
 
         return InterviewReport(
             level: level,
@@ -157,6 +217,10 @@ enum InterviewEvaluator {
             grammarAvg: grammar,
             vocabularyAvg: vocabulary,
             relevanceAvg: relevance,
+            pronunciationAvg: pronunciation,
+            soundsAvg: sounds,
+            stressAvg: stress,
+            accentAvg: accent,
             strengths: strengths,
             improvements: improvements,
             passed: overall >= ProgressStore.passThreshold
@@ -201,6 +265,30 @@ enum InterviewEvaluator {
         case "ko": return "안녕하세요. 이것은 \(level) 말하기 면접입니다. 질문 후에 소리 내어 답하세요."
         default: return "Hello. This is your \(level) speaking interview. Answer out loud after each question."
         }
+    }
+
+    private static func conversationRelevance(answer: String, question: String, model: String, anchor: String?) -> Int {
+        guard !answer.isEmpty else { return 0 }
+        let words = normalizeWords(answer)
+        var score = 25
+        if words.count >= 3 { score += 20 }
+        if words.count >= 6 { score += 15 }
+        if words.count >= 10 { score += 10 }
+        let questionWords = Set(normalizeWords(question))
+        if !questionWords.isEmpty {
+            let overlap = Double(Set(words).intersection(questionWords).count) / Double(questionWords.count)
+            score += Int((overlap * 20).rounded())
+        }
+        if let anchor, !anchor.isEmpty {
+            let key = anchor.lowercased()
+            if answer.lowercased().contains(key) || words.contains(where: { key.contains($0) || $0.contains(key) }) {
+                score += 25
+            } else if words.count >= 5 {
+                score += 12
+            }
+        }
+        score += Int((Double(SpeechPracticeEngine.similarity(answer, model)) * 0.15).rounded())
+        return max(0, min(100, score))
     }
 
     private static func relevanceScore(answer: String, model: String, question: String) -> Int {

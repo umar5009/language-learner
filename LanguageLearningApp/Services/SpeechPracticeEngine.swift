@@ -2,6 +2,23 @@ import Foundation
 import Speech
 import AVFoundation
 
+/// One recognized word or phrase, with the acoustic cues used for pronunciation.
+struct RecognizedSegment: Equatable {
+    var text: String
+    var confidence: Float
+    var timestamp: TimeInterval
+    var duration: TimeInterval
+    var alternatives: [String]
+}
+
+/// Transcript plus timing, confidence, and competing hypotheses from the recognizer.
+struct SpeechSample: Equatable {
+    var transcript: String
+    var segments: [RecognizedSegment]
+
+    static let empty = SpeechSample(transcript: "", segments: [])
+}
+
 /// On-device speech recognition for speaking exams.
 @MainActor
 final class SpeechPracticeEngine: ObservableObject {
@@ -9,11 +26,15 @@ final class SpeechPracticeEngine: ObservableObject {
     @Published var isRecording = false
     @Published var authorizationError: String?
     @Published var accuracyPercent: Int?
+    /// Frozen when recording stops, including confidence and timing for each heard word.
+    @Published private(set) var lastSample: SpeechSample = .empty
 
     private var recognizer: SFSpeechRecognizer?
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
     private let audioEngine = AVAudioEngine()
+    private var pendingSample: SpeechSample = .empty
+    private var captureGeneration = 0
 
     func configure(courseId: String) {
         let locale = VoiceCoach.shared.speechLocale(forCourseId: courseId)
@@ -73,12 +94,18 @@ final class SpeechPracticeEngine: ObservableObject {
         try audioEngine.start()
         isRecording = true
         transcript = ""
+        pendingSample = .empty
+        lastSample = .empty
+        captureGeneration += 1
+        let generation = captureGeneration
 
         task = recognizer.recognitionTask(with: request) { [weak self] result, error in
             Task { @MainActor in
-                guard let self else { return }
+                guard let self, generation == self.captureGeneration else { return }
                 if let result {
-                    self.transcript = result.bestTranscription.formattedString
+                    let sample = self.capture(result.bestTranscription)
+                    self.pendingSample = sample
+                    self.transcript = sample.transcript
                 }
                 if error != nil {
                     self.stopRecordingEngine()
@@ -91,13 +118,33 @@ final class SpeechPracticeEngine: ObservableObject {
         }
     }
 
-    /// Ends capture but keeps the latest transcript.
+    /// Ends capture but keeps the latest transcript and acoustic segments.
     func stop() {
+        if pendingSample.transcript.isEmpty, !transcript.isEmpty {
+            pendingSample.transcript = transcript
+        }
+        lastSample = pendingSample
+        captureGeneration += 1
         stopRecordingEngine()
         task?.cancel()
         task = nil
         request = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    private func capture(_ transcription: SFTranscription) -> SpeechSample {
+        SpeechSample(
+            transcript: transcription.formattedString,
+            segments: transcription.segments.map { segment in
+                RecognizedSegment(
+                    text: segment.substring,
+                    confidence: segment.confidence,
+                    timestamp: segment.timestamp,
+                    duration: segment.duration,
+                    alternatives: Array(segment.alternativeSubstrings.prefix(3))
+                )
+            }
+        )
     }
 
     private func stopRecordingEngine() {
