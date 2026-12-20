@@ -16,6 +16,7 @@ final class GameStore: ObservableObject {
     @Published private(set) var streak: Int = 0
     @Published private(set) var completedLessons: Set<String> = []
     @Published private(set) var lessonStars: [String: Int] = [:]
+    @Published private(set) var lessonScores: [String: String] = [:]
     @Published private(set) var lastPracticeDay: String = ""
     @Published private(set) var dailyLessonDone = false
     @Published private(set) var dailySpeakCount = 0
@@ -28,6 +29,7 @@ final class GameStore: ObservableObject {
     private let streakKey = "game.streak.v1"
     private let lessonsKey = "game.lessons.v1"
     private let starsKey = "game.stars.v1"
+    private let scoresKey = "game.scores.v1"
     private let lastDayKey = "game.lastDay.v1"
     private let heartsDayKey = "game.heartsDay.v1"
     private let dailyLessonKey = "game.dailyLesson.v1"
@@ -42,11 +44,18 @@ final class GameStore: ObservableObject {
         gems = defaults.object(forKey: gemsKey) as? Int ?? 20
         hearts = defaults.object(forKey: heartsKey) as? Int ?? Self.maxHearts
         streak = defaults.integer(forKey: streakKey)
-        if let saved = defaults.array(forKey: lessonsKey) as? [String] {
-            completedLessons = Set(saved)
+        if let saved = defaults.array(forKey: lessonsKey) {
+            completedLessons = Set(saved.compactMap { $0 as? String })
         }
-        if let saved = defaults.dictionary(forKey: starsKey) as? [String: Int] {
-            lessonStars = saved
+        if let saved = defaults.dictionary(forKey: starsKey) {
+            lessonStars = saved.compactMapValues { value in
+                if let number = value as? Int { return number }
+                if let number = value as? NSNumber { return number.intValue }
+                return nil
+            }
+        }
+        if let saved = defaults.dictionary(forKey: scoresKey) {
+            lessonScores = saved.compactMapValues { $0 as? String }
         }
         lastPracticeDay = defaults.string(forKey: lastDayKey) ?? ""
         refreshDailyState()
@@ -63,6 +72,45 @@ final class GameStore: ObservableObject {
 
     func stars(courseId: String, nodeId: String) -> Int {
         lessonStars[lessonKey(courseId: courseId, nodeId: nodeId)] ?? 0
+    }
+
+    func scoreLabel(courseId: String, nodeId: String) -> String? {
+        lessonScores[lessonKey(courseId: courseId, nodeId: nodeId)]
+    }
+
+    func scorePair(courseId: String, nodeId: String) -> (correct: Int, total: Int)? {
+        guard let label = scoreLabel(courseId: courseId, nodeId: nodeId) else { return nil }
+        let parts = label.split(separator: "/")
+        guard parts.count == 2, let correct = Int(parts[0]), let total = Int(parts[1]) else { return nil }
+        return (correct, total)
+    }
+
+    func hasGoodScore(courseId: String, nodeId: String) -> Bool {
+        guard let pair = scorePair(courseId: courseId, nodeId: nodeId), pair.total > 0 else { return false }
+        if pair.total == 10 { return pair.correct >= 9 }
+        return Double(pair.correct) / Double(pair.total) >= 0.9
+    }
+
+    func recentPercent(courseId: String) -> Int {
+        let prefix = "\(courseId)#"
+        let pairs = lessonScores.compactMap { key, label -> (Int, Int)? in
+            guard key.hasPrefix(prefix) else { return nil }
+            let parts = label.split(separator: "/")
+            guard parts.count == 2, let correct = Int(parts[0]), let total = Int(parts[1]), total > 0 else { return nil }
+            return (correct, total)
+        }
+        guard !pairs.isEmpty else { return 0 }
+        let correct = pairs.reduce(0) { $0 + $1.0 }
+        let total = pairs.reduce(0) { $0 + $1.1 }
+        return Int((Double(correct) / Double(total) * 100).rounded())
+    }
+
+    func unitScoreLabel(courseId: String, nodeIds: [String]) -> String? {
+        let pairs = nodeIds.compactMap { scorePair(courseId: courseId, nodeId: $0) }
+        guard pairs.count == nodeIds.count, !pairs.isEmpty else { return nil }
+        let correct = pairs.reduce(0) { $0 + $1.correct }
+        let total = pairs.reduce(0) { $0 + $1.total }
+        return "\(correct)/\(total)"
     }
 
     func completedCount(courseId: String, nodeIds: [String]) -> Int {
@@ -122,6 +170,10 @@ final class GameStore: ObservableObject {
         let previous = lessonStars[key] ?? 0
         if starCount > previous {
             lessonStars[key] = starCount
+        }
+        let previousScore = scorePair(courseId: courseId, nodeId: nodeId)?.correct ?? -1
+        if correct >= previousScore {
+            lessonScores[key] = "\(correct)/\(total)"
         }
         let firstClear = !completedLessons.contains(key)
         completedLessons.insert(key)
@@ -210,6 +262,7 @@ final class GameStore: ObservableObject {
         defaults.set(streak, forKey: streakKey)
         defaults.set(Array(completedLessons), forKey: lessonsKey)
         defaults.set(lessonStars, forKey: starsKey)
+        defaults.set(lessonScores, forKey: scoresKey)
         defaults.set(lastPracticeDay, forKey: lastDayKey)
         defaults.set(dailyLessonDone, forKey: dailyLessonKey)
         defaults.set(dailySpeakCount, forKey: dailySpeakKey)

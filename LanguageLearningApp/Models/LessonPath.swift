@@ -104,21 +104,55 @@ enum LessonPathBuilder {
         course.weeks.first { $0.week == node.weekNumber }
     }
 
-    static func drills(for node: LessonNode, week: CourseWeek, course: LanguageCourse) -> [DrillItem] {
+    static func isBeginnerLevel(week: CourseWeek, unitIndex: Int) -> Bool {
+        unitIndex <= 1 || week.week == 1 || ExamScoreMapper.cefrBase(from: week.level) == "A1" && week.week <= 2
+    }
+
+    static func drills(for node: LessonNode, week: CourseWeek, course: LanguageCourse, recentPercent: Int = 0) -> [DrillItem] {
         let lang = GrammarCoach.languageCode(forCourseId: course.id)
         let pack = LevelExerciseBank.pack(for: course, week: week)
         switch node.kind {
         case .words:
-            return wordDrills(week: week, lang: lang, pack: pack)
+            return wordDrills(week: week, lang: lang, pack: pack, unitIndex: node.unitIndex, recentPercent: recentPercent)
         case .phrases:
-            return phraseDrills(week: week, lang: lang, pack: pack)
+            return phraseDrills(week: week, lang: lang, pack: pack, unitIndex: node.unitIndex, recentPercent: recentPercent)
         case .grammar:
             return grammarDrills(week: week, lang: lang)
         case .listenSpeak:
             return listenSpeakDrills(week: week, lang: lang)
         case .review, .checkpoint:
-            return reviewDrills(week: week, lang: lang, pack: pack, hard: node.kind == .checkpoint)
+            return reviewDrills(week: week, lang: lang, pack: pack, hard: node.kind == .checkpoint, unitIndex: node.unitIndex, recentPercent: recentPercent)
         }
+    }
+
+    static func drills(
+        from pieces: [LessonPiece],
+        node: LessonNode,
+        week: CourseWeek,
+        course: LanguageCourse,
+        recentPercent: Int
+    ) -> [DrillItem] {
+        let lang = GrammarCoach.languageCode(forCourseId: course.id)
+        let beginner = isBeginnerLevel(week: week, unitIndex: node.unitIndex)
+        var items: [DrillItem] = []
+        for (idx, piece) in pieces.enumerated() {
+            items.append(puzzleDrill(
+                id: "ai-\(node.id)-\(idx)",
+                piece: piece,
+                week: week,
+                lang: lang,
+                beginner: beginner,
+                preferMeaning: idx % 3 == 0 && piece.tokens.count == 1
+            ))
+        }
+        let matchPairs = pieces.prefix(4).map { MatchPair(left: $0.target, right: $0.english) }
+        if matchPairs.count >= 2 {
+            items.append(matchDrill(id: "\(node.id)-ai-match", pairs: Array(matchPairs)))
+        }
+        if let first = pieces.first {
+            items.append(speakDrill(id: "\(node.id)-ai-speak", text: first.target, hint: first.english))
+        }
+        return Array(items.prefix(10))
     }
 
     static func practiceMix(course: LanguageCourse, completedWeeks: [CourseWeek]) -> [DrillItem] {
@@ -127,8 +161,8 @@ enum LessonPathBuilder {
         var items: [DrillItem] = []
         for week in weeks.suffix(3) {
             let pack = LevelExerciseBank.pack(for: course, week: week)
-            items.append(contentsOf: wordDrills(week: week, lang: lang, pack: pack).prefix(2))
-            items.append(contentsOf: phraseDrills(week: week, lang: lang, pack: pack).prefix(2))
+            items.append(contentsOf: wordDrills(week: week, lang: lang, pack: pack, unitIndex: week.week, recentPercent: 0).prefix(2))
+            items.append(contentsOf: phraseDrills(week: week, lang: lang, pack: pack, unitIndex: week.week, recentPercent: 0).prefix(2))
             items.append(contentsOf: listenSpeakDrills(week: week, lang: lang).prefix(2))
         }
         return Array(items.shuffled().prefix(10))
@@ -145,42 +179,26 @@ enum LessonPathBuilder {
         )
     }
 
-    private static func wordDrills(week: CourseWeek, lang: String, pack: LevelExercisePack) -> [DrillItem] {
-        let vocab = week.vocabulary.isEmpty ? pack.words : week.vocabulary
-        var items: [DrillItem] = []
-        for (idx, item) in vocab.enumerated() {
-            let meaningOptions = distractors(correct: item.translation, pool: vocab.map(\.translation), count: 3)
-            items.append(DrillItem(
-                id: "w\(week.week)-sel-\(idx)",
-                kind: .selectMeaning,
-                prompt: item.word,
-                hint: "Choose the meaning",
-                speakText: item.word,
-                options: meaningOptions,
-                answer: item.translation,
-                tiles: [],
-                pairs: [],
-                compareLeft: "",
-                compareRight: "",
-                explanation: "\(item.word) means \(item.translation). Example: \(item.example)"
-            ))
-            let wordOptions = distractors(correct: item.word, pool: vocab.map(\.word), count: 3)
-            items.append(DrillItem(
-                id: "w\(week.week)-rev-\(idx)",
-                kind: .selectWord,
-                prompt: item.translation,
-                hint: "Choose the matching word",
-                speakText: item.word,
-                options: wordOptions,
-                answer: item.word,
-                tiles: [],
-                pairs: [],
-                compareLeft: "",
-                compareRight: "",
-                explanation: "\(item.translation) → \(item.word)"
+    private static func wordDrills(week: CourseWeek, lang: String, pack: LevelExercisePack, unitIndex: Int, recentPercent: Int) -> [DrillItem] {
+        let beginner = isBeginnerLevel(week: week, unitIndex: unitIndex)
+        let vocab = (week.vocabulary.isEmpty ? pack.words : week.vocabulary).shuffled()
+        var pieces = vocab.map { piece(from: $0, lang: lang, beginner: beginner) }
+        if beginner {
+            pieces.append(contentsOf: shortSentencePieces(week: week, pack: pack, lang: lang))
+        }
+        pieces = balancedPieces(pieces, recentPercent: recentPercent, beginner: beginner)
+        var session: [DrillItem] = []
+        for (idx, piece) in pieces.enumerated() {
+            session.append(puzzleDrill(
+                id: "w\(week.week)-p-\(idx)",
+                piece: piece,
+                week: week,
+                lang: lang,
+                beginner: beginner,
+                preferMeaning: piece.tokens.count == 1 && idx % 2 == 0
             ))
         }
-        var session = Array(items.prefix(8))
+        session = Array(session.prefix(8))
         let matchSource = vocab.count >= 4 ? vocab : pack.words
         if matchSource.count >= 2 {
             let slice = Array(matchSource.prefix(4))
@@ -192,11 +210,12 @@ enum LessonPathBuilder {
         return session
     }
 
-    private static func phraseDrills(week: CourseWeek, lang: String, pack: LevelExercisePack) -> [DrillItem] {
+    private static func phraseDrills(week: CourseWeek, lang: String, pack: LevelExercisePack, unitIndex: Int, recentPercent: Int) -> [DrillItem] {
+        let beginner = isBeginnerLevel(week: week, unitIndex: unitIndex)
         var items: [DrillItem] = []
-        let sentences = week.dialogue.isEmpty
+        let sentences = (week.dialogue.isEmpty
             ? pack.sentences.map { DialogueLine(speaker: "A", line: $0.target, translation: $0.english) }
-            : week.dialogue
+            : week.dialogue).shuffled()
         for (idx, line) in sentences.enumerated() {
             items.append(DrillItem(
                 id: "w\(week.week)-listen-\(idx)",
@@ -212,28 +231,32 @@ enum LessonPathBuilder {
                 compareRight: "",
                 explanation: line.translation
             ))
-            let tiles = tokens(for: line.line, languageCode: lang)
-            if tiles.count >= 2 {
+            var tiles = tokens(for: line.line, languageCode: lang)
+            if beginner && tiles.count > 2 {
+                tiles = []
+            }
+            if tiles.count >= 1 {
+                let answer = tiles.joined(separator: lang == "ja" ? "" : " ")
                 items.append(DrillItem(
                     id: "w\(week.week)-bank-\(idx)",
                     kind: .wordBank,
                     prompt: line.translation,
                     hint: "Build the sentence",
-                    speakText: line.line,
+                    speakText: beginner ? answer : line.line,
                     options: [],
-                    answer: line.line,
-                    tiles: tiles.shuffled(),
+                    answer: answer,
+                    tiles: bankTiles(answer: tiles, pool: week.vocabulary.flatMap { tokens(for: $0.word, languageCode: lang) }, lang: lang),
                     pairs: [],
                     compareLeft: "",
                     compareRight: "",
-                    explanation: line.line
+                    explanation: answer
                 ))
             }
             items.append(speakDrill(id: "w\(week.week)-speak-line-\(idx)", text: line.line, hint: line.translation))
         }
         let matchSource = week.vocabulary.count >= 2 ? week.vocabulary : pack.words
         if matchSource.count >= 2 {
-            items.insert(matchDrill(id: "w\(week.week)-phrase-match", pairs: Array(matchSource.prefix(4)).map { MatchPair(left: $0.word, right: $0.translation) }), at: 0)
+            items.insert(matchDrill(id: "w\(week.week)-phrase-match", pairs: Array(matchSource.shuffled().prefix(4)).map { MatchPair(left: $0.word, right: $0.translation) }), at: 0)
         }
         return Array(items.prefix(10))
     }
@@ -342,9 +365,9 @@ enum LessonPathBuilder {
         return Array(items.prefix(10))
     }
 
-    private static func reviewDrills(week: CourseWeek, lang: String, pack: LevelExercisePack, hard: Bool) -> [DrillItem] {
-        var items = wordDrills(week: week, lang: lang, pack: pack)
-        items.append(contentsOf: phraseDrills(week: week, lang: lang, pack: pack))
+    private static func reviewDrills(week: CourseWeek, lang: String, pack: LevelExercisePack, hard: Bool, unitIndex: Int, recentPercent: Int) -> [DrillItem] {
+        var items = wordDrills(week: week, lang: lang, pack: pack, unitIndex: unitIndex, recentPercent: recentPercent)
+        items.append(contentsOf: phraseDrills(week: week, lang: lang, pack: pack, unitIndex: unitIndex, recentPercent: recentPercent))
         items.append(contentsOf: grammarDrills(week: week, lang: lang))
         var mixed = items.shuffled()
         if hard {
@@ -372,6 +395,99 @@ enum LessonPathBuilder {
             compareRight: "",
             explanation: "Each word on the left matches the English word on the right."
         )
+    }
+
+    private static func piece(from item: VocabItem, lang: String, beginner: Bool) -> LessonPiece {
+        var tokens = tokens(for: item.word, languageCode: lang)
+        if tokens.isEmpty { tokens = [item.word] }
+        if beginner { tokens = Array(tokens.prefix(2)) }
+        let target = tokens.joined(separator: lang == "ja" ? "" : " ")
+        return LessonPiece(target: target, english: item.translation, tokens: tokens)
+    }
+
+    private static func shortSentencePieces(week: CourseWeek, pack: LevelExercisePack, lang: String) -> [LessonPiece] {
+        let lines = week.dialogue.isEmpty
+            ? pack.sentences.map { DialogueLine(speaker: "A", line: $0.target, translation: $0.english) }
+            : week.dialogue
+        var pieces: [LessonPiece] = []
+        for line in lines.shuffled() {
+            let tokens = tokens(for: line.line, languageCode: lang)
+            guard (1...2).contains(tokens.count) else { continue }
+            pieces.append(LessonPiece(
+                target: tokens.joined(separator: lang == "ja" ? "" : " "),
+                english: line.translation,
+                tokens: tokens
+            ))
+        }
+        return pieces
+    }
+
+    private static func balancedPieces(_ pieces: [LessonPiece], recentPercent: Int, beginner: Bool) -> [LessonPiece] {
+        let unique = Dictionary(grouping: pieces, by: { $0.target.lowercased() }).compactMap(\.value.first).shuffled()
+        guard beginner else { return Array(unique.prefix(8)) }
+        let ones = unique.filter { $0.tokens.count <= 1 }
+        let twos = unique.filter { $0.tokens.count >= 2 }
+        let twoCount = recentPercent >= 90 ? 5 : (recentPercent > 0 && recentPercent < 70 ? 2 : 4)
+        var mixed = Array(twos.prefix(twoCount)) + Array(ones.prefix(max(8 - twoCount, 2)))
+        if mixed.filter({ $0.tokens.count >= 2 }).isEmpty, let extra = twos.first {
+            mixed.append(extra)
+        }
+        if mixed.filter({ $0.tokens.count <= 1 }).isEmpty, let extra = ones.first {
+            mixed.append(extra)
+        }
+        return Array(mixed.shuffled().prefix(8))
+    }
+
+    private static func puzzleDrill(
+        id: String,
+        piece: LessonPiece,
+        week: CourseWeek,
+        lang: String,
+        beginner: Bool,
+        preferMeaning: Bool
+    ) -> DrillItem {
+        if preferMeaning {
+            let pool = week.vocabulary.map(\.translation)
+            return DrillItem(
+                id: id,
+                kind: .selectMeaning,
+                prompt: piece.target,
+                hint: "Choose the meaning",
+                speakText: piece.target,
+                options: distractors(correct: piece.english, pool: pool, count: 3),
+                answer: piece.english,
+                tiles: [],
+                pairs: [],
+                compareLeft: "",
+                compareRight: "",
+                explanation: "\(piece.target) means \(piece.english)."
+            )
+        }
+        let pool = week.vocabulary.flatMap { tokens(for: $0.word, languageCode: lang) }
+        return DrillItem(
+            id: id,
+            kind: .wordBank,
+            prompt: piece.english,
+            hint: "Build the answer",
+            speakText: piece.target,
+            options: [],
+            answer: piece.target,
+            tiles: bankTiles(answer: piece.tokens, pool: pool, lang: lang),
+            pairs: [],
+            compareLeft: "",
+            compareRight: "",
+            explanation: "\(piece.english) → \(piece.target)"
+        )
+    }
+
+    private static func bankTiles(answer: [String], pool: [String], lang: String) -> [String] {
+        var tiles = answer
+        for item in pool.shuffled() where tiles.count < answer.count + 2 {
+            if !tiles.contains(where: { $0.localizedCaseInsensitiveCompare(item) == .orderedSame }) {
+                tiles.append(item)
+            }
+        }
+        return tiles.shuffled()
     }
 
     private static func speakDrill(id: String, text: String, hint: String) -> DrillItem {

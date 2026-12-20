@@ -28,6 +28,7 @@ struct LessonSessionView: View {
     @State private var permissionDenied = false
     @State private var speakScore: Int?
     @State private var matchRights: [String] = []
+    @State private var loadingDrills = true
 
     private var placedIds: [UUID] {
         slots.compactMap { $0 }
@@ -67,14 +68,20 @@ struct LessonSessionView: View {
                     }
                 }
             } else {
-                ProgressView().tint(.white)
+                VStack(spacing: 12) {
+                    ProgressView().tint(.white)
+                    Text(profile.text(.preparingWords))
+                        .font(.subheadline)
+                        .foregroundStyle(GameTheme.muted)
+                }
             }
         }
         .preferredColorScheme(.dark)
-        .onAppear(perform: start)
+        .task { await start() }
         .onDisappear {
             voice.stop()
             speech.stop()
+            AnswerSoundPlayer.shared.stop()
         }
         .alert(profile.text(.permissionNeeded), isPresented: $permissionDenied) {
             Button(profile.text(.done), role: .cancel) {}
@@ -531,10 +538,21 @@ struct LessonSessionView: View {
         return item.answer
     }
 
-    private func start() {
+    private func start() async {
         speech.configure(courseId: course.id)
         voice.preparePlayback()
-        drills = customDrills ?? LessonPathBuilder.drills(for: node, week: week, course: course)
+        loadingDrills = true
+        if let customDrills {
+            drills = customDrills
+        } else {
+            drills = await LessonWordGenerator.drills(
+                for: node,
+                week: week,
+                course: course,
+                recentPercent: gameStore.recentPercent(courseId: course.id)
+            )
+        }
+        loadingDrills = false
         prepareCurrent()
     }
 
@@ -551,7 +569,11 @@ struct LessonSessionView: View {
             switch current.kind {
             case .wordBank:
                 puzzleTiles = current.tiles.map { PuzzleTile(text: $0) }
-                slots = Array(repeating: nil, count: max(current.tiles.count, 1))
+                let answerCount = LessonPathBuilder.tokens(
+                    for: current.answer,
+                    languageCode: GrammarCoach.languageCode(forCourseId: course.id)
+                ).count
+                slots = Array(repeating: nil, count: max(answerCount, 1))
             case .selectMeaning, .selectWord, .listenSelect, .fillBlank:
                 puzzleTiles = current.options.map { PuzzleTile(text: $0) }
                 slots = [nil]
@@ -592,15 +614,21 @@ struct LessonSessionView: View {
         }
         wasCorrect = correct
         checked = true
+        voice.stop()
         if correct {
             correctCount += 1
-            voice.speak(item.speakText.isEmpty ? item.answer : item.speakText, courseId: course.id)
+            AnswerSoundPlayer.shared.playCorrect {
+                voice.speak(item.speakText.isEmpty ? item.answer : item.speakText, courseId: course.id)
+            }
         } else {
             gameStore.loseHeart()
+            AnswerSoundPlayer.shared.playWrong()
         }
     }
 
     private func advance() {
+        AnswerSoundPlayer.shared.stop()
+        voice.stop()
         if gameStore.hearts <= 0 && awardsLessonCredit {
             finished = true
             return

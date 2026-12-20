@@ -257,6 +257,7 @@ enum L10n {
         case matchWords
         case drawLinesHint
         case englishLabel
+        case preparingWords
     }
 
     private static func normalized(_ code: String) -> String {
@@ -1787,6 +1788,7 @@ enum L10n {
         .matchWords: ["en": "Match the words"],
         .drawLinesHint: ["en": "Draw a line from each word to its English match"],
         .englishLabel: ["en": "English"],
+        .preparingWords: ["en": "Preparing words for your level"],
     ]
 }
 

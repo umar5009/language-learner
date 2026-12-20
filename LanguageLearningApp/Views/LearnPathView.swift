@@ -82,7 +82,9 @@ struct LearnPathView: View {
     }
 
     private func unitBanner(_ unit: LessonUnit) -> some View {
-        HStack {
+        let unitScore = gameStore.unitScoreLabel(courseId: course.id, nodeIds: unit.nodes.map(\.id))
+        let unitGood = unit.nodes.allSatisfy { gameStore.hasGoodScore(courseId: course.id, nodeId: $0.id) }
+        return HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Text("\(profile.text(.unit).uppercased()) \(unit.index)  ·  \(unit.level)")
                     .font(.caption.bold())
@@ -91,10 +93,20 @@ struct LearnPathView: View {
                     .font(.headline)
                     .foregroundStyle(.white)
                     .lineLimit(2)
+                if let unitScore {
+                    Text(unitScore)
+                        .font(.caption.bold())
+                        .foregroundStyle(.white)
+                }
             }
             Spacer()
-            Image(systemName: "list.bullet.rectangle")
-                .foregroundStyle(.white.opacity(0.9))
+            if unitGood {
+                Image(systemName: "star.fill")
+                    .foregroundStyle(.white)
+            } else {
+                Image(systemName: "list.bullet.rectangle")
+                    .foregroundStyle(.white.opacity(0.9))
+            }
         }
         .padding(16)
         .background(
@@ -120,7 +132,8 @@ struct LearnPathView: View {
         let unlocked = gameStore.isNodeUnlocked(courseId: course.id, nodeId: node.id, orderedIds: orderedIds)
         let done = gameStore.isLessonCompleted(courseId: course.id, nodeId: node.id)
         let current = gameStore.currentNodeId(courseId: course.id, orderedIds: orderedIds) == node.id
-        let stars = gameStore.stars(courseId: course.id, nodeId: node.id)
+        let score = gameStore.scoreLabel(courseId: course.id, nodeId: node.id)
+        let goodScore = gameStore.hasGoodScore(courseId: course.id, nodeId: node.id)
         let offset: CGFloat = [0, 46, 70, 46, 0, -46][index % 6]
 
         return VStack(spacing: 8) {
@@ -146,7 +159,7 @@ struct LearnPathView: View {
                         .fill(done ? GameTheme.gold : (unlocked ? GameTheme.path : GameTheme.locked))
                         .frame(width: current ? 86 : 74, height: current ? 86 : 74)
                         .shadow(color: (unlocked ? GameTheme.pathDark : .black).opacity(0.45), radius: 0, y: 6)
-                    Image(systemName: done ? "checkmark" : (unlocked ? node.kind.icon : "lock.fill"))
+                    Image(systemName: done ? (goodScore ? "star.fill" : "checkmark") : (unlocked ? node.kind.icon : "lock.fill"))
                         .font(.title.bold())
                         .foregroundStyle(.white)
                 }
@@ -155,14 +168,10 @@ struct LearnPathView: View {
             Text(node.title)
                 .font(.caption.bold())
                 .foregroundStyle(unlocked ? GameTheme.text : GameTheme.muted)
-            if stars > 0 {
-                HStack(spacing: 2) {
-                    ForEach(0..<3, id: \.self) { i in
-                        Image(systemName: i < stars ? "star.fill" : "star")
-                            .font(.caption2)
-                            .foregroundStyle(GameTheme.gold)
-                    }
-                }
+            if let score {
+                Text(score)
+                    .font(.caption.bold())
+                    .foregroundStyle(goodScore ? .white : GameTheme.muted)
             }
         }
         .offset(x: offset)

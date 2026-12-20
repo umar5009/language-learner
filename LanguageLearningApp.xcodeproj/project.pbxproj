@@ -59,6 +59,10 @@
 		AA00000000000000000000A4 /* FoundationModels.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A5 /* FoundationModels.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		AA00000000000000000000A6 /* LevelExerciseBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A7 /* LevelExerciseBank.swift */; };
 		AA00000000000000000000A8 /* MatchLinesBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A9 /* MatchLinesBoard.swift */; };
+		AA00000000000000000000AA /* AnswerSoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000AB /* AnswerSoundPlayer.swift */; };
+		AA00000000000000000000AC /* correct-answer.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000AD /* correct-answer.mp3 */; };
+		AA00000000000000000000AE /* wrong-answer.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000AF /* wrong-answer.wav */; };
+		AA00000000000000000000B2 /* LessonWordGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000B3 /* LessonWordGenerator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -115,6 +119,10 @@
 		AA00000000000000000000A5 /* FoundationModels.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FoundationModels.framework; path = System/Library/Frameworks/FoundationModels.framework; sourceTree = SDKROOT; };
 		AA00000000000000000000A7 /* LevelExerciseBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelExerciseBank.swift; sourceTree = "<group>"; };
 		AA00000000000000000000A9 /* MatchLinesBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchLinesBoard.swift; sourceTree = "<group>"; };
+		AA00000000000000000000AB /* AnswerSoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerSoundPlayer.swift; sourceTree = "<group>"; };
+		AA00000000000000000000AD /* correct-answer.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "correct-answer.mp3"; sourceTree = "<group>"; };
+		AA00000000000000000000AF /* wrong-answer.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "wrong-answer.wav"; sourceTree = "<group>"; };
+		AA00000000000000000000B3 /* LessonWordGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonWordGenerator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -189,6 +197,8 @@
 				AA0000000000000000000053 /* StudyPDFExporter.swift */,
 				AA0000000000000000000065 /* CustomPlanEngine.swift */,
 				AA0000000000000000000095 /* GenerativeTutor.swift */,
+				AA00000000000000000000AB /* AnswerSoundPlayer.swift */,
+				AA00000000000000000000B3 /* LessonWordGenerator.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -231,8 +241,18 @@
 			isa = PBXGroup;
 			children = (
 				AA0000000000000000000015 /* Languages */,
+				AA00000000000000000000B0 /* Sounds */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000B0 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000000AD /* correct-answer.mp3 */,
+				AA00000000000000000000AF /* wrong-answer.wav */,
+			);
+			path = Sounds;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -296,6 +316,8 @@
 				AA0000000000000000000014 /* Assets.xcassets in Resources */,
 				AA0000000000000000000016 /* Languages in Resources */,
 				AA0000000000000000000072 /* LaunchScreen.storyboard in Resources */,
+				AA00000000000000000000AC /* correct-answer.mp3 in Resources */,
+				AA00000000000000000000AE /* wrong-answer.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -354,6 +376,8 @@
 				AA00000000000000000000A2 /* MainTabView.swift in Sources */,
 				AA00000000000000000000A6 /* LevelExerciseBank.swift in Sources */,
 				AA00000000000000000000A8 /* MatchLinesBoard.swift in Sources */,
+				AA00000000000000000000AA /* AnswerSoundPlayer.swift in Sources */,
+				AA00000000000000000000B2 /* LessonWordGenerator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
