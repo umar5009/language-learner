@@ -11,7 +11,7 @@ struct RootView: View {
         ZStack {
             Group {
                 if profile.hasCompletedOnboarding, let courseId = profile.selectedCourseId {
-                    CourseDashboardView(courseId: courseId)
+                    MainTabView(courseId: courseId)
                 } else {
                     OnboardingView()
                 }

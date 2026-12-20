@@ -46,6 +46,19 @@
 		AA0000000000000000000046 /* ReadingPracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000045 /* ReadingPracticeView.swift */; };
 		AA0000000000000000000048 /* WritingPracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000047 /* WritingPracticeView.swift */; };
 		AA000000000000000000004A /* QuizHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000049 /* QuizHubView.swift */; };
+		AA0000000000000000000090 /* GameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000091 /* GameStore.swift */; };
+		AA0000000000000000000092 /* LessonPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000093 /* LessonPath.swift */; };
+		AA0000000000000000000094 /* GenerativeTutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000095 /* GenerativeTutor.swift */; };
+		AA0000000000000000000096 /* GameTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000097 /* GameTheme.swift */; };
+		AA0000000000000000000098 /* LearnPathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000099 /* LearnPathView.swift */; };
+		AA000000000000000000009A /* LessonSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009B /* LessonSessionView.swift */; };
+		AA000000000000000000009C /* AITalkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009D /* AITalkView.swift */; };
+		AA000000000000000000009E /* PracticeArcadeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009F /* PracticeArcadeView.swift */; };
+		AA00000000000000000000A0 /* GameProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A1 /* GameProfileView.swift */; };
+		AA00000000000000000000A2 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A3 /* MainTabView.swift */; };
+		AA00000000000000000000A4 /* FoundationModels.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A5 /* FoundationModels.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		AA00000000000000000000A6 /* LevelExerciseBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A7 /* LevelExerciseBank.swift */; };
+		AA00000000000000000000A8 /* MatchLinesBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A9 /* MatchLinesBoard.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -89,6 +102,19 @@
 		AA0000000000000000000045 /* ReadingPracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingPracticeView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000047 /* WritingPracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritingPracticeView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000049 /* QuizHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizHubView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000091 /* GameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStore.swift; sourceTree = "<group>"; };
+		AA0000000000000000000093 /* LessonPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonPath.swift; sourceTree = "<group>"; };
+		AA0000000000000000000095 /* GenerativeTutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerativeTutor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000097 /* GameTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTheme.swift; sourceTree = "<group>"; };
+		AA0000000000000000000099 /* LearnPathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnPathView.swift; sourceTree = "<group>"; };
+		AA000000000000000000009B /* LessonSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonSessionView.swift; sourceTree = "<group>"; };
+		AA000000000000000000009D /* AITalkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITalkView.swift; sourceTree = "<group>"; };
+		AA000000000000000000009F /* PracticeArcadeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeArcadeView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000A1 /* GameProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameProfileView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000A3 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000A5 /* FoundationModels.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FoundationModels.framework; path = System/Library/Frameworks/FoundationModels.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000A7 /* LevelExerciseBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelExerciseBank.swift; sourceTree = "<group>"; };
+		AA00000000000000000000A9 /* MatchLinesBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchLinesBoard.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -96,6 +122,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA00000000000000000000A4 /* FoundationModels.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -143,6 +170,9 @@
 				AA0000000000000000000057 /* ExamModels.swift */,
 				AA0000000000000000000061 /* OfficialPracticeCatalog.swift */,
 				AA0000000000000000000063 /* CustomPlanStore.swift */,
+				AA0000000000000000000091 /* GameStore.swift */,
+				AA0000000000000000000093 /* LessonPath.swift */,
+				AA00000000000000000000A7 /* LevelExerciseBank.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -158,6 +188,7 @@
 				AA0000000000000000000083 /* ConversationCoach.swift */,
 				AA0000000000000000000053 /* StudyPDFExporter.swift */,
 				AA0000000000000000000065 /* CustomPlanEngine.swift */,
+				AA0000000000000000000095 /* GenerativeTutor.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -184,6 +215,14 @@
 				AA0000000000000000000049 /* QuizHubView.swift */,
 				AA0000000000000000000025 /* QuizView.swift */,
 				AA0000000000000000000067 /* CustomCoachView.swift */,
+				AA0000000000000000000097 /* GameTheme.swift */,
+				AA0000000000000000000099 /* LearnPathView.swift */,
+				AA000000000000000000009B /* LessonSessionView.swift */,
+				AA000000000000000000009D /* AITalkView.swift */,
+				AA000000000000000000009F /* PracticeArcadeView.swift */,
+				AA00000000000000000000A1 /* GameProfileView.swift */,
+				AA00000000000000000000A3 /* MainTabView.swift */,
+				AA00000000000000000000A9 /* MatchLinesBoard.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -303,6 +342,18 @@
 				AA0000000000000000000048 /* WritingPracticeView.swift in Sources */,
 				AA000000000000000000004A /* QuizHubView.swift in Sources */,
 				AA0000000000000000000026 /* QuizView.swift in Sources */,
+				AA0000000000000000000090 /* GameStore.swift in Sources */,
+				AA0000000000000000000092 /* LessonPath.swift in Sources */,
+				AA0000000000000000000094 /* GenerativeTutor.swift in Sources */,
+				AA0000000000000000000096 /* GameTheme.swift in Sources */,
+				AA0000000000000000000098 /* LearnPathView.swift in Sources */,
+				AA000000000000000000009A /* LessonSessionView.swift in Sources */,
+				AA000000000000000000009C /* AITalkView.swift in Sources */,
+				AA000000000000000000009E /* PracticeArcadeView.swift in Sources */,
+				AA00000000000000000000A0 /* GameProfileView.swift in Sources */,
+				AA00000000000000000000A2 /* MainTabView.swift in Sources */,
+				AA00000000000000000000A6 /* LevelExerciseBank.swift in Sources */,
+				AA00000000000000000000A8 /* MatchLinesBoard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

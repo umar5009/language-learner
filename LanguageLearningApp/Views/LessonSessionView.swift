@@ -1,0 +1,699 @@
+import SwiftUI
+
+struct LessonSessionView: View {
+    let course: LanguageCourse
+    let week: CourseWeek
+    let node: LessonNode
+    var customDrills: [DrillItem]? = nil
+    var awardsLessonCredit: Bool = true
+
+    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject var profile: UserProfileStore
+    @EnvironmentObject var gameStore: GameStore
+    @EnvironmentObject var progressStore: ProgressStore
+    @ObservedObject private var voice = VoiceCoach.shared
+    @StateObject private var speech = SpeechPracticeEngine()
+
+    @State private var drills: [DrillItem] = []
+    @State private var index = 0
+    @State private var selected: String?
+    @State private var typed = ""
+    @State private var puzzleTiles: [PuzzleTile] = []
+    @State private var slots: [UUID?] = [nil]
+    @State private var connections: [String: String] = [:]
+    @State private var checked = false
+    @State private var wasCorrect = false
+    @State private var correctCount = 0
+    @State private var finished = false
+    @State private var permissionDenied = false
+    @State private var speakScore: Int?
+    @State private var matchRights: [String] = []
+
+    private var placedIds: [UUID] {
+        slots.compactMap { $0 }
+    }
+
+    private var current: DrillItem? {
+        guard index < drills.count else { return nil }
+        return drills[index]
+    }
+
+    private var usesPuzzleBoard: Bool {
+        guard let current else { return false }
+        switch current.kind {
+        case .selectMeaning, .selectWord, .listenSelect, .fillBlank, .wordBank:
+            return true
+        default:
+            return false
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            Color(red: 0.07, green: 0.09, blue: 0.12).ignoresSafeArea()
+            if finished {
+                resultsView
+            } else if let current {
+                VStack(spacing: 0) {
+                    topBar
+                        .padding(.horizontal, 18)
+                        .padding(.top, 8)
+                    if usesPuzzleBoard {
+                        puzzleBoard(current)
+                    } else if current.kind == .matchPairs {
+                        matchBoard(current)
+                    } else {
+                        legacyBoard(current)
+                    }
+                }
+            } else {
+                ProgressView().tint(.white)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .onAppear(perform: start)
+        .onDisappear {
+            voice.stop()
+            speech.stop()
+        }
+        .alert(profile.text(.permissionNeeded), isPresented: $permissionDenied) {
+            Button(profile.text(.done), role: .cancel) {}
+        } message: {
+            Text(profile.text(.micPermission))
+        }
+    }
+
+    private var topBar: some View {
+        HStack(spacing: 12) {
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(GameTheme.muted)
+            }
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.white.opacity(0.12))
+                    Capsule()
+                        .fill(GameTheme.path)
+                        .frame(width: geo.size.width * CGFloat(index) / CGFloat(max(drills.count, 1)))
+                }
+            }
+            .frame(height: 14)
+            HStack(spacing: 4) {
+                Image(systemName: "heart.fill").foregroundStyle(GameTheme.heart)
+                Text("\(gameStore.hearts)")
+                    .font(.subheadline.bold().monospacedDigit())
+                    .foregroundStyle(GameTheme.heart)
+            }
+        }
+        .frame(height: 28)
+    }
+
+    private func puzzleBoard(_ item: DrillItem) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(puzzleTitle(item))
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+                .padding(.horizontal, 20)
+                .padding(.top, 18)
+
+            promptHeader(item)
+                .padding(.horizontal, 20)
+                .padding(.top, 18)
+
+            dropBoxes
+                .padding(.horizontal, 20)
+                .padding(.top, 22)
+
+            Text(profile.text(.dragToFill))
+                .font(.caption)
+                .foregroundStyle(GameTheme.muted)
+                .padding(.horizontal, 20)
+                .padding(.top, 10)
+
+            Spacer(minLength: 12)
+
+            tileBank
+                .padding(.horizontal, 20)
+                .padding(.bottom, 18)
+
+            if checked {
+                feedbackBanner
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 10)
+            }
+
+            PuzzleCheckButton(
+                title: checked ? profile.text(.continueButton).uppercased() : profile.text(.checkPuzzle),
+                enabled: canCheck || checked,
+                fill: checked ? (wasCorrect ? GameTheme.path : GameTheme.heart) : GameTheme.path
+            ) {
+                if checked {
+                    advance()
+                } else {
+                    check(item)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 16)
+        }
+    }
+
+    private func promptHeader(_ item: DrillItem) -> some View {
+        HStack(alignment: .center, spacing: 14) {
+            Button {
+                let spoken = bubbleSpeech(item)
+                if !spoken.isEmpty {
+                    voice.speak(spoken, courseId: course.id)
+                }
+            } label: {
+                Image(systemName: "speaker.wave.2.fill")
+                    .font(.title)
+                    .foregroundStyle(.white)
+                    .frame(width: 56, height: 56)
+                    .background(GameTheme.path)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .buttonStyle(.plain)
+
+            Text(bubbleText(item))
+                .font(.largeTitle.bold())
+                .foregroundStyle(.white)
+                .minimumScaleFactor(0.6)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var dropBoxes: some View {
+        FlowLayout(spacing: 10) {
+            ForEach(Array(slots.enumerated()), id: \.offset) { index, tileId in
+                dropBox(index: index, tileId: tileId)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+    }
+
+    private func dropBox(index: Int, tileId: UUID?) -> some View {
+        let tile = tileId.flatMap { id in puzzleTiles.first { $0.id == id } }
+        return ZStack {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: tile == nil ? [7, 5] : []))
+                .foregroundStyle(tile == nil ? Color.white.opacity(0.28) : Color.white.opacity(0.16))
+                .background(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(tile == nil ? Color.white.opacity(0.03) : Color(red: 0.16, green: 0.19, blue: 0.24))
+                )
+            if let tile {
+                Text(tile.text)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12)
+            }
+        }
+        .frame(minWidth: slots.count == 1 ? 180 : 92, minHeight: 52)
+        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .onTapGesture {
+            guard !checked, tileId != nil else { return }
+            slots[index] = nil
+        }
+        .dropDestination(for: String.self) { items, _ in
+            guard !checked, let raw = items.first, let id = UUID(uuidString: raw) else { return false }
+            place(id, in: index)
+            return true
+        }
+    }
+
+    private var tileBank: some View {
+        FlowLayout(spacing: 10) {
+            ForEach(puzzleTiles) { tile in
+                let placed = placedIds.contains(tile.id)
+                puzzleChip(tile.text, placeholder: placed)
+                    .draggable(tile.id.uuidString) {
+                        puzzleChip(tile.text, placeholder: false)
+                    }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .center)
+        .dropDestination(for: String.self) { items, _ in
+            guard !checked, let raw = items.first, let id = UUID(uuidString: raw) else { return false }
+            clear(id)
+            return true
+        }
+    }
+
+    private func puzzleChip(_ text: String, placeholder: Bool) -> some View {
+        Text(text)
+            .font(.body.weight(.semibold))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .opacity(placeholder ? 0 : 1)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(placeholder ? Color.white.opacity(0.08) : Color(red: 0.16, green: 0.19, blue: 0.24))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(placeholder ? Color.clear : Color.white.opacity(0.16), lineWidth: 2)
+            )
+            .foregroundStyle(.white)
+            .shadow(color: placeholder ? .clear : Color.black.opacity(0.35), radius: 0, y: 3)
+    }
+
+    private func matchBoard(_ item: DrillItem) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(profile.text(.matchWords))
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+            Text(profile.text(.drawLinesHint))
+                .font(.subheadline)
+                .foregroundStyle(GameTheme.muted)
+            MatchLinesBoard(
+                pairs: item.pairs,
+                rightItems: matchRights,
+                courseName: course.name,
+                englishLabel: profile.text(.englishLabel),
+                checked: checked,
+                connections: $connections
+            )
+            Spacer(minLength: 8)
+            if checked {
+                feedbackBanner
+            }
+            PuzzleCheckButton(
+                title: checked ? profile.text(.continueButton).uppercased() : profile.text(.checkPuzzle),
+                enabled: canCheck || checked,
+                fill: checked ? (wasCorrect ? GameTheme.path : GameTheme.heart) : GameTheme.path
+            ) {
+                if checked {
+                    advance()
+                } else {
+                    check(item)
+                }
+            }
+        }
+        .padding(20)
+    }
+
+    private func legacyBoard(_ item: DrillItem) -> some View {
+        VStack(spacing: 16) {
+            promptBlock(item)
+            exerciseBody(item)
+            Spacer(minLength: 8)
+            if checked {
+                feedbackBanner
+            }
+            PuzzleCheckButton(
+                title: checked ? profile.text(.continueButton).uppercased() : profile.text(.checkPuzzle),
+                enabled: canCheck || checked,
+                fill: checked ? (wasCorrect ? GameTheme.path : GameTheme.heart) : GameTheme.path
+            ) {
+                if checked {
+                    advance()
+                } else {
+                    check(item)
+                }
+            }
+        }
+        .padding(20)
+    }
+
+    private func promptBlock(_ item: DrillItem) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(item.hint)
+                .font(.caption.bold())
+                .foregroundStyle(GameTheme.muted)
+            Text(item.prompt)
+                .font(.title2.bold())
+                .foregroundStyle(GameTheme.text)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if item.kind == .typeListen || item.kind == .speak {
+                Button {
+                    voice.speak(item.speakText, courseId: course.id)
+                } label: {
+                    Label(profile.text(.playAIVoice), systemImage: "speaker.wave.2.fill")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(GameTheme.gem)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func exerciseBody(_ item: DrillItem) -> some View {
+        switch item.kind {
+        case .speak:
+            speakBody(item)
+        case .matchPairs:
+            matchBody(item)
+        case .compare:
+            compareBody(item)
+        case .typeListen:
+            TextField(profile.text(.writeHere), text: $typed, axis: .vertical)
+                .textInputAutocapitalization(.sentences)
+                .padding()
+                .background(GameTheme.card)
+                .foregroundStyle(GameTheme.text)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .disabled(checked)
+        default:
+            EmptyView()
+        }
+    }
+
+    private func optionBackground(_ option: String) -> Color {
+        guard checked, let current else { return GameTheme.card }
+        if LessonPathBuilder.answersMatch(option, current.answer) { return GameTheme.path.opacity(0.28) }
+        if option == selected { return GameTheme.heart.opacity(0.28) }
+        return GameTheme.card
+    }
+
+    private func speakBody(_ item: DrillItem) -> some View {
+        VStack(spacing: 14) {
+            Text(speech.transcript.isEmpty ? profile.text(.speakNow) : speech.transcript)
+                .font(.body)
+                .foregroundStyle(speech.transcript.isEmpty ? GameTheme.muted : GameTheme.text)
+                .frame(maxWidth: .infinity, minHeight: 72, alignment: .topLeading)
+                .padding()
+                .background(GameTheme.card)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            Button {
+                Task { await toggleSpeak() }
+            } label: {
+                Label(speech.isRecording ? profile.text(.tapToStop) : profile.text(.tapToSpeak), systemImage: speech.isRecording ? "stop.circle.fill" : "mic.fill")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(speech.isRecording ? GameTheme.heart : GameTheme.path)
+                    .foregroundStyle(.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            if let speakScore {
+                Text("\(profile.text(.accuracy)): \(speakScore)%")
+                    .foregroundStyle(GameTheme.gold)
+            }
+        }
+    }
+
+    private func matchBody(_ item: DrillItem) -> some View {
+        MatchLinesBoard(
+            pairs: item.pairs,
+            rightItems: matchRights,
+            courseName: course.name,
+            englishLabel: profile.text(.englishLabel),
+            checked: checked,
+            connections: $connections
+        )
+    }
+
+    private func compareBody(_ item: DrillItem) -> some View {
+        VStack(spacing: 12) {
+            compareCard(item.compareLeft)
+            Text(profile.text(.orCompare))
+                .font(.caption.bold())
+                .foregroundStyle(GameTheme.muted)
+            compareCard(item.compareRight)
+        }
+    }
+
+    private func compareCard(_ sentence: String) -> some View {
+        Button {
+            guard !checked else { return }
+            selected = sentence
+        } label: {
+            Text(sentence)
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(optionBackground(sentence))
+                .foregroundStyle(GameTheme.text)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .stroke(selected == sentence ? GameTheme.path : GameTheme.stroke, lineWidth: 2)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+    }
+
+    private var feedbackBanner: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(wasCorrect ? profile.text(.correct) : profile.text(.incorrect))
+                .font(.headline)
+            if let current, !wasCorrect {
+                Text("\(profile.text(.modelAnswer)): \(current.answer)")
+                    .font(.subheadline)
+            }
+            if let current {
+                Text(current.explanation)
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.9))
+            }
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(wasCorrect ? GameTheme.pathDark : GameTheme.heart.opacity(0.85))
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private var resultsView: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            Image(systemName: "star.circle.fill")
+                .font(.system(size: 72))
+                .foregroundStyle(GameTheme.gold)
+            Text(profile.text(.lessonComplete))
+                .font(.largeTitle.bold())
+                .foregroundStyle(GameTheme.text)
+            Text("\(correctCount)/\(drills.count) · +\(GameStore.lessonXP) XP")
+                .foregroundStyle(GameTheme.muted)
+            Spacer()
+            GamePrimaryButton(title: profile.text(.continueButton)) {
+                dismiss()
+            }
+        }
+        .padding(24)
+    }
+
+    private var placedTiles: [PuzzleTile] {
+        placedIds.compactMap { id in puzzleTiles.first { $0.id == id } }
+    }
+
+    private var canCheck: Bool {
+        guard let current else { return false }
+        switch current.kind {
+        case .selectMeaning, .selectWord, .listenSelect, .fillBlank:
+            return slots.contains { $0 != nil }
+        case .wordBank:
+            return !slots.isEmpty && slots.allSatisfy { $0 != nil }
+        case .compare:
+            return selected != nil
+        case .speak:
+            return !speech.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || speakScore != nil
+        case .matchPairs:
+            return connections.count == current.pairs.count
+        case .typeListen:
+            return !typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
+    }
+
+    private func puzzleTitle(_ item: DrillItem) -> String {
+        switch item.kind {
+        case .selectMeaning, .listenSelect:
+            return profile.text(.whatDoesThisMean)
+        case .selectWord:
+            return profile.text(.selectMatchingWord)
+        case .wordBank:
+            return "\(profile.text(.writeThisIn)) \(course.name)"
+        case .fillBlank:
+            return profile.text(.fillBlankTitle)
+        default:
+            return item.hint
+        }
+    }
+
+    private func bubbleText(_ item: DrillItem) -> String {
+        switch item.kind {
+        case .selectMeaning, .listenSelect:
+            return item.speakText.isEmpty ? item.prompt : item.speakText
+        case .selectWord, .wordBank:
+            return item.prompt
+        case .fillBlank:
+            return item.prompt
+        default:
+            return item.prompt
+        }
+    }
+
+    private func bubbleSpeech(_ item: DrillItem) -> String {
+        if !item.speakText.isEmpty { return item.speakText }
+        return item.answer
+    }
+
+    private func start() {
+        speech.configure(courseId: course.id)
+        voice.preparePlayback()
+        drills = customDrills ?? LessonPathBuilder.drills(for: node, week: week, course: course)
+        prepareCurrent()
+    }
+
+    private func prepareCurrent() {
+        selected = nil
+        typed = ""
+        connections = [:]
+        checked = false
+        wasCorrect = false
+        speakScore = nil
+        speech.transcript = ""
+        matchRights = (current?.pairs.map(\.right) ?? []).shuffled()
+        if let current {
+            switch current.kind {
+            case .wordBank:
+                puzzleTiles = current.tiles.map { PuzzleTile(text: $0) }
+                slots = Array(repeating: nil, count: max(current.tiles.count, 1))
+            case .selectMeaning, .selectWord, .listenSelect, .fillBlank:
+                puzzleTiles = current.options.map { PuzzleTile(text: $0) }
+                slots = [nil]
+            default:
+                puzzleTiles = []
+                slots = [nil]
+            }
+            let spoken = bubbleSpeech(current)
+            if !spoken.isEmpty, current.kind != .matchPairs {
+                voice.speak(spoken, courseId: course.id)
+            }
+        } else {
+            puzzleTiles = []
+        }
+    }
+
+    private func check(_ item: DrillItem) {
+        let correct: Bool
+        switch item.kind {
+        case .selectMeaning, .selectWord, .listenSelect, .fillBlank:
+            let choice = placedTiles.first?.text ?? selected ?? ""
+            selected = choice
+            correct = LessonPathBuilder.answersMatch(choice, item.answer)
+        case .wordBank:
+            let joined = placedTiles.map(\.text).joined(separator: GrammarCoach.languageCode(forCourseId: course.id) == "ja" ? "" : " ")
+            correct = LessonPathBuilder.answersMatch(joined, item.answer)
+        case .compare:
+            correct = selected.map { LessonPathBuilder.answersMatch($0, item.answer) } ?? false
+        case .speak:
+            let score = speech.score(against: item.answer)
+            speakScore = score
+            correct = score >= 70
+            gameStore.recordSpeakingTurn()
+        case .matchPairs:
+            correct = item.pairs.allSatisfy { connections[$0.left] == $0.right }
+        case .typeListen:
+            correct = LessonPathBuilder.answersMatch(typed, item.answer)
+        }
+        wasCorrect = correct
+        checked = true
+        if correct {
+            correctCount += 1
+            voice.speak(item.speakText.isEmpty ? item.answer : item.speakText, courseId: course.id)
+        } else {
+            gameStore.loseHeart()
+        }
+    }
+
+    private func advance() {
+        if gameStore.hearts <= 0 && awardsLessonCredit {
+            finished = true
+            return
+        }
+        if index + 1 >= drills.count {
+            if awardsLessonCredit {
+                gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
+                let percent = drills.isEmpty ? 0 : Int((Double(correctCount) / Double(drills.count) * 100).rounded())
+                progressStore.recordSkillScore(languageId: course.id, week: week.week, skill: .quiz, percent: percent, course: course)
+            } else {
+                gameStore.restoreHeart()
+            }
+            finished = true
+        } else {
+            index += 1
+            prepareCurrent()
+        }
+    }
+
+    private func place(_ tileId: UUID, in slot: Int) {
+        guard slots.indices.contains(slot) else { return }
+        for index in slots.indices where slots[index] == tileId {
+            slots[index] = nil
+        }
+        slots[slot] = tileId
+    }
+
+    private func clear(_ tileId: UUID) {
+        for index in slots.indices where slots[index] == tileId {
+            slots[index] = nil
+        }
+    }
+
+    private func toggleSpeak() async {
+        if speech.isRecording {
+            speech.stop()
+            speakScore = speech.score(against: current?.answer ?? "")
+            return
+        }
+        let ok = await speech.requestPermissions()
+        guard ok else {
+            permissionDenied = true
+            return
+        }
+        do {
+            try speech.start(autoStopOnFinal: true)
+        } catch {
+            permissionDenied = true
+        }
+    }
+}
+
+private struct PuzzleTile: Identifiable, Hashable {
+    let id = UUID()
+    let text: String
+}
+
+private struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        arrange(proposal: proposal, subviews: subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let result = arrange(proposal: proposal, subviews: subviews)
+        for (index, origin) in result.origins.enumerated() {
+            subviews[index].place(
+                at: CGPoint(x: bounds.minX + origin.x, y: bounds.minY + origin.y),
+                proposal: .unspecified
+            )
+        }
+    }
+
+    private func arrange(proposal: ProposedViewSize, subviews: Subviews) -> (origins: [CGPoint], size: CGSize) {
+        let maxWidth = proposal.width ?? .infinity
+        var origins: [CGPoint] = []
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        var width: CGFloat = 0
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
+            if x + size.width > maxWidth, x > 0 {
+                x = 0
+                y += rowHeight + spacing
+                rowHeight = 0
+            }
+            origins.append(CGPoint(x: x, y: y))
+            rowHeight = max(rowHeight, size.height)
+            x += size.width + spacing
+            width = max(width, x - spacing)
+        }
+        return (origins, CGSize(width: width, height: y + rowHeight))
+    }
+}

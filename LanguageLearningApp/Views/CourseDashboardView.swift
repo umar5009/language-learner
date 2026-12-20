@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CourseDashboardView: View {
     let courseId: String
+    var showsOwnNavigation: Bool = true
 
     @EnvironmentObject var profile: UserProfileStore
     @EnvironmentObject var dataStore: LanguageDataStore
@@ -14,31 +15,39 @@ struct CourseDashboardView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if let course {
-                    dashboardContent(course)
-                        .onAppear {
-                            progressStore.refreshLevelProgress(languageId: course.id, course: course)
-                        }
-                } else {
-                    ContentUnavailableView(profile.text(.noCourseLoaded), systemImage: "exclamationmark.triangle")
-                }
+        if showsOwnNavigation {
+            NavigationStack {
+                dashboardRoot
             }
-            .navigationTitle(profile.text(.dashboard))
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Image(systemName: "gearshape")
+        } else {
+            dashboardRoot
+        }
+    }
+
+    private var dashboardRoot: some View {
+        Group {
+            if let course {
+                dashboardContent(course)
+                    .onAppear {
+                        progressStore.refreshLevelProgress(languageId: course.id, course: course)
                     }
-                    .accessibilityLabel(profile.text(.settings))
+            } else {
+                ContentUnavailableView(profile.text(.noCourseLoaded), systemImage: "exclamationmark.triangle")
+            }
+        }
+        .navigationTitle(profile.text(.dashboard))
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showSettings = true
+                } label: {
+                    Image(systemName: "gearshape")
                 }
+                .accessibilityLabel(profile.text(.settings))
             }
-            .sheet(isPresented: $showSettings) {
-                SettingsView()
-            }
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
         }
     }
 

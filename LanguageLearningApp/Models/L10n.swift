@@ -208,6 +208,55 @@ enum L10n {
         case youShouldSay
         case classroomPaperNote
         case openOfficialSample
+        case heartsEmpty
+        case refillHearts
+        case heartsEmptyHint
+        case gamePathSubtitle
+        case unit
+        case startLesson
+        case officialExamTrack
+        case officialExamTrackHint
+        case orCompare
+        case lessonComplete
+        case aiTalkTitle
+        case aiTalkSubtitle
+        case onDeviceModel
+        case lessonTutor
+        case startConversation
+        case instantCorrection
+        case niceSentence
+        case practiceArcade
+        case practiceArcadeHint
+        case dailyQuest
+        case dailyQuestBody
+        case questLesson
+        case questSpeak
+        case questTalk
+        case claimReward
+        case quickPractice
+        case quickPracticeHint
+        case speakDrill
+        case speakDrillHint
+        case compareDrill
+        case compareDrillHint
+        case practiceRefill
+        case youTab
+        case streak
+        case hearts
+        case lessonsDone
+        case learnTab
+        case practiceTab
+        case talkTab
+        case examsTab
+        case whatDoesThisMean
+        case selectMatchingWord
+        case writeThisIn
+        case fillBlankTitle
+        case checkPuzzle
+        case dragToFill
+        case matchWords
+        case drawLinesHint
+        case englishLabel
     }
 
     private static func normalized(_ code: String) -> String {
@@ -1689,6 +1738,55 @@ enum L10n {
             "ja": "保存した計画", "ko": "저장된 계획", "ar": "الخطط المحفوظة", "ur": "محفوظ پلانز",
             "zh": "已存计划", "hi": "सहेजी योजनाएँ"
         ],
+        .heartsEmpty: ["en": "No hearts left"],
+        .refillHearts: ["en": "Refill with 10 gems"],
+        .heartsEmptyHint: ["en": "Practise to restore a heart, or refill with gems. Hearts also refill tomorrow."],
+        .gamePathSubtitle: ["en": "Short levels, speaking, and instant practice"],
+        .unit: ["en": "Unit"],
+        .startLesson: ["en": "Start"],
+        .officialExamTrack: ["en": "Official exam track"],
+        .officialExamTrackHint: ["en": "Open the Exams tab for weekly papers, mocks, and scorecards."],
+        .orCompare: ["en": "or"],
+        .lessonComplete: ["en": "Lesson complete"],
+        .aiTalkTitle: ["en": "Talk"],
+        .aiTalkSubtitle: ["en": "Conversation practice with instant corrections for your level."],
+        .onDeviceModel: ["en": "On-device AI"],
+        .lessonTutor: ["en": "Lesson tutor"],
+        .startConversation: ["en": "Start conversation"],
+        .instantCorrection: ["en": "Instant correction"],
+        .niceSentence: ["en": "That sentence works"],
+        .practiceArcade: ["en": "Practice"],
+        .practiceArcadeHint: ["en": "Quick drills: choose, compare, build, listen, and speak."],
+        .dailyQuest: ["en": "Daily quest"],
+        .dailyQuestBody: ["en": "Finish a lesson, speak twice, and talk with the tutor."],
+        .questLesson: ["en": "Lesson"],
+        .questSpeak: ["en": "Speak"],
+        .questTalk: ["en": "Talk"],
+        .claimReward: ["en": "Claim reward"],
+        .quickPractice: ["en": "Quick practice"],
+        .quickPracticeHint: ["en": "A mixed set from units you already opened."],
+        .speakDrill: ["en": "Auto speak"],
+        .speakDrillHint: ["en": "Hear the sentence, then say it."],
+        .compareDrill: ["en": "Compare sentences"],
+        .compareDrillHint: ["en": "Pick the correct sentence for this unit."],
+        .practiceRefill: ["en": "Practise to restore a heart"],
+        .youTab: ["en": "You"],
+        .streak: ["en": "Streak"],
+        .hearts: ["en": "Hearts"],
+        .lessonsDone: ["en": "lessons done"],
+        .learnTab: ["en": "Learn"],
+        .practiceTab: ["en": "Practice"],
+        .talkTab: ["en": "Talk"],
+        .examsTab: ["en": "Exams"],
+        .whatDoesThisMean: ["en": "What does this mean?"],
+        .selectMatchingWord: ["en": "Select the matching word"],
+        .writeThisIn: ["en": "Write this in"],
+        .fillBlankTitle: ["en": "Fill in the blank"],
+        .checkPuzzle: ["en": "CHECK"],
+        .dragToFill: ["en": "Drag a word into an empty box"],
+        .matchWords: ["en": "Match the words"],
+        .drawLinesHint: ["en": "Draw a line from each word to its English match"],
+        .englishLabel: ["en": "English"],
     ]
 }
 

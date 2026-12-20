@@ -1,0 +1,163 @@
+import SwiftUI
+
+struct PracticeArcadeView: View {
+    let course: LanguageCourse
+
+    @EnvironmentObject var profile: UserProfileStore
+    @EnvironmentObject var progressStore: ProgressStore
+    @EnvironmentObject var gameStore: GameStore
+
+    @State private var session: PracticeLaunch?
+
+    private var practicedWeeks: [CourseWeek] {
+        course.weeks.filter { week in
+            progressStore.weekAverage(languageId: course.id, week: week.week) != nil
+                || gameStore.completedCount(courseId: course.id, nodeIds: LessonPathBuilder.units(for: course).first { $0.weekNumber == week.week }?.nodes.map(\.id) ?? []) > 0
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                GameTheme.bg.ignoresSafeArea()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(profile.text(.practiceArcade))
+                            .font(.largeTitle.bold())
+                            .foregroundStyle(GameTheme.text)
+                        Text(profile.text(.practiceArcadeHint))
+                            .foregroundStyle(GameTheme.muted)
+
+                        questCard
+
+                        practiceTile(
+                            title: profile.text(.quickPractice),
+                            subtitle: profile.text(.quickPracticeHint),
+                            icon: "bolt.fill",
+                            tint: GameTheme.gold
+                        ) {
+                            let drills = LessonPathBuilder.practiceMix(course: course, completedWeeks: practicedWeeks)
+                            if let week = practicedWeeks.last ?? course.weeks.first {
+                                session = PracticeLaunch(week: week, drills: drills)
+                            }
+                        }
+
+                        practiceTile(
+                            title: profile.text(.speakDrill),
+                            subtitle: profile.text(.speakDrillHint),
+                            icon: "mic.fill",
+                            tint: GameTheme.path
+                        ) {
+                            let week = practicedWeeks.last ?? course.weeks[0]
+                            let node = LessonPathBuilder.units(for: course).first { $0.weekNumber == week.week }?.nodes.first { $0.kind == .listenSpeak }
+                            if let node {
+                                session = PracticeLaunch(week: week, drills: LessonPathBuilder.drills(for: node, week: week, course: course), node: node)
+                            }
+                        }
+
+                        practiceTile(
+                            title: profile.text(.compareDrill),
+                            subtitle: profile.text(.compareDrillHint),
+                            icon: "rectangle.split.2x1.fill",
+                            tint: GameTheme.gem
+                        ) {
+                            let week = practicedWeeks.last ?? course.weeks[0]
+                            let node = LessonPathBuilder.units(for: course).first { $0.weekNumber == week.week }?.nodes.first { $0.kind == .grammar }
+                            if let node {
+                                let drills = LessonPathBuilder.drills(for: node, week: week, course: course).filter { $0.kind == .compare || $0.kind == .fillBlank || $0.kind == .selectMeaning }
+                                session = PracticeLaunch(week: week, drills: drills.isEmpty ? LessonPathBuilder.drills(for: node, week: week, course: course) : drills, node: node)
+                            }
+                        }
+
+                        if gameStore.hearts < GameStore.maxHearts {
+                            GamePrimaryButton(title: profile.text(.practiceRefill), fill: GameTheme.heart) {
+                                let drills = LessonPathBuilder.practiceMix(course: course, completedWeeks: practicedWeeks)
+                                if let week = course.weeks.first {
+                                    session = PracticeLaunch(week: week, drills: Array(drills.prefix(6)), refill: true)
+                                }
+                            }
+                        }
+                    }
+                    .padding(20)
+                }
+            }
+            .navigationBarHidden(true)
+            .fullScreenCover(item: $session) { launch in
+                LessonSessionView(
+                    course: course,
+                    week: launch.week,
+                    node: launch.node ?? LessonNode(id: "practice", unitIndex: 0, weekNumber: launch.week.week, kind: .review, title: "Practice", subtitle: ""),
+                    customDrills: launch.drills,
+                    awardsLessonCredit: false
+                )
+            }
+        }
+    }
+
+    private var questCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(profile.text(.dailyQuest))
+                .font(.caption.bold())
+                .foregroundStyle(GameTheme.muted)
+            Text(profile.text(.dailyQuestBody))
+                .font(.headline)
+                .foregroundStyle(GameTheme.text)
+            ProgressView(value: gameStore.dailyQuestProgress)
+                .tint(GameTheme.gold)
+            HStack {
+                questFlag(profile.text(.questLesson), done: gameStore.dailyLessonDone)
+                questFlag(profile.text(.questSpeak), done: gameStore.dailySpeakCount >= 2)
+                questFlag(profile.text(.questTalk), done: gameStore.dailyTalkDone)
+            }
+            if gameStore.dailyQuestComplete && !gameStore.questClaimed {
+                GamePrimaryButton(title: profile.text(.claimReward), fill: GameTheme.gold) {
+                    _ = gameStore.claimDailyQuest()
+                }
+            } else if gameStore.questClaimed {
+                Text(profile.text(.completed))
+                    .font(.caption.bold())
+                    .foregroundStyle(GameTheme.path)
+            }
+        }
+        .padding()
+        .background(GameTheme.card)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private func questFlag(_ title: String, done: Bool) -> some View {
+        Label(title, systemImage: done ? "checkmark.circle.fill" : "circle")
+            .font(.caption2)
+            .foregroundStyle(done ? GameTheme.path : GameTheme.muted)
+            .frame(maxWidth: .infinity)
+    }
+
+    private func practiceTile(title: String, subtitle: String, icon: String, tint: Color, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundStyle(tint)
+                    .frame(width: 44, height: 44)
+                    .background(tint.opacity(0.15))
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title).font(.headline).foregroundStyle(GameTheme.text)
+                    Text(subtitle).font(.caption).foregroundStyle(GameTheme.muted)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(GameTheme.muted)
+            }
+            .padding()
+            .background(GameTheme.card)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+    }
+}
+
+private struct PracticeLaunch: Identifiable {
+    let id = UUID()
+    let week: CourseWeek
+    let drills: [DrillItem]
+    var node: LessonNode? = nil
+    var refill: Bool = false
+}

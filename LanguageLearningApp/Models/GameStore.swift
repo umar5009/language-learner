@@ -1,0 +1,225 @@
+import Foundation
+import Combine
+
+/// Gamified progress: XP, streak, hearts, gems, lesson nodes, and daily quests.
+final class GameStore: ObservableObject {
+    static let shared = GameStore()
+
+    static let maxHearts = 5
+    static let lessonXP = 15
+    static let perfectBonus = 5
+    static let talkXP = 10
+
+    @Published private(set) var xp: Int = 0
+    @Published private(set) var gems: Int = 20
+    @Published private(set) var hearts: Int = GameStore.maxHearts
+    @Published private(set) var streak: Int = 0
+    @Published private(set) var completedLessons: Set<String> = []
+    @Published private(set) var lessonStars: [String: Int] = [:]
+    @Published private(set) var lastPracticeDay: String = ""
+    @Published private(set) var dailyLessonDone = false
+    @Published private(set) var dailySpeakCount = 0
+    @Published private(set) var dailyTalkDone = false
+    @Published private(set) var questClaimed = false
+
+    private let xpKey = "game.xp.v1"
+    private let gemsKey = "game.gems.v1"
+    private let heartsKey = "game.hearts.v1"
+    private let streakKey = "game.streak.v1"
+    private let lessonsKey = "game.lessons.v1"
+    private let starsKey = "game.stars.v1"
+    private let lastDayKey = "game.lastDay.v1"
+    private let heartsDayKey = "game.heartsDay.v1"
+    private let dailyLessonKey = "game.dailyLesson.v1"
+    private let dailySpeakKey = "game.dailySpeak.v1"
+    private let dailyTalkKey = "game.dailyTalk.v1"
+    private let questClaimedKey = "game.questClaimed.v1"
+    private let dailyStampKey = "game.dailyStamp.v1"
+
+    private init() {
+        let defaults = UserDefaults.standard
+        xp = defaults.integer(forKey: xpKey)
+        gems = defaults.object(forKey: gemsKey) as? Int ?? 20
+        hearts = defaults.object(forKey: heartsKey) as? Int ?? Self.maxHearts
+        streak = defaults.integer(forKey: streakKey)
+        if let saved = defaults.array(forKey: lessonsKey) as? [String] {
+            completedLessons = Set(saved)
+        }
+        if let saved = defaults.dictionary(forKey: starsKey) as? [String: Int] {
+            lessonStars = saved
+        }
+        lastPracticeDay = defaults.string(forKey: lastDayKey) ?? ""
+        refreshDailyState()
+        refillHeartsIfNeeded()
+    }
+
+    func lessonKey(courseId: String, nodeId: String) -> String {
+        "\(courseId)#\(nodeId)"
+    }
+
+    func isLessonCompleted(courseId: String, nodeId: String) -> Bool {
+        completedLessons.contains(lessonKey(courseId: courseId, nodeId: nodeId))
+    }
+
+    func stars(courseId: String, nodeId: String) -> Int {
+        lessonStars[lessonKey(courseId: courseId, nodeId: nodeId)] ?? 0
+    }
+
+    func completedCount(courseId: String, nodeIds: [String]) -> Int {
+        nodeIds.filter { isLessonCompleted(courseId: courseId, nodeId: $0) }.count
+    }
+
+    /// First incomplete node is current; earlier nodes stay open for review.
+    func isNodeUnlocked(courseId: String, nodeId: String, orderedIds: [String]) -> Bool {
+        guard let index = orderedIds.firstIndex(of: nodeId) else { return false }
+        if index == 0 { return true }
+        return isLessonCompleted(courseId: courseId, nodeId: orderedIds[index - 1])
+            || isLessonCompleted(courseId: courseId, nodeId: nodeId)
+    }
+
+    func currentNodeId(courseId: String, orderedIds: [String]) -> String? {
+        orderedIds.first { !isLessonCompleted(courseId: courseId, nodeId: $0) } ?? orderedIds.last
+    }
+
+    func loseHeart() {
+        guard hearts > 0 else { return }
+        hearts -= 1
+        persist()
+    }
+
+    func restoreHeart() {
+        hearts = min(Self.maxHearts, hearts + 1)
+        persist()
+    }
+
+    func refillHeartsWithGems() -> Bool {
+        guard gems >= 10, hearts < Self.maxHearts else { return false }
+        gems -= 10
+        hearts = Self.maxHearts
+        persist()
+        return true
+    }
+
+    func recordSpeakingTurn() {
+        refreshDailyState()
+        dailySpeakCount += 1
+        persist()
+    }
+
+    func recordTalkSession() {
+        refreshDailyState()
+        dailyTalkDone = true
+        addXP(Self.talkXP)
+        markPracticedToday()
+        persist()
+    }
+
+    func completeLesson(courseId: String, nodeId: String, correct: Int, total: Int) {
+        refreshDailyState()
+        let key = lessonKey(courseId: courseId, nodeId: nodeId)
+        let percent = total > 0 ? Int((Double(correct) / Double(total) * 100).rounded()) : 0
+        let starCount = percent >= 95 ? 3 : (percent >= 80 ? 2 : 1)
+        let previous = lessonStars[key] ?? 0
+        if starCount > previous {
+            lessonStars[key] = starCount
+        }
+        let firstClear = !completedLessons.contains(key)
+        completedLessons.insert(key)
+        var gained = Self.lessonXP
+        if percent == 100 { gained += Self.perfectBonus }
+        if firstClear { gems += 2 }
+        addXP(gained)
+        dailyLessonDone = true
+        markPracticedToday()
+        persist()
+    }
+
+    func claimDailyQuest() -> Bool {
+        refreshDailyState()
+        guard !questClaimed, dailyQuestComplete else { return false }
+        questClaimed = true
+        gems += 8
+        addXP(20)
+        persist()
+        return true
+    }
+
+    var dailyQuestComplete: Bool {
+        dailyLessonDone && dailySpeakCount >= 2 && dailyTalkDone
+    }
+
+    var dailyQuestProgress: Double {
+        var done = 0.0
+        if dailyLessonDone { done += 1 }
+        done += min(Double(dailySpeakCount) / 2.0, 1)
+        if dailyTalkDone { done += 1 }
+        return done / 3.0
+    }
+
+    private func addXP(_ amount: Int) {
+        xp += amount
+    }
+
+    private func markPracticedToday() {
+        let today = Self.dayStamp()
+        if lastPracticeDay == today { return }
+        if lastPracticeDay == Self.dayStamp(offset: -1) {
+            streak += 1
+        } else {
+            streak = 1
+        }
+        lastPracticeDay = today
+    }
+
+    private func refreshDailyState() {
+        let today = Self.dayStamp()
+        let stamp = UserDefaults.standard.string(forKey: dailyStampKey) ?? ""
+        if stamp != today {
+            dailyLessonDone = false
+            dailySpeakCount = 0
+            dailyTalkDone = false
+            questClaimed = false
+            UserDefaults.standard.set(today, forKey: dailyStampKey)
+            persist()
+        } else {
+            dailyLessonDone = UserDefaults.standard.bool(forKey: dailyLessonKey)
+            dailySpeakCount = UserDefaults.standard.integer(forKey: dailySpeakKey)
+            dailyTalkDone = UserDefaults.standard.bool(forKey: dailyTalkKey)
+            questClaimed = UserDefaults.standard.bool(forKey: questClaimedKey)
+        }
+        if lastPracticeDay != today, lastPracticeDay != Self.dayStamp(offset: -1), !lastPracticeDay.isEmpty {
+            streak = 0
+        }
+    }
+
+    private func refillHeartsIfNeeded() {
+        let today = Self.dayStamp()
+        let stamp = UserDefaults.standard.string(forKey: heartsDayKey) ?? ""
+        if stamp != today {
+            hearts = Self.maxHearts
+            UserDefaults.standard.set(today, forKey: heartsDayKey)
+            persist()
+        }
+    }
+
+    private func persist() {
+        let defaults = UserDefaults.standard
+        defaults.set(xp, forKey: xpKey)
+        defaults.set(gems, forKey: gemsKey)
+        defaults.set(hearts, forKey: heartsKey)
+        defaults.set(streak, forKey: streakKey)
+        defaults.set(Array(completedLessons), forKey: lessonsKey)
+        defaults.set(lessonStars, forKey: starsKey)
+        defaults.set(lastPracticeDay, forKey: lastDayKey)
+        defaults.set(dailyLessonDone, forKey: dailyLessonKey)
+        defaults.set(dailySpeakCount, forKey: dailySpeakKey)
+        defaults.set(dailyTalkDone, forKey: dailyTalkKey)
+        defaults.set(questClaimed, forKey: questClaimedKey)
+    }
+
+    static func dayStamp(offset: Int = 0) -> String {
+        let date = Calendar.current.date(byAdding: .day, value: offset, to: Date()) ?? Date()
+        let comps = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", comps.year ?? 0, comps.month ?? 0, comps.day ?? 0)
+    }
+}
