@@ -67,6 +67,10 @@ struct LearnPathView: View {
                         .foregroundStyle(GameTheme.muted)
                 }
                 Spacer()
+                Image(currentLevelIcon)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 44, height: 44)
             }
             HStack(spacing: 8) {
                 GameStatChip(icon: "flame.fill", value: "\(gameStore.streak)", tint: .orange)
@@ -101,11 +105,15 @@ struct LearnPathView: View {
             }
             Spacer()
             if unitGood {
-                Image(systemName: "star.fill")
-                    .foregroundStyle(.white)
+                Image("PathStar")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 36, height: 36)
             } else {
-                Image(systemName: "list.bullet.rectangle")
-                    .foregroundStyle(.white.opacity(0.9))
+                Image(levelIconName(for: unit.level))
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 36, height: 36)
             }
         }
         .padding(16)
@@ -121,20 +129,21 @@ struct LearnPathView: View {
     private func path(for unit: LessonUnit) -> some View {
         VStack(spacing: 18) {
             ForEach(Array(unit.nodes.enumerated()), id: \.element.id) { index, node in
-                nodeRow(node, index: index)
+                nodeRow(node, unit: unit, index: index)
                     .id(node.id)
             }
         }
         .padding(.vertical, 8)
     }
 
-    private func nodeRow(_ node: LessonNode, index: Int) -> some View {
+    private func nodeRow(_ node: LessonNode, unit: LessonUnit, index: Int) -> some View {
         let unlocked = gameStore.isNodeUnlocked(courseId: course.id, nodeId: node.id, orderedIds: orderedIds)
         let done = gameStore.isLessonCompleted(courseId: course.id, nodeId: node.id)
         let current = gameStore.currentNodeId(courseId: course.id, orderedIds: orderedIds) == node.id
         let score = gameStore.scoreLabel(courseId: course.id, nodeId: node.id)
         let goodScore = gameStore.hasGoodScore(courseId: course.id, nodeId: node.id)
         let offset: CGFloat = [0, 46, 70, 46, 0, -46][index % 6]
+        let size: CGFloat = current ? 86 : 74
 
         return VStack(spacing: 8) {
             if current {
@@ -154,15 +163,35 @@ struct LearnPathView: View {
                 }
                 activeNode = node
             } label: {
-                ZStack {
-                    Circle()
-                        .fill(done ? GameTheme.gold : (unlocked ? GameTheme.path : GameTheme.locked))
-                        .frame(width: current ? 86 : 74, height: current ? 86 : 74)
-                        .shadow(color: (unlocked ? GameTheme.pathDark : .black).opacity(0.45), radius: 0, y: 6)
-                    Image(systemName: done ? (goodScore ? "star.fill" : "checkmark") : (unlocked ? node.kind.icon : "lock.fill"))
-                        .font(.title.bold())
-                        .foregroundStyle(.white)
+                Group {
+                    if done {
+                        Image("PathStar")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: size, height: size)
+                    } else {
+                        ZStack {
+                            Circle()
+                                .fill(unlocked ? GameTheme.path : GameTheme.locked)
+                                .frame(width: size, height: size)
+                            Image(levelIconName(for: unit.level))
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: size * 0.70, height: size * 0.70)
+                                .opacity(unlocked ? 1 : 0.42)
+                            if !unlocked {
+                                Image(systemName: "lock.fill")
+                                    .font(.caption.bold())
+                                    .foregroundStyle(.white)
+                                    .padding(5)
+                                    .background(Color.black.opacity(0.45))
+                                    .clipShape(Circle())
+                                    .offset(x: size * 0.28, y: size * 0.28)
+                            }
+                        }
+                    }
                 }
+                .shadow(color: (unlocked || done ? GameTheme.pathDark : .black).opacity(0.45), radius: 0, y: 6)
             }
             .disabled(!unlocked)
             Text(node.title)
@@ -176,6 +205,22 @@ struct LearnPathView: View {
         }
         .offset(x: offset)
         .padding(.vertical, 4)
+    }
+
+    private var currentLevelIcon: String {
+        let currentId = gameStore.currentNodeId(courseId: course.id, orderedIds: orderedIds)
+        let unit = units.first { unit in unit.nodes.contains { $0.id == currentId } } ?? units.first
+        return levelIconName(for: unit?.level ?? "A1")
+    }
+
+    private func levelIconName(for level: String) -> String {
+        switch ExamScoreMapper.cefrBase(from: level) {
+        case "A2": return "LevelDog"
+        case "B1": return "LevelTurtle"
+        case "B2": return "LevelLion"
+        case "C1", "C2": return "LevelRocket"
+        default: return "LevelFish"
+        }
     }
 
     private var examFooter: some View {

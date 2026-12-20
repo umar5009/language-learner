@@ -137,6 +137,7 @@ struct LessonSessionView: View {
             Text(profile.text(.dragToFill))
                 .font(.caption)
                 .foregroundStyle(GameTheme.muted)
+                .frame(maxWidth: .infinity)
                 .padding(.horizontal, 20)
                 .padding(.top, 10)
 
@@ -171,9 +172,9 @@ struct LessonSessionView: View {
     private func promptHeader(_ item: DrillItem) -> some View {
         HStack(alignment: .center, spacing: 14) {
             Button {
-                let spoken = bubbleSpeech(item)
-                if !spoken.isEmpty {
-                    voice.speak(spoken, courseId: course.id)
+                let spoken = promptSpeech(item)
+                if !spoken.text.isEmpty {
+                    voice.speak(spoken.text, courseId: spoken.courseId)
                 }
             } label: {
                 Image(systemName: "speaker.wave.2.fill")
@@ -194,33 +195,57 @@ struct LessonSessionView: View {
     }
 
     private var dropBoxes: some View {
-        FlowLayout(spacing: 10) {
-            ForEach(Array(slots.enumerated()), id: \.offset) { index, tileId in
-                dropBox(index: index, tileId: tileId)
+        GeometryReader { geo in
+            let metrics = DropBoxMetrics(width: geo.size.width, count: slots.count)
+            let rows = stride(from: 0, to: slots.count, by: metrics.columns).map { start in
+                Array(start..<min(start + metrics.columns, slots.count))
             }
+            VStack(spacing: metrics.spacing) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                    HStack(spacing: metrics.spacing) {
+                        ForEach(row, id: \.self) { index in
+                            dropBox(
+                                index: index,
+                                tileId: slots[index],
+                                width: metrics.boxWidth,
+                                height: metrics.boxHeight
+                            )
+                        }
+                    }
+                }
+            }
+            .frame(width: geo.size.width, height: geo.size.height, alignment: .center)
         }
-        .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+        .frame(height: dropAreaHeight)
     }
 
-    private func dropBox(index: Int, tileId: UUID?) -> some View {
+    private var dropAreaHeight: CGFloat {
+        let count = max(slots.count, 1)
+        if count == 1 { return 160 }
+        if count == 2 { return 140 }
+        return 220
+    }
+
+    private func dropBox(index: Int, tileId: UUID?, width: CGFloat, height: CGFloat) -> some View {
         let tile = tileId.flatMap { id in puzzleTiles.first { $0.id == id } }
         return ZStack {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: tile == nil ? [7, 5] : []))
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(style: StrokeStyle(lineWidth: 2.5, dash: tile == nil ? [8, 6] : []))
                 .foregroundStyle(tile == nil ? Color.white.opacity(0.28) : Color.white.opacity(0.16))
                 .background(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .fill(tile == nil ? Color.white.opacity(0.03) : Color(red: 0.16, green: 0.19, blue: 0.24))
                 )
             if let tile {
                 Text(tile.text)
-                    .font(.body.weight(.semibold))
+                    .font(height >= 100 ? .title2.weight(.semibold) : .title3.weight(.semibold))
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 12)
+                    .minimumScaleFactor(0.6)
+                    .padding(.horizontal, 14)
             }
         }
-        .frame(minWidth: slots.count == 1 ? 180 : 92, minHeight: 52)
-        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .frame(width: width, height: height)
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .onTapGesture {
             guard !checked, tileId != nil else { return }
             slots[index] = nil
@@ -533,9 +558,19 @@ struct LessonSessionView: View {
         }
     }
 
-    private func bubbleSpeech(_ item: DrillItem) -> String {
-        if !item.speakText.isEmpty { return item.speakText }
-        return item.answer
+    private func promptSpeech(_ item: DrillItem) -> (text: String, courseId: String) {
+        let text = bubbleText(item)
+        return (text, promptUsesEnglish(item) ? "ielts_english" : course.id)
+    }
+
+    private func promptUsesEnglish(_ item: DrillItem) -> Bool {
+        if course.id == "ielts_english" { return true }
+        switch item.kind {
+        case .selectWord, .wordBank:
+            return true
+        default:
+            return false
+        }
     }
 
     private func start() async {
@@ -581,9 +616,9 @@ struct LessonSessionView: View {
                 puzzleTiles = []
                 slots = [nil]
             }
-            let spoken = bubbleSpeech(current)
-            if !spoken.isEmpty, current.kind != .matchPairs {
-                voice.speak(spoken, courseId: course.id)
+            let spoken = promptSpeech(current)
+            if !spoken.text.isEmpty, current.kind != .matchPairs {
+                voice.speak(spoken.text, courseId: spoken.courseId)
             }
         } else {
             puzzleTiles = []
@@ -684,6 +719,39 @@ struct LessonSessionView: View {
 private struct PuzzleTile: Identifiable, Hashable {
     let id = UUID()
     let text: String
+}
+
+private struct DropBoxMetrics {
+    let columns: Int
+    let boxWidth: CGFloat
+    let boxHeight: CGFloat
+    let spacing: CGFloat
+
+    init(width: CGFloat, count: Int) {
+        let boxes = max(count, 1)
+        let pad = width >= 700
+        spacing = pad ? 16 : 12
+
+        if boxes == 1 {
+            columns = 1
+            let maxWidth: CGFloat = pad ? 560 : 320
+            let minWidth: CGFloat = pad ? 380 : 240
+            boxWidth = min(max(width * 0.78, minWidth), maxWidth)
+            boxHeight = pad ? 132 : 100
+        } else if boxes == 2 {
+            columns = 2
+            let maxWidth: CGFloat = pad ? 300 : 168
+            boxWidth = min(max((width - spacing) / 2, pad ? 220 : 132), maxWidth)
+            boxHeight = pad ? 112 : 84
+        } else {
+            let minWidth: CGFloat = pad ? 150 : 108
+            let fit = max(1, Int((width + spacing) / (minWidth + spacing)))
+            columns = min(boxes, min(fit, pad ? 4 : 3))
+            let maxWidth: CGFloat = pad ? 220 : 140
+            boxWidth = min(max((width - spacing * CGFloat(columns - 1)) / CGFloat(columns), minWidth), maxWidth)
+            boxHeight = pad ? 92 : 72
+        }
+    }
 }
 
 private struct FlowLayout: Layout {
