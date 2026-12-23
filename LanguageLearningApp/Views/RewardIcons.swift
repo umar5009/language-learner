@@ -1,0 +1,155 @@
+import SwiftUI
+
+struct RewardChestIcon: View {
+    var open: Bool
+    var glow: Bool = false
+
+    var body: some View {
+        ZStack {
+            if glow {
+                Circle()
+                    .fill(GameTheme.gold.opacity(0.28))
+                    .frame(width: 188, height: 188)
+                    .blur(radius: 10)
+            }
+            Image(open ? "ChestOpen" : "ChestClosed")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 176, height: 176)
+                .scaleEffect(open ? 1.08 : 1)
+                .rotationEffect(.degrees(open ? -4 : 0))
+        }
+        .frame(width: 196, height: 188)
+        .animation(.spring(response: 0.48, dampingFraction: 0.62), value: open)
+    }
+}
+
+struct StreakFlameIcon: View {
+    var size: CGFloat = 92
+    var pulse: Bool = false
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(Color.orange.opacity(0.2))
+                .frame(width: size * 1.28, height: size * 1.28)
+                .scaleEffect(pulse ? 1.1 : 0.94)
+            Image("StreakFlame")
+                .resizable()
+                .scaledToFit()
+                .frame(width: size, height: size)
+                .scaleEffect(pulse ? 1.08 : 1)
+                .rotationEffect(.degrees(pulse ? 4 : -3))
+        }
+    }
+}
+
+struct LifeHeartIcon: View {
+    var filled: Bool
+    var size: CGFloat = 18
+    var pulse: Bool = false
+
+    var body: some View {
+        Image(filled ? "LifeHeart" : "LifeHeartEmpty")
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .scaleEffect(pulse ? 1.28 : 1)
+            .opacity(filled ? 1 : 0.72)
+    }
+}
+
+struct LifeHeartRow: View {
+    let remaining: Int
+    var pulse: Bool = false
+    var size: CGFloat = 16
+
+    var body: some View {
+        HStack(spacing: 3) {
+            ForEach(0..<GameStore.maxHearts, id: \.self) { index in
+                LifeHeartIcon(
+                    filled: index < remaining,
+                    size: size,
+                    pulse: pulse && index == max(remaining - 1, 0)
+                )
+            }
+        }
+        .accessibilityLabel("\(remaining) lives remaining")
+    }
+}
+
+struct AchievementBadgeIcon: View {
+    let symbol: String
+    let tint: Color
+    var locked: Bool = false
+
+    var body: some View {
+        ZStack {
+            if locked {
+                Circle()
+                    .fill(GameTheme.locked)
+                    .frame(width: 64, height: 64)
+                Image(systemName: "lock.fill")
+                    .font(.title3.bold())
+                    .foregroundStyle(GameTheme.muted)
+            } else {
+                Image("BadgeMedal")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 68, height: 68)
+                    .shadow(color: tint.opacity(0.35), radius: 8)
+            }
+        }
+        .frame(width: 68, height: 68)
+    }
+}
+
+struct ConfettiBurst: View {
+    @State private var animate = false
+    private let colors: [Color] = [GameTheme.gold, GameTheme.path, GameTheme.gem, .orange, GameTheme.heart, .white]
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<22, id: \.self) { index in
+                Capsule()
+                    .fill(colors[index % colors.count])
+                    .frame(width: index.isMultiple(of: 3) ? 7 : 5, height: 14)
+                    .offset(
+                        x: animate ? CGFloat((index % 11) - 5) * 22 : 0,
+                        y: animate ? -90 - CGFloat(index % 6) * 18 : 8
+                    )
+                    .rotationEffect(.degrees(animate ? Double(index * 32) : 0))
+                    .opacity(animate ? 0 : 1)
+            }
+        }
+        .onAppear {
+            withAnimation(.easeOut(duration: 1.15)) {
+                animate = true
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+struct CorrectAnswerBurst: View {
+    @State private var pop = false
+
+    var body: some View {
+        ZStack {
+            ConfettiBurst()
+            Image("PathStar")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 78, height: 78)
+                .scaleEffect(pop ? 1 : 0.2)
+                .opacity(pop ? 1 : 0)
+                .shadow(color: GameTheme.gold.opacity(0.5), radius: 16)
+        }
+        .onAppear {
+            withAnimation(.spring(response: 0.38, dampingFraction: 0.52)) {
+                pop = true
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}

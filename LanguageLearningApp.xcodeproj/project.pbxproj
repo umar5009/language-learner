@@ -63,6 +63,18 @@
 		AA00000000000000000000AC /* correct-answer.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000AD /* correct-answer.mp3 */; };
 		AA00000000000000000000AE /* wrong-answer.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000AF /* wrong-answer.wav */; };
 		AA00000000000000000000B2 /* LessonWordGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000B3 /* LessonWordGenerator.swift */; };
+		AA00000000000000000000B4 /* RewardIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000B5 /* RewardIcons.swift */; };
+		AA00000000000000000000B6 /* StageCelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000B7 /* StageCelebrationView.swift */; };
+		AA00000000000000000000B8 /* StreakCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000B9 /* StreakCalendarView.swift */; };
+		AA00000000000000000000BA /* stage-pass.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000BB /* stage-pass.wav */; };
+		AA00000000000000000000BC /* streak.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000BD /* streak.wav */; };
+		AA00000000000000000000BE /* chest-open.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000BF /* chest-open.wav */; };
+		AA00000000000000000000C0 /* heart-gain.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C1 /* heart-gain.wav */; };
+		AA00000000000000000000C2 /* heart-loss.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C3 /* heart-loss.wav */; };
+		AA00000000000000000000C4 /* goal.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C5 /* goal.wav */; };
+		AA00000000000000000000C6 /* PathMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C7 /* PathMapView.swift */; };
+		AA00000000000000000000C8 /* walk.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C9 /* walk.wav */; };
+		AA00000000000000000000CA /* flag.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000CB /* flag.wav */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -123,6 +135,18 @@
 		AA00000000000000000000AD /* correct-answer.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "correct-answer.mp3"; sourceTree = "<group>"; };
 		AA00000000000000000000AF /* wrong-answer.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "wrong-answer.wav"; sourceTree = "<group>"; };
 		AA00000000000000000000B3 /* LessonWordGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonWordGenerator.swift; sourceTree = "<group>"; };
+		AA00000000000000000000B5 /* RewardIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardIcons.swift; sourceTree = "<group>"; };
+		AA00000000000000000000B7 /* StageCelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageCelebrationView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000B9 /* StreakCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalendarView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000BB /* stage-pass.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "stage-pass.wav"; sourceTree = "<group>"; };
+		AA00000000000000000000BD /* streak.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "streak.wav"; sourceTree = "<group>"; };
+		AA00000000000000000000BF /* chest-open.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "chest-open.wav"; sourceTree = "<group>"; };
+		AA00000000000000000000C1 /* heart-gain.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "heart-gain.wav"; sourceTree = "<group>"; };
+		AA00000000000000000000C3 /* heart-loss.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "heart-loss.wav"; sourceTree = "<group>"; };
+		AA00000000000000000000C5 /* goal.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "goal.wav"; sourceTree = "<group>"; };
+		AA00000000000000000000C7 /* PathMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathMapView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000C9 /* walk.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "walk.wav"; sourceTree = "<group>"; };
+		AA00000000000000000000CB /* flag.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "flag.wav"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -233,6 +257,10 @@
 				AA00000000000000000000A1 /* GameProfileView.swift */,
 				AA00000000000000000000A3 /* MainTabView.swift */,
 				AA00000000000000000000A9 /* MatchLinesBoard.swift */,
+				AA00000000000000000000B5 /* RewardIcons.swift */,
+				AA00000000000000000000B7 /* StageCelebrationView.swift */,
+				AA00000000000000000000B9 /* StreakCalendarView.swift */,
+				AA00000000000000000000C7 /* PathMapView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -251,6 +279,14 @@
 			children = (
 				AA00000000000000000000AD /* correct-answer.mp3 */,
 				AA00000000000000000000AF /* wrong-answer.wav */,
+				AA00000000000000000000BB /* stage-pass.wav */,
+				AA00000000000000000000BD /* streak.wav */,
+				AA00000000000000000000BF /* chest-open.wav */,
+				AA00000000000000000000C1 /* heart-gain.wav */,
+				AA00000000000000000000C3 /* heart-loss.wav */,
+				AA00000000000000000000C5 /* goal.wav */,
+				AA00000000000000000000C9 /* walk.wav */,
+				AA00000000000000000000CB /* flag.wav */,
 			);
 			path = Sounds;
 			sourceTree = "<group>";
@@ -318,6 +354,14 @@
 				AA0000000000000000000072 /* LaunchScreen.storyboard in Resources */,
 				AA00000000000000000000AC /* correct-answer.mp3 in Resources */,
 				AA00000000000000000000AE /* wrong-answer.wav in Resources */,
+				AA00000000000000000000BA /* stage-pass.wav in Resources */,
+				AA00000000000000000000BC /* streak.wav in Resources */,
+				AA00000000000000000000BE /* chest-open.wav in Resources */,
+				AA00000000000000000000C0 /* heart-gain.wav in Resources */,
+				AA00000000000000000000C2 /* heart-loss.wav in Resources */,
+				AA00000000000000000000C4 /* goal.wav in Resources */,
+				AA00000000000000000000C8 /* walk.wav in Resources */,
+				AA00000000000000000000CA /* flag.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -378,6 +422,10 @@
 				AA00000000000000000000A8 /* MatchLinesBoard.swift in Sources */,
 				AA00000000000000000000AA /* AnswerSoundPlayer.swift in Sources */,
 				AA00000000000000000000B2 /* LessonWordGenerator.swift in Sources */,
+				AA00000000000000000000B4 /* RewardIcons.swift in Sources */,
+				AA00000000000000000000B6 /* StageCelebrationView.swift in Sources */,
+				AA00000000000000000000B8 /* StreakCalendarView.swift in Sources */,
+				AA00000000000000000000C6 /* PathMapView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

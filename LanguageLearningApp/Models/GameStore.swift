@@ -22,6 +22,8 @@ final class GameStore: ObservableObject {
     @Published private(set) var dailySpeakCount = 0
     @Published private(set) var dailyTalkDone = false
     @Published private(set) var questClaimed = false
+    @Published private(set) var practicedDays: Set<String> = []
+    @Published private(set) var chestsOpened = 0
 
     private let xpKey = "game.xp.v1"
     private let gemsKey = "game.gems.v1"
@@ -37,6 +39,8 @@ final class GameStore: ObservableObject {
     private let dailyTalkKey = "game.dailyTalk.v1"
     private let questClaimedKey = "game.questClaimed.v1"
     private let dailyStampKey = "game.dailyStamp.v1"
+    private let practicedDaysKey = "game.practicedDays.v1"
+    private let chestsKey = "game.chests.v1"
 
     private init() {
         let defaults = UserDefaults.standard
@@ -58,6 +62,12 @@ final class GameStore: ObservableObject {
             lessonScores = saved.compactMapValues { $0 as? String }
         }
         lastPracticeDay = defaults.string(forKey: lastDayKey) ?? ""
+        if let saved = defaults.array(forKey: practicedDaysKey) as? [String] {
+            practicedDays = Set(saved)
+        } else if !lastPracticeDay.isEmpty {
+            practicedDays = [lastPracticeDay]
+        }
+        chestsOpened = defaults.integer(forKey: chestsKey)
         refreshDailyState()
         refillHeartsIfNeeded()
     }
@@ -192,8 +202,32 @@ final class GameStore: ObservableObject {
         questClaimed = true
         gems += 8
         addXP(20)
+        chestsOpened += 1
         persist()
         return true
+    }
+
+    func openLessonChest() {
+        gems += 5
+        chestsOpened += 1
+        persist()
+    }
+
+    func practiced(on stamp: String) -> Bool {
+        practicedDays.contains(stamp)
+    }
+
+    var unlockedAchievements: [String] {
+        var items: [String] = []
+        if !completedLessons.isEmpty { items.append("first-stage") }
+        if streak >= 3 { items.append("streak-3") }
+        if streak >= 7 { items.append("streak-7") }
+        if xp >= 100 { items.append("xp-100") }
+        if chestsOpened > 0 { items.append("chest") }
+        if lessonScores.values.contains(where: { $0.hasPrefix("10/") || $0.split(separator: "/").first == $0.split(separator: "/").last }) {
+            items.append("perfect")
+        }
+        return items
     }
 
     var dailyQuestComplete: Bool {
@@ -221,6 +255,7 @@ final class GameStore: ObservableObject {
             streak = 1
         }
         lastPracticeDay = today
+        practicedDays.insert(today)
     }
 
     private func refreshDailyState() {
@@ -268,6 +303,8 @@ final class GameStore: ObservableObject {
         defaults.set(dailySpeakCount, forKey: dailySpeakKey)
         defaults.set(dailyTalkDone, forKey: dailyTalkKey)
         defaults.set(questClaimed, forKey: questClaimedKey)
+        defaults.set(Array(practicedDays), forKey: practicedDaysKey)
+        defaults.set(chestsOpened, forKey: chestsKey)
     }
 
     static func dayStamp(offset: Int = 0) -> String {

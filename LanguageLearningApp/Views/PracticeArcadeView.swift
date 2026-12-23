@@ -8,6 +8,8 @@ struct PracticeArcadeView: View {
     @EnvironmentObject var gameStore: GameStore
 
     @State private var session: PracticeLaunch?
+    @State private var chestOpen = false
+    @State private var chestBounce = false
 
     private var practicedWeeks: [CourseWeek] {
         course.weeks.filter { week in
@@ -96,25 +98,35 @@ struct PracticeArcadeView: View {
 
     private var questCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(profile.text(.dailyQuest))
-                .font(.caption.bold())
-                .foregroundStyle(GameTheme.muted)
-            Text(profile.text(.dailyQuestBody))
-                .font(.headline)
-                .foregroundStyle(GameTheme.text)
-            ProgressView(value: gameStore.dailyQuestProgress)
-                .tint(GameTheme.gold)
+            HStack(alignment: .center, spacing: 12) {
+                RewardChestIcon(open: chestOpen || gameStore.questClaimed, glow: gameStore.dailyQuestComplete && !gameStore.questClaimed)
+                    .scaleEffect(0.62)
+                    .frame(width: 118, height: 112)
+                    .scaleEffect(chestBounce ? 1.08 : 1)
+                    .rotationEffect(.degrees(chestBounce ? 3 : -2))
+                    .onTapGesture { claimChest() }
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(profile.text(.dailyQuest))
+                        .font(.caption.bold())
+                        .foregroundStyle(GameTheme.muted)
+                    Text(profile.text(.dailyQuestBody))
+                        .font(.headline)
+                        .foregroundStyle(GameTheme.text)
+                    ProgressView(value: gameStore.dailyQuestProgress)
+                        .tint(GameTheme.gold)
+                }
+            }
             HStack {
                 questFlag(profile.text(.questLesson), done: gameStore.dailyLessonDone)
                 questFlag(profile.text(.questSpeak), done: gameStore.dailySpeakCount >= 2)
                 questFlag(profile.text(.questTalk), done: gameStore.dailyTalkDone)
             }
             if gameStore.dailyQuestComplete && !gameStore.questClaimed {
-                GamePrimaryButton(title: profile.text(.claimReward), fill: GameTheme.gold) {
-                    _ = gameStore.claimDailyQuest()
+                GamePrimaryButton(title: "OPEN CHEST", fill: GameTheme.gold) {
+                    claimChest()
                 }
             } else if gameStore.questClaimed {
-                Text(profile.text(.completed))
+                Text(chestOpen ? "+8 gems · +20 XP" : profile.text(.completed))
                     .font(.caption.bold())
                     .foregroundStyle(GameTheme.path)
             }
@@ -122,6 +134,21 @@ struct PracticeArcadeView: View {
         .padding()
         .background(GameTheme.card)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .onAppear {
+            guard gameStore.dailyQuestComplete && !gameStore.questClaimed else { return }
+            withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) {
+                chestBounce = true
+            }
+        }
+    }
+
+    private func claimChest() {
+        guard gameStore.dailyQuestComplete, !gameStore.questClaimed else { return }
+        AnswerSoundPlayer.shared.playChestOpen()
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.7)) {
+            chestOpen = true
+        }
+        _ = gameStore.claimDailyQuest()
     }
 
     private func questFlag(_ title: String, done: Bool) -> some View {

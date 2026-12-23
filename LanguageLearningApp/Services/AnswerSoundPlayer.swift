@@ -19,6 +19,38 @@ final class AnswerSoundPlayer {
         play(resource: "wrong-answer", ext: "wav", then: nil)
     }
 
+    func playStagePass() {
+        play(resource: "stage-pass", ext: "wav", then: nil)
+    }
+
+    func playStreak() {
+        play(resource: "streak", ext: "wav", then: nil)
+    }
+
+    func playChestOpen() {
+        play(resource: "chest-open", ext: "wav", then: nil)
+    }
+
+    func playHeartGain() {
+        play(resource: "heart-gain", ext: "wav", then: nil)
+    }
+
+    func playHeartLoss() {
+        play(resource: "heart-loss", ext: "wav", then: nil)
+    }
+
+    func playGoal() {
+        play(resource: "goal", ext: "wav", then: nil)
+    }
+
+    func playWalk() {
+        play(resource: "walk", ext: "wav", then: nil)
+    }
+
+    func playFlag() {
+        play(resource: "flag", ext: "wav", then: nil)
+    }
+
     func stop() {
         generation += 1
         player?.stop()

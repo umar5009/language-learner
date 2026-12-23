@@ -8,6 +8,7 @@ struct GameProfileView: View {
     @EnvironmentObject var progressStore: ProgressStore
 
     @State private var showSettings = false
+    @State private var showStreak = false
 
     var body: some View {
         NavigationStack {
@@ -20,10 +21,15 @@ struct GameProfileView: View {
                             .foregroundStyle(GameTheme.text)
 
                         HStack(spacing: 10) {
-                            statBox(profile.text(.streak), "\(gameStore.streak)", "flame.fill", .orange)
-                            statBox("XP", "\(gameStore.xp)", "bolt.fill", GameTheme.gold)
-                            statBox(profile.text(.hearts), "\(gameStore.hearts)", "heart.fill", GameTheme.heart)
+                            Button { showStreak = true } label: {
+                                statBox(profile.text(.streak), "\(gameStore.streak)", image: "StreakFlame", tint: .orange)
+                            }
+                            .buttonStyle(.plain)
+                            statBox("XP", "\(gameStore.xp)", icon: "bolt.fill", tint: GameTheme.gold)
+                            statBox(profile.text(.hearts), "\(gameStore.hearts)", image: "LifeHeart", tint: GameTheme.heart)
                         }
+
+                        achievementRow
 
                         VStack(alignment: .leading, spacing: 8) {
                             Text(course.name).font(.title3.bold()).foregroundStyle(GameTheme.text)
@@ -60,12 +66,56 @@ struct GameProfileView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
+            .sheet(isPresented: $showStreak) {
+                StreakCalendarView()
+            }
         }
     }
 
-    private func statBox(_ title: String, _ value: String, _ icon: String, _ tint: Color) -> some View {
+    private var achievementRow: some View {
+        let unlocked = Set(gameStore.unlockedAchievements)
+        let badges: [(String, String, String, Color)] = [
+            ("first-stage", "First stage", "flag.fill", GameTheme.path),
+            ("streak-3", "3-day streak", "flame.fill", .orange),
+            ("streak-7", "7-day streak", "flame.circle.fill", GameTheme.gold),
+            ("xp-100", "100 XP", "bolt.fill", GameTheme.gold),
+            ("chest", "Chest opened", "shippingbox.fill", GameTheme.gem),
+            ("perfect", "Perfect stage", "star.fill", GameTheme.gold)
+        ]
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Achievements")
+                .font(.headline)
+                .foregroundStyle(GameTheme.text)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 14) {
+                    ForEach(badges, id: \.0) { badge in
+                        VStack(spacing: 6) {
+                            AchievementBadgeIcon(symbol: badge.2, tint: badge.3, locked: !unlocked.contains(badge.0))
+                            Text(badge.1)
+                                .font(.caption2)
+                                .foregroundStyle(GameTheme.muted)
+                                .frame(width: 72)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                }
+            }
+        }
+        .padding()
+        .background(GameTheme.card)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private func statBox(_ title: String, _ value: String, icon: String? = nil, image: String? = nil, tint: Color) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: icon).foregroundStyle(tint)
+            if let image {
+                Image(image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 28, height: 28)
+            } else if let icon {
+                Image(systemName: icon).foregroundStyle(tint)
+            }
             Text(value).font(.title2.bold().monospacedDigit()).foregroundStyle(GameTheme.text)
             Text(title).font(.caption).foregroundStyle(GameTheme.muted)
         }

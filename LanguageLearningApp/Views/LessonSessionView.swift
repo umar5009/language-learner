@@ -29,6 +29,12 @@ struct LessonSessionView: View {
     @State private var speakScore: Int?
     @State private var matchRights: [String] = []
     @State private var loadingDrills = true
+    @State private var streakBefore = 0
+    @State private var heartPulse = false
+    @State private var shakeWrong = false
+    @State private var chestAwarded = false
+    @State private var showCorrectBurst = false
+    @State private var questionPop = false
 
     private var placedIds: [UUID] {
         slots.compactMap { $0 }
@@ -55,16 +61,33 @@ struct LessonSessionView: View {
             if finished {
                 resultsView
             } else if let current {
-                VStack(spacing: 0) {
-                    topBar
-                        .padding(.horizontal, 18)
-                        .padding(.top, 8)
-                    if usesPuzzleBoard {
-                        puzzleBoard(current)
-                    } else if current.kind == .matchPairs {
-                        matchBoard(current)
-                    } else {
-                        legacyBoard(current)
+                ZStack {
+                    VStack(spacing: 0) {
+                        topBar
+                            .padding(.horizontal, 18)
+                            .padding(.top, 8)
+                        Group {
+                            if usesPuzzleBoard {
+                                puzzleBoard(current)
+                            } else if current.kind == .matchPairs {
+                                matchBoard(current)
+                            } else {
+                                legacyBoard(current)
+                            }
+                        }
+                        .id(index)
+                        .scaleEffect(questionPop ? 1 : 0.94)
+                        .opacity(questionPop ? 1 : 0)
+                        .offset(x: shakeWrong ? 12 : 0)
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .trailing).combined(with: .opacity),
+                            removal: .move(edge: .leading).combined(with: .opacity)
+                        ))
+                    }
+                    .animation(.spring(response: 0.42, dampingFraction: 0.86), value: index)
+                    if showCorrectBurst {
+                        CorrectAnswerBurst()
+                            .offset(y: -20)
                     }
                 }
             } else {
@@ -108,11 +131,19 @@ struct LessonSessionView: View {
                 }
             }
             .frame(height: 14)
-            HStack(spacing: 4) {
-                Image(systemName: "heart.fill").foregroundStyle(GameTheme.heart)
-                Text("\(gameStore.hearts)")
-                    .font(.subheadline.bold().monospacedDigit())
-                    .foregroundStyle(GameTheme.heart)
+            LifeHeartRow(remaining: gameStore.hearts, pulse: heartPulse, size: 15)
+            .onChange(of: gameStore.hearts) { oldValue, newValue in
+                withAnimation(.spring(response: 0.28, dampingFraction: 0.45)) {
+                    heartPulse = true
+                }
+                if newValue < oldValue {
+                    AnswerSoundPlayer.shared.playHeartLoss()
+                } else if newValue > oldValue {
+                    AnswerSoundPlayer.shared.playHeartGain()
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.28) {
+                    withAnimation(.easeOut(duration: 0.2)) { heartPulse = false }
+                }
             }
         }
         .frame(height: 28)
@@ -487,25 +518,26 @@ struct LessonSessionView: View {
         .padding()
         .background(wasCorrect ? GameTheme.pathDark : GameTheme.heart.opacity(0.85))
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .scaleEffect(wasCorrect ? 1.02 : 1)
+        .offset(x: shakeWrong ? 8 : 0)
+        .animation(wasCorrect ? .spring(response: 0.32, dampingFraction: 0.55) : .default, value: checked)
     }
 
     private var resultsView: some View {
-        VStack(spacing: 18) {
-            Spacer()
-            Image(systemName: "star.circle.fill")
-                .font(.system(size: 72))
-                .foregroundStyle(GameTheme.gold)
-            Text(profile.text(.lessonComplete))
-                .font(.largeTitle.bold())
-                .foregroundStyle(GameTheme.text)
-            Text("\(correctCount)/\(drills.count) · +\(GameStore.lessonXP) XP")
-                .foregroundStyle(GameTheme.muted)
-            Spacer()
-            GamePrimaryButton(title: profile.text(.continueButton)) {
-                dismiss()
-            }
-        }
-        .padding(24)
+        StageCelebrationView(
+            scoreText: "\(correctCount)/\(drills.count)",
+            xpText: "+\(GameStore.lessonXP) XP",
+            streak: gameStore.streak,
+            streakIncreased: gameStore.streak > streakBefore || (streakBefore == 0 && gameStore.streak > 0),
+            showChest: awardsLessonCredit && !drills.isEmpty && Double(correctCount) / Double(drills.count) >= 0.9,
+            outOfHearts: awardsLessonCredit && gameStore.hearts <= 0 && correctCount < drills.count,
+            onChestOpened: {
+                guard !chestAwarded else { return }
+                chestAwarded = true
+                gameStore.openLessonChest()
+            },
+            onFinished: { dismiss() }
+        )
     }
 
     private var placedTiles: [PuzzleTile] {
@@ -576,6 +608,7 @@ struct LessonSessionView: View {
     private func start() async {
         speech.configure(courseId: course.id)
         voice.preparePlayback()
+        streakBefore = gameStore.streak
         loadingDrills = true
         if let customDrills {
             drills = customDrills
@@ -592,6 +625,7 @@ struct LessonSessionView: View {
     }
 
     private func prepareCurrent() {
+        questionPop = false
         selected = nil
         typed = ""
         connections = [:]
@@ -619,6 +653,9 @@ struct LessonSessionView: View {
             let spoken = promptSpeech(current)
             if !spoken.text.isEmpty, current.kind != .matchPairs {
                 voice.speak(spoken.text, courseId: spoken.courseId)
+            }
+            withAnimation(.spring(response: 0.42, dampingFraction: 0.78)) {
+                questionPop = true
             }
         } else {
             puzzleTiles = []
@@ -652,12 +689,20 @@ struct LessonSessionView: View {
         voice.stop()
         if correct {
             correctCount += 1
+            showCorrectBurst = true
             AnswerSoundPlayer.shared.playCorrect {
                 voice.speak(item.speakText.isEmpty ? item.answer : item.speakText, courseId: course.id)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.15) {
+                showCorrectBurst = false
             }
         } else {
             gameStore.loseHeart()
             AnswerSoundPlayer.shared.playWrong()
+            shakeWrong = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { shakeWrong = false }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.16) { shakeWrong = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) { shakeWrong = false }
         }
     }
 
@@ -668,6 +713,8 @@ struct LessonSessionView: View {
             finished = true
             return
         }
+        showCorrectBurst = false
+        questionPop = false
         if index + 1 >= drills.count {
             if awardsLessonCredit {
                 gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)

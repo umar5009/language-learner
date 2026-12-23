@@ -16,14 +16,22 @@ enum GameTheme {
 }
 
 struct GameStatChip: View {
-    let icon: String
+    var icon: String? = nil
+    var image: String? = nil
     let value: String
     let tint: Color
 
     var body: some View {
         HStack(spacing: 5) {
-            Image(systemName: icon)
-                .foregroundStyle(tint)
+            if let image {
+                Image(image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 16, height: 16)
+            } else if let icon {
+                Image(systemName: icon)
+                    .foregroundStyle(tint)
+            }
             Text(value)
                 .font(.subheadline.bold().monospacedDigit())
                 .foregroundStyle(GameTheme.text)
