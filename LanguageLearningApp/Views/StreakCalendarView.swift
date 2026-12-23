@@ -5,20 +5,46 @@ struct StreakCalendarView: View {
     @EnvironmentObject var gameStore: GameStore
     @State private var flamePulse = false
     @State private var monthOffset = 0
+    @State private var todayFilled = false
+    @State private var weekFill = 0.0
+    @State private var shownStreak = 0
 
     var body: some View {
         NavigationStack {
             ZStack {
-                GameTheme.bg.ignoresSafeArea()
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.08, green: 0.07, blue: 0.10),
+                        Color(red: 0.16, green: 0.08, blue: 0.04),
+                        Color(red: 0.05, green: 0.05, blue: 0.08)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .ignoresSafeArea()
+
                 ScrollView {
                     VStack(spacing: 18) {
-                        StreakFlameIcon(size: 112, pulse: flamePulse)
-                        Text("\(gameStore.streak)")
-                            .font(.system(size: 56, weight: .heavy, design: .rounded))
-                            .foregroundStyle(.orange)
-                        Text("day streak")
-                            .font(.title3.bold())
-                            .foregroundStyle(GameTheme.text)
+                        StreakFlameIcon(size: 118, pulse: flamePulse)
+                            .overlay {
+                                Text("\(shownStreak)")
+                                    .font(.system(size: 36, weight: .heavy, design: .rounded))
+                                    .foregroundStyle(.white)
+                                    .offset(y: 8)
+                            }
+                        Text("You're on a \(gameStore.streak)-day streak")
+                            .font(.title2.bold())
+                            .foregroundStyle(.white)
+                        Text(gameStore.practiced(on: GameStore.dayStamp()) ? "Today is filled in. Keep the flame going." : "Finish a stage today to fill this streak.")
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.72))
+                            .multilineTextAlignment(.center)
+
+                        StreakWeekStrip(
+                            practiced: gameStore.practicedDays,
+                            fillToday: todayFilled,
+                            progress: weekFill
+                        )
 
                         monthHeader
                         weekdayRow
@@ -27,7 +53,7 @@ struct StreakCalendarView: View {
                     .padding(20)
                 }
             }
-            .navigationTitle("Streak")
+            .navigationTitle("Streak Reward")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -36,8 +62,21 @@ struct StreakCalendarView: View {
             }
             .onAppear {
                 AnswerSoundPlayer.shared.playStreak()
+                shownStreak = max(gameStore.streak - (gameStore.practiced(on: GameStore.dayStamp()) ? 1 : 0), 0)
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.7).delay(0.1)) {
+                    shownStreak = gameStore.streak
+                }
                 withAnimation(.easeInOut(duration: 0.75).repeatForever(autoreverses: true)) {
                     flamePulse = true
+                }
+                weekFill = weekProgress(includingToday: false)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                    withAnimation(.spring(response: 0.55, dampingFraction: 0.62)) {
+                        todayFilled = gameStore.practiced(on: GameStore.dayStamp())
+                    }
+                    withAnimation(.easeInOut(duration: 0.8)) {
+                        weekFill = weekProgress(includingToday: true)
+                    }
                 }
             }
         }
@@ -52,7 +91,7 @@ struct StreakCalendarView: View {
         HStack {
             Text(monthDate.formatted(.dateTime.month(.wide).year()))
                 .font(.headline)
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(.white)
             Spacer()
             Button { monthOffset -= 1 } label: {
                 Image(systemName: "chevron.left")
@@ -62,7 +101,7 @@ struct StreakCalendarView: View {
             }
             .disabled(monthOffset >= 0)
         }
-        .foregroundStyle(GameTheme.text)
+        .foregroundStyle(.white)
     }
 
     private var weekdayRow: some View {
@@ -70,7 +109,7 @@ struct StreakCalendarView: View {
             ForEach(["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], id: \.self) { day in
                 Text(day)
                     .font(.caption.bold())
-                    .foregroundStyle(GameTheme.muted)
+                    .foregroundStyle(.white.opacity(0.6))
                     .frame(maxWidth: .infinity)
             }
         }
@@ -81,11 +120,11 @@ struct StreakCalendarView: View {
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 10) {
             ForEach(Array(days.enumerated()), id: \.offset) { _, day in
                 if let day {
-                    let stamp = stamp(for: day)
+                    let stamp = GameStore.dayStamp(for: day)
                     let practised = gameStore.practiced(on: stamp)
                     Text("\(Calendar.current.component(.day, from: day))")
                         .font(.subheadline.bold())
-                        .foregroundStyle(practised ? .black : GameTheme.muted)
+                        .foregroundStyle(practised ? .black : .white.opacity(0.55))
                         .frame(width: 34, height: 34)
                         .background(practised ? Color.orange : Color.clear)
                         .clipShape(Circle())
@@ -95,7 +134,7 @@ struct StreakCalendarView: View {
             }
         }
         .padding()
-        .background(GameTheme.card)
+        .background(Color.white.opacity(0.06))
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
@@ -112,8 +151,12 @@ struct StreakCalendarView: View {
         return days
     }
 
-    private func stamp(for date: Date) -> String {
-        let comps = Calendar.current.dateComponents([.year, .month, .day], from: date)
-        return String(format: "%04d-%02d-%02d", comps.year ?? 0, comps.month ?? 0, comps.day ?? 0)
+    private func weekProgress(includingToday: Bool) -> Double {
+        let stamps = StreakWeekStrip.weekStamps()
+        let done = stamps.filter { stamp in
+            if stamp == GameStore.dayStamp() { return includingToday && gameStore.practiced(on: stamp) }
+            return gameStore.practiced(on: stamp)
+        }.count
+        return Double(done) / 7.0
     }
 }

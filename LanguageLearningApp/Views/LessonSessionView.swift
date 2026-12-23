@@ -30,11 +30,13 @@ struct LessonSessionView: View {
     @State private var matchRights: [String] = []
     @State private var loadingDrills = true
     @State private var streakBefore = 0
-    @State private var heartPulse = false
+    @State private var gemPulse = false
+    @State private var gemDropText: String?
     @State private var shakeWrong = false
     @State private var chestAwarded = false
     @State private var showCorrectBurst = false
     @State private var questionPop = false
+    @State private var chargedCurrent = false
 
     private var placedIds: [UUID] {
         slots.compactMap { $0 }
@@ -71,6 +73,10 @@ struct LessonSessionView: View {
                                 puzzleBoard(current)
                             } else if current.kind == .matchPairs {
                                 matchBoard(current)
+                            } else if current.kind == .speak {
+                                speakBoard(current)
+                            } else if current.kind == .typeListen {
+                                writeBoard(current)
                             } else {
                                 legacyBoard(current)
                             }
@@ -131,18 +137,37 @@ struct LessonSessionView: View {
                 }
             }
             .frame(height: 14)
-            LifeHeartRow(remaining: gameStore.hearts, pulse: heartPulse, size: 15)
-            .onChange(of: gameStore.hearts) { oldValue, newValue in
+            ZStack(alignment: .topTrailing) {
+                GemLifeChip(
+                    imageName: PathPrizeCatalog.nextPrize(for: course, claimed: gameStore.claimedPrizes)?.imageName ?? "PrizeGemRuby",
+                    count: gameStore.gems,
+                    pulse: gemPulse,
+                    compact: true
+                )
+                if let gemDropText {
+                    Text(gemDropText)
+                        .font(.caption2.bold())
+                        .foregroundStyle(GameTheme.heart)
+                        .offset(y: gemPulse ? 18 : 8)
+                        .opacity(gemPulse ? 0 : 1)
+                }
+            }
+            .onChange(of: gameStore.gems) { oldValue, newValue in
                 withAnimation(.spring(response: 0.28, dampingFraction: 0.45)) {
-                    heartPulse = true
+                    gemPulse = true
                 }
                 if newValue < oldValue {
+                    gemDropText = "-\(oldValue - newValue)"
                     AnswerSoundPlayer.shared.playHeartLoss()
                 } else if newValue > oldValue {
+                    gemDropText = "+\(newValue - oldValue)"
                     AnswerSoundPlayer.shared.playHeartGain()
                 }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.28) {
-                    withAnimation(.easeOut(duration: 0.2)) { heartPulse = false }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
+                    withAnimation(.easeOut(duration: 0.2)) {
+                        gemPulse = false
+                        gemDropText = nil
+                    }
                 }
             }
         }
@@ -165,7 +190,7 @@ struct LessonSessionView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 22)
 
-            Text(profile.text(.dragToFill))
+            Text("Drag a word into a box. Tap a filled box to put the word back.")
                 .font(.caption)
                 .foregroundStyle(GameTheme.muted)
                 .frame(maxWidth: .infinity)
@@ -184,19 +209,9 @@ struct LessonSessionView: View {
                     .padding(.bottom, 10)
             }
 
-            PuzzleCheckButton(
-                title: checked ? profile.text(.continueButton).uppercased() : profile.text(.checkPuzzle),
-                enabled: canCheck || checked,
-                fill: checked ? (wasCorrect ? GameTheme.path : GameTheme.heart) : GameTheme.path
-            ) {
-                if checked {
-                    advance()
-                } else {
-                    check(item)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 16)
+            puzzleActions(item)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
         }
     }
 
@@ -278,14 +293,16 @@ struct LessonSessionView: View {
         .frame(width: width, height: height)
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .onTapGesture {
-            guard !checked, tileId != nil else { return }
-            slots[index] = nil
+            returnTile(from: index)
         }
+        .modifier(OptionalDragModifier(id: tileId, enabled: (!checked || !wasCorrect) && tileId != nil))
         .dropDestination(for: String.self) { items, _ in
-            guard !checked, let raw = items.first, let id = UUID(uuidString: raw) else { return false }
+            guard !checked || !wasCorrect, let raw = items.first, let id = UUID(uuidString: raw) else { return false }
             place(id, in: index)
             return true
         }
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(tile == nil ? "Empty box" : "Tap to put \(tile?.text ?? "the word") back")
     }
 
     private var tileBank: some View {
@@ -293,6 +310,11 @@ struct LessonSessionView: View {
             ForEach(puzzleTiles) { tile in
                 let placed = placedIds.contains(tile.id)
                 puzzleChip(tile.text, placeholder: placed)
+                    .onTapGesture {
+                        guard placed else { return }
+                        clear(tile.id)
+                        unlockIfEditing()
+                    }
                     .draggable(tile.id.uuidString) {
                         puzzleChip(tile.text, placeholder: false)
                     }
@@ -300,8 +322,9 @@ struct LessonSessionView: View {
         }
         .frame(maxWidth: .infinity, alignment: .center)
         .dropDestination(for: String.self) { items, _ in
-            guard !checked, let raw = items.first, let id = UUID(uuidString: raw) else { return false }
+            guard let raw = items.first, let id = UUID(uuidString: raw) else { return false }
             clear(id)
+            unlockIfEditing()
             return true
         }
     }
@@ -344,17 +367,7 @@ struct LessonSessionView: View {
             if checked {
                 feedbackBanner
             }
-            PuzzleCheckButton(
-                title: checked ? profile.text(.continueButton).uppercased() : profile.text(.checkPuzzle),
-                enabled: canCheck || checked,
-                fill: checked ? (wasCorrect ? GameTheme.path : GameTheme.heart) : GameTheme.path
-            ) {
-                if checked {
-                    advance()
-                } else {
-                    check(item)
-                }
-            }
+            puzzleActions(item)
         }
         .padding(20)
     }
@@ -367,6 +380,86 @@ struct LessonSessionView: View {
             if checked {
                 feedbackBanner
             }
+            puzzleActions(item)
+        }
+        .padding(20)
+    }
+
+    private func speakBoard(_ item: DrillItem) -> some View {
+        VStack(spacing: 18) {
+            Text("Say these words")
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button {
+                voice.speak(item.speakText.isEmpty ? item.prompt : item.speakText, courseId: course.id)
+            } label: {
+                HStack(spacing: 14) {
+                    Image(systemName: "speaker.wave.2.fill")
+                        .font(.title)
+                        .foregroundStyle(.white)
+                        .frame(width: 56, height: 56)
+                        .background(GameTheme.path)
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    Text(item.prompt)
+                        .font(.largeTitle.bold())
+                        .foregroundStyle(.white)
+                        .minimumScaleFactor(0.6)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .buttonStyle(.plain)
+            Text(item.hint)
+                .font(.subheadline)
+                .foregroundStyle(GameTheme.muted)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            speakBody(item)
+            Spacer(minLength: 8)
+            if checked {
+                feedbackBanner
+            }
+            puzzleActions(item)
+        }
+        .padding(20)
+    }
+
+    private func writeBoard(_ item: DrillItem) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Write the answer")
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+            promptBlock(item)
+            TextField(profile.text(.writeHere), text: $typed, axis: .vertical)
+                .textInputAutocapitalization(.sentences)
+                .padding()
+                .background(GameTheme.card)
+                .foregroundStyle(GameTheme.text)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .disabled(checked)
+            Spacer(minLength: 8)
+            if checked {
+                feedbackBanner
+            }
+            puzzleActions(item)
+        }
+        .padding(20)
+    }
+
+    private func puzzleActions(_ item: DrillItem) -> some View {
+        VStack(spacing: 10) {
+            if checked && !wasCorrect {
+                Button("TRY AGAIN") {
+                    checked = false
+                    wasCorrect = false
+                    shakeWrong = false
+                }
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(Color.white.opacity(0.1))
+                .foregroundStyle(.white)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
             PuzzleCheckButton(
                 title: checked ? profile.text(.continueButton).uppercased() : profile.text(.checkPuzzle),
                 enabled: canCheck || checked,
@@ -379,7 +472,6 @@ struct LessonSessionView: View {
                 }
             }
         }
-        .padding(20)
     }
 
     private func promptBlock(_ item: DrillItem) -> some View {
@@ -524,13 +616,15 @@ struct LessonSessionView: View {
     }
 
     private var resultsView: some View {
-        StageCelebrationView(
+        let percent = drills.isEmpty ? 0 : Int((Double(correctCount) / Double(drills.count) * 100).rounded())
+        let gainedXP = awardsLessonCredit ? GameStore.lessonXP + (percent == 100 ? GameStore.perfectBonus : 0) : 0
+        return StageCelebrationView(
             scoreText: "\(correctCount)/\(drills.count)",
-            xpText: "+\(GameStore.lessonXP) XP",
+            xpText: "+\(gainedXP) XP",
             streak: gameStore.streak,
             streakIncreased: gameStore.streak > streakBefore || (streakBefore == 0 && gameStore.streak > 0),
             showChest: awardsLessonCredit && !drills.isEmpty && Double(correctCount) / Double(drills.count) >= 0.9,
-            outOfHearts: awardsLessonCredit && gameStore.hearts <= 0 && correctCount < drills.count,
+            outOfHearts: awardsLessonCredit && !gameStore.canAffordQuestion && correctCount < drills.count,
             onChestOpened: {
                 guard !chestAwarded else { return }
                 chestAwarded = true
@@ -609,6 +703,11 @@ struct LessonSessionView: View {
         speech.configure(courseId: course.id)
         voice.preparePlayback()
         streakBefore = gameStore.streak
+        if awardsLessonCredit && !gameStore.canAffordQuestion {
+            finished = true
+            loadingDrills = false
+            return
+        }
         loadingDrills = true
         if let customDrills {
             drills = customDrills
@@ -631,6 +730,7 @@ struct LessonSessionView: View {
         connections = [:]
         checked = false
         wasCorrect = false
+        chargedCurrent = false
         speakScore = nil
         speech.transcript = ""
         matchRights = (current?.pairs.map(\.right) ?? []).shuffled()
@@ -638,10 +738,12 @@ struct LessonSessionView: View {
             switch current.kind {
             case .wordBank:
                 puzzleTiles = current.tiles.map { PuzzleTile(text: $0) }
-                let answerCount = LessonPathBuilder.tokens(
+                let answerCount = LessonPathBuilder.boxCount(
                     for: current.answer,
-                    languageCode: GrammarCoach.languageCode(forCourseId: course.id)
-                ).count
+                    course: course,
+                    week: week,
+                    unitIndex: node.unitIndex
+                )
                 slots = Array(repeating: nil, count: max(answerCount, 1))
             case .selectMeaning, .selectWord, .listenSelect, .fillBlank:
                 puzzleTiles = current.options.map { PuzzleTile(text: $0) }
@@ -687,6 +789,10 @@ struct LessonSessionView: View {
         wasCorrect = correct
         checked = true
         voice.stop()
+        if awardsLessonCredit && !chargedCurrent {
+            gameStore.spendQuestionGems()
+            chargedCurrent = true
+        }
         if correct {
             correctCount += 1
             showCorrectBurst = true
@@ -697,7 +803,6 @@ struct LessonSessionView: View {
                 showCorrectBurst = false
             }
         } else {
-            gameStore.loseHeart()
             AnswerSoundPlayer.shared.playWrong()
             shakeWrong = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { shakeWrong = false }
@@ -709,7 +814,7 @@ struct LessonSessionView: View {
     private func advance() {
         AnswerSoundPlayer.shared.stop()
         voice.stop()
-        if gameStore.hearts <= 0 && awardsLessonCredit {
+        if awardsLessonCredit && !gameStore.canAffordQuestion {
             finished = true
             return
         }
@@ -721,7 +826,7 @@ struct LessonSessionView: View {
                 let percent = drills.isEmpty ? 0 : Int((Double(correctCount) / Double(drills.count) * 100).rounded())
                 progressStore.recordSkillScore(languageId: course.id, week: week.week, skill: .quiz, percent: percent, course: course)
             } else {
-                gameStore.restoreHeart()
+                gameStore.restorePracticeGems()
             }
             finished = true
         } else {
@@ -735,13 +840,31 @@ struct LessonSessionView: View {
         for index in slots.indices where slots[index] == tileId {
             slots[index] = nil
         }
+        if let existing = slots[slot], existing != tileId {
+            slots[slot] = nil
+        }
         slots[slot] = tileId
+        unlockIfEditing()
+    }
+
+    private func returnTile(from index: Int) {
+        guard !checked || !wasCorrect else { return }
+        guard slots.indices.contains(index), slots[index] != nil else { return }
+        slots[index] = nil
+        unlockIfEditing()
     }
 
     private func clear(_ tileId: UUID) {
         for index in slots.indices where slots[index] == tileId {
             slots[index] = nil
         }
+    }
+
+    private func unlockIfEditing() {
+        guard checked, !wasCorrect else { return }
+        checked = false
+        wasCorrect = false
+        shakeWrong = false
     }
 
     private func toggleSpeak() async {
@@ -766,6 +889,19 @@ struct LessonSessionView: View {
 private struct PuzzleTile: Identifiable, Hashable {
     let id = UUID()
     let text: String
+}
+
+private struct OptionalDragModifier: ViewModifier {
+    let id: UUID?
+    let enabled: Bool
+
+    func body(content: Content) -> some View {
+        if enabled, let id {
+            content.draggable(id.uuidString)
+        } else {
+            content
+        }
+    }
 }
 
 private struct DropBoxMetrics {

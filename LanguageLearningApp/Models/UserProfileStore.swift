@@ -13,6 +13,14 @@ final class UserProfileStore: ObservableObject {
         didSet { UserDefaults.standard.set(selectedCourseId, forKey: Keys.courseId) }
     }
 
+    @Published var avatarSkinIndex: Int {
+        didSet { UserDefaults.standard.set(avatarSkinIndex, forKey: Keys.avatarSkin) }
+    }
+
+    @Published var avatarOutfitIndex: Int {
+        didSet { UserDefaults.standard.set(avatarOutfitIndex, forKey: Keys.avatarOutfit) }
+    }
+
     var hasCompletedOnboarding: Bool {
         selectedCourseId != nil
     }
@@ -20,6 +28,8 @@ final class UserProfileStore: ObservableObject {
     private enum Keys {
         static let uiLanguage = "profile.uiLanguage.v1"
         static let courseId = "profile.selectedCourseId.v1"
+        static let avatarSkin = "profile.avatarSkin.v1"
+        static let avatarOutfit = "profile.avatarOutfit.v1"
     }
 
     private init() {
@@ -27,6 +37,8 @@ final class UserProfileStore: ObservableObject {
             ?? Locale.current.language.languageCode?.identifier
             ?? "en"
         selectedCourseId = UserDefaults.standard.string(forKey: Keys.courseId)
+        avatarSkinIndex = UserDefaults.standard.object(forKey: Keys.avatarSkin) as? Int ?? 2
+        avatarOutfitIndex = UserDefaults.standard.object(forKey: Keys.avatarOutfit) as? Int ?? 0
     }
 
     func completeOnboarding(uiLanguageCode: String, courseId: String) {

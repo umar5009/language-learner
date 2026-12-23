@@ -9,6 +9,7 @@ struct GameProfileView: View {
 
     @State private var showSettings = false
     @State private var showStreak = false
+    @State private var showAvatar = false
 
     var body: some View {
         NavigationStack {
@@ -26,8 +27,33 @@ struct GameProfileView: View {
                             }
                             .buttonStyle(.plain)
                             statBox("XP", "\(gameStore.xp)", icon: "bolt.fill", tint: GameTheme.gold)
-                            statBox(profile.text(.hearts), "\(gameStore.hearts)", image: "LifeHeart", tint: GameTheme.heart)
+                            statBox("Gem lives", "\(gameStore.gems)", image: PathPrizeCatalog.nextPrize(for: course, claimed: gameStore.claimedPrizes)?.imageName ?? "PrizeGemRuby", tint: GameTheme.gem)
                         }
+
+                        Button { showAvatar = true } label: {
+                            HStack(spacing: 14) {
+                                LearnerAvatarView(
+                                    skinIndex: profile.avatarSkinIndex,
+                                    outfitIndex: profile.avatarOutfitIndex,
+                                    size: 64
+                                )
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Your look")
+                                        .font(.headline)
+                                        .foregroundStyle(GameTheme.text)
+                                    Text("Choose skin tone and clothes")
+                                        .font(.caption)
+                                        .foregroundStyle(GameTheme.muted)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .foregroundStyle(GameTheme.muted)
+                            }
+                            .padding()
+                            .background(GameTheme.card)
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
 
                         achievementRow
 
@@ -68,6 +94,9 @@ struct GameProfileView: View {
             }
             .sheet(isPresented: $showStreak) {
                 StreakCalendarView()
+            }
+            .sheet(isPresented: $showAvatar) {
+                AvatarPickerView()
             }
         }
     }

@@ -71,8 +71,8 @@ struct PracticeArcadeView: View {
                             }
                         }
 
-                        if gameStore.hearts < GameStore.maxHearts {
-                            GamePrimaryButton(title: profile.text(.practiceRefill), fill: GameTheme.heart) {
+                        if gameStore.gems < GameStore.startingGems {
+                            GamePrimaryButton(title: profile.text(.practiceRefill), fill: GameTheme.gem) {
                                 let drills = LessonPathBuilder.practiceMix(course: course, completedWeeks: practicedWeeks)
                                 if let week = course.weeks.first {
                                     session = PracticeLaunch(week: week, drills: Array(drills.prefix(6)), refill: true)

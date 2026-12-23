@@ -44,6 +44,82 @@ struct StreakFlameIcon: View {
     }
 }
 
+struct GemLifeChip: View {
+    let imageName: String
+    let count: Int
+    var pulse: Bool = false
+    var compact: Bool = false
+
+    var body: some View {
+        HStack(spacing: compact ? 4 : 6) {
+            Image(imageName)
+                .resizable()
+                .scaledToFit()
+                .frame(width: compact ? 18 : 22, height: compact ? 18 : 22)
+                .scaleEffect(pulse ? 1.18 : 1)
+            Text("\(count)")
+                .font((compact ? Font.subheadline : Font.headline).bold().monospacedDigit())
+                .foregroundStyle(compact ? Color.white : Color(red: 0.12, green: 0.22, blue: 0.18))
+                .contentTransition(.numericText())
+        }
+        .padding(.horizontal, compact ? 8 : 10)
+        .padding(.vertical, compact ? 5 : 6)
+        .background(compact ? Color.white.opacity(0.12) : Color.white.opacity(0.88))
+        .clipShape(Capsule())
+        .accessibilityLabel("\(count) gem lives remaining")
+    }
+}
+
+struct PathPrizeBadge: View {
+    let prize: PathPrize
+    let claimed: Bool
+    let livesRemaining: Int
+    let showLives: Bool
+    var bob: Bool = false
+
+    var body: some View {
+        VStack(spacing: 2) {
+            ZStack {
+                if !claimed {
+                    Circle()
+                        .fill(Color.white.opacity(0.28))
+                        .frame(width: 46, height: 46)
+                        .scaleEffect(bob ? 1.12 : 0.94)
+                }
+                Image(prize.imageName)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: claimed ? 28 : 38, height: claimed ? 28 : 38)
+                    .opacity(claimed ? 0.55 : 1)
+                    .offset(y: bob && !claimed ? -3 : 2)
+                    .shadow(color: .black.opacity(0.18), radius: 3, y: 2)
+            }
+            if claimed {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.caption2.bold())
+                    .foregroundStyle(Color(red: 0.18, green: 0.52, blue: 0.32))
+            } else if showLives {
+                Text("\(livesRemaining)")
+                    .font(.caption2.bold().monospacedDigit())
+                    .foregroundStyle(Color(red: 0.12, green: 0.22, blue: 0.18))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.white.opacity(0.9))
+                    .clipShape(Capsule())
+            } else {
+                Text("+\(prize.reward)")
+                    .font(.caption2.bold())
+                    .foregroundStyle(Color(red: 0.12, green: 0.22, blue: 0.18))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.white.opacity(0.86))
+                    .clipShape(Capsule())
+            }
+        }
+        .frame(width: 56)
+    }
+}
+
 struct LifeHeartIcon: View {
     var filled: Bool
     var size: CGFloat = 18

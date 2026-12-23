@@ -1,18 +1,22 @@
 import Foundation
 import Combine
 
-/// Gamified progress: XP, streak, hearts, gems, lesson nodes, and daily quests.
+/// Gamified progress: XP, streak, gem lives, lesson nodes, and daily quests.
 final class GameStore: ObservableObject {
     static let shared = GameStore()
 
     static let maxHearts = 5
+    static let startingGems = 48
+    static let questionGemCost = 2
+    static let practiceGemRestore = 8
     static let lessonXP = 15
     static let perfectBonus = 5
     static let talkXP = 10
 
     @Published private(set) var xp: Int = 0
-    @Published private(set) var gems: Int = 20
+    @Published private(set) var gems: Int = GameStore.startingGems
     @Published private(set) var hearts: Int = GameStore.maxHearts
+    @Published private(set) var claimedPrizes: Set<String> = []
     @Published private(set) var streak: Int = 0
     @Published private(set) var completedLessons: Set<String> = []
     @Published private(set) var lessonStars: [String: Int] = [:]
@@ -41,12 +45,21 @@ final class GameStore: ObservableObject {
     private let dailyStampKey = "game.dailyStamp.v1"
     private let practicedDaysKey = "game.practicedDays.v1"
     private let chestsKey = "game.chests.v1"
+    private let prizesKey = "game.prizes.v1"
+    private let gemLivesKey = "game.gemLives.v1"
 
     private init() {
         let defaults = UserDefaults.standard
         xp = defaults.integer(forKey: xpKey)
-        gems = defaults.object(forKey: gemsKey) as? Int ?? 20
+        gems = defaults.object(forKey: gemsKey) as? Int ?? Self.startingGems
         hearts = defaults.object(forKey: heartsKey) as? Int ?? Self.maxHearts
+        if let saved = defaults.array(forKey: prizesKey) as? [String] {
+            claimedPrizes = Set(saved)
+        }
+        if defaults.object(forKey: gemLivesKey) == nil {
+            gems = max(gems, Self.startingGems)
+            defaults.set(true, forKey: gemLivesKey)
+        }
         streak = defaults.integer(forKey: streakKey)
         if let saved = defaults.array(forKey: lessonsKey) {
             completedLessons = Set(saved.compactMap { $0 as? String })
@@ -69,7 +82,34 @@ final class GameStore: ObservableObject {
         }
         chestsOpened = defaults.integer(forKey: chestsKey)
         refreshDailyState()
-        refillHeartsIfNeeded()
+        persist()
+    }
+
+    var canAffordQuestion: Bool {
+        gems >= Self.questionGemCost
+    }
+
+    func spendQuestionGems() {
+        gems = max(0, gems - Self.questionGemCost)
+        persist()
+    }
+
+    func restorePracticeGems() {
+        gems += Self.practiceGemRestore
+        persist()
+    }
+
+    func isPrizeClaimed(_ prizeId: String) -> Bool {
+        claimedPrizes.contains(prizeId)
+    }
+
+    @discardableResult
+    func claimPrize(_ prizeId: String, reward: Int) -> Int {
+        guard !claimedPrizes.contains(prizeId) else { return 0 }
+        claimedPrizes.insert(prizeId)
+        gems += max(reward, 5)
+        persist()
+        return max(reward, 5)
     }
 
     func lessonKey(courseId: String, nodeId: String) -> String {
@@ -305,10 +345,15 @@ final class GameStore: ObservableObject {
         defaults.set(questClaimed, forKey: questClaimedKey)
         defaults.set(Array(practicedDays), forKey: practicedDaysKey)
         defaults.set(chestsOpened, forKey: chestsKey)
+        defaults.set(Array(claimedPrizes), forKey: prizesKey)
     }
 
     static func dayStamp(offset: Int = 0) -> String {
         let date = Calendar.current.date(byAdding: .day, value: offset, to: Date()) ?? Date()
+        return dayStamp(for: date)
+    }
+
+    static func dayStamp(for date: Date) -> String {
         let comps = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", comps.year ?? 0, comps.month ?? 0, comps.day ?? 0)
     }

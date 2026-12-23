@@ -7,17 +7,16 @@ struct LearnPathView: View {
     @EnvironmentObject var gameStore: GameStore
 
     @State private var activeNode: LessonNode?
-    @State private var showHeartsAlert = false
+    @State private var showLivesAlert = false
     @State private var showStreak = false
     @State private var walkCue = 0
 
-    private var units: [LessonUnit] { LessonPathBuilder.units(for: course) }
     private var orderedIds: [String] { LessonPathBuilder.orderedNodeIds(for: course) }
 
     var body: some View {
         NavigationStack {
             ZStack {
-                GameTheme.bg.ignoresSafeArea()
+                Color(red: 0.47, green: 0.78, blue: 0.94).ignoresSafeArea()
                 ScrollViewReader { proxy in
                     ScrollView {
                         VStack(spacing: 0) {
@@ -26,7 +25,7 @@ struct LearnPathView: View {
                                 course: course,
                                 walkCue: walkCue,
                                 onSelect: { activeNode = $0 },
-                                onHeartsEmpty: { showHeartsAlert = true }
+                                onHeartsEmpty: { showLivesAlert = true }
                             )
                             examFooter
                         }
@@ -55,10 +54,7 @@ struct LearnPathView: View {
             .sheet(isPresented: $showStreak) {
                 StreakCalendarView()
             }
-            .alert(profile.text(.heartsEmpty), isPresented: $showHeartsAlert) {
-                Button(profile.text(.refillHearts)) {
-                    _ = gameStore.refillHeartsWithGems()
-                }
+            .alert(profile.text(.heartsEmpty), isPresented: $showLivesAlert) {
                 Button(profile.text(.done), role: .cancel) {}
             } message: {
                 Text(profile.text(.heartsEmptyHint))
@@ -73,16 +69,12 @@ struct LearnPathView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(course.name)
                         .font(.title2.bold())
-                        .foregroundStyle(GameTheme.text)
+                        .foregroundStyle(Color(red: 0.10, green: 0.22, blue: 0.20))
                     Text(profile.text(.gamePathSubtitle))
                         .font(.caption)
-                        .foregroundStyle(GameTheme.muted)
+                        .foregroundStyle(Color(red: 0.16, green: 0.30, blue: 0.28).opacity(0.8))
                 }
                 Spacer()
-                Image(currentLevelIcon)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 44, height: 44)
             }
             HStack(spacing: 8) {
                 Button { showStreak = true } label: {
@@ -90,30 +82,18 @@ struct LearnPathView: View {
                 }
                 .buttonStyle(.plain)
                 GameStatChip(icon: "bolt.fill", value: "\(gameStore.xp)", tint: GameTheme.gold)
-                GameStatChip(image: "LifeHeart", value: "\(gameStore.hearts)", tint: GameTheme.heart)
-                GameStatChip(icon: "diamond.fill", value: "\(gameStore.gems)", tint: GameTheme.gem)
+                GemLifeChip(
+                    imageName: PathPrizeCatalog.nextPrize(for: course, claimed: gameStore.claimedPrizes)?.imageName ?? "PrizeGemRuby",
+                    count: gameStore.gems
+                )
+                .background(Color.white.opacity(0.2))
+                .clipShape(Capsule())
                 Spacer()
             }
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 8)
-    }
-
-    private var currentLevelIcon: String {
-        let currentId = gameStore.currentNodeId(courseId: course.id, orderedIds: orderedIds)
-        let unit = units.first { unit in unit.nodes.contains { $0.id == currentId } } ?? units.first
-        return levelIconName(for: unit?.level ?? "A1")
-    }
-
-    private func levelIconName(for level: String) -> String {
-        switch ExamScoreMapper.cefrBase(from: level) {
-        case "A2": return "LevelDog"
-        case "B1": return "LevelTurtle"
-        case "B2": return "LevelLion"
-        case "C1", "C2": return "LevelRocket"
-        default: return "LevelFish"
-        }
     }
 
     private func scrollToCurrent(_ proxy: ScrollViewProxy) {
