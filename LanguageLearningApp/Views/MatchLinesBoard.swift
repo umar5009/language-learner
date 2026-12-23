@@ -2,16 +2,16 @@ import SwiftUI
 
 struct MatchLinesBoard: View {
     let pairs: [MatchPair]
-    let rightItems: [String]
+    @Binding var rightItems: [String]
     let courseName: String
     let englishLabel: String
     let checked: Bool
     @Binding var connections: [String: String]
 
-    @State private var anchors: [String: CGPoint] = [:]
-    @State private var dragStart: CGPoint?
-    @State private var dragCurrent: CGPoint?
-    @State private var activeLeft: String?
+    @State private var selectedRight: String?
+    @State private var draggingRight: String?
+    @State private var dragOffset: CGFloat = 0
+    @State private var rowFrames: [Int: CGRect] = [:]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -25,58 +25,65 @@ struct MatchLinesBoard: View {
                     .foregroundStyle(GameTheme.muted)
             }
 
-            ZStack(alignment: .top) {
-                HStack(alignment: .top, spacing: 56) {
-                    VStack(spacing: 12) {
-                        ForEach(pairs) { pair in
-                            matchBox(
-                                text: pair.left,
-                                key: "L:\(pair.left)",
-                                selected: activeLeft == pair.left || connections[pair.left] != nil,
-                                correct: checked ? connections[pair.left] == pair.right : nil
-                            )
-                            .gesture(drawGesture(fromLeft: pair.left))
-                        }
-                    }
-                    VStack(spacing: 12) {
-                        ForEach(rightItems, id: \.self) { right in
+            VStack(spacing: 12) {
+                ForEach(Array(pairs.enumerated()), id: \.element.id) { index, pair in
+                    HStack(spacing: 14) {
+                        matchBox(
+                            text: pair.left,
+                            aligned: isAligned(index),
+                            selected: false,
+                            movable: false
+                        )
+
+                        if rightItems.indices.contains(index) {
+                            let right = rightItems[index]
                             matchBox(
                                 text: right,
-                                key: "R:\(right)",
-                                selected: connections.values.contains(right),
-                                correct: checked ? isRightCorrect(right) : nil
+                                aligned: isAligned(index),
+                                selected: selectedRight == right || draggingRight == right,
+                                movable: true
                             )
+                            .offset(y: draggingRight == right ? dragOffset : 0)
+                            .zIndex(draggingRight == right ? 1 : 0)
+                            .gesture(reorderGesture(for: right, at: index))
+                            .onTapGesture {
+                                swapSelection(with: right)
+                            }
                         }
                     }
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear.preference(key: MatchRowFrameKey.self, value: [index: geo.frame(in: .named("matchBoard"))])
+                        }
+                    )
                 }
-
-                Canvas { context, _ in
-                    for (left, right) in connections {
-                        guard let start = anchors["L:\(left)"], let end = anchors["R:\(right)"] else { continue }
-                        var path = Path()
-                        path.move(to: start)
-                        path.addLine(to: end)
-                        let ok = pairs.contains { $0.left == left && $0.right == right }
-                        let color: Color = checked ? (ok ? GameTheme.path : GameTheme.heart) : GameTheme.gem
-                        context.stroke(path, with: .color(color), lineWidth: 3)
-                    }
-                    if let dragStart, let dragCurrent {
-                        var path = Path()
-                        path.move(to: dragStart)
-                        path.addLine(to: dragCurrent)
-                        context.stroke(path, with: .color(GameTheme.gold), style: StrokeStyle(lineWidth: 3, dash: [6, 4]))
-                    }
-                }
-                .allowsHitTesting(false)
             }
             .coordinateSpace(name: "matchBoard")
-            .fixedSize(horizontal: false, vertical: true)
-            .onPreferenceChange(MatchAnchorKey.self) { anchors = $0 }
+            .onPreferenceChange(MatchRowFrameKey.self) { rowFrames = $0 }
+            .animation(.spring(response: 0.36, dampingFraction: 0.82), value: rightItems)
+            .animation(.easeInOut(duration: 0.2), value: selectedRight)
+        }
+        .onAppear { syncConnections() }
+        .onChange(of: rightItems) { _, _ in
+            syncConnections()
         }
     }
 
-    private func matchBox(text: String, key: String, selected: Bool, correct: Bool?) -> some View {
-        Text(text)
+    private func matchBox(text: String, aligned: Bool, selected: Bool, movable: Bool) -> some View {
+        let border: Color = {
+            if checked && !aligned { return GameTheme.heart }
+            if aligned { return GameTheme.path }
+            if selected { return GameTheme.gem }
+            return Color.white.opacity(0.16)
+        }()
+        let fill: Color = {
+            if checked && !aligned { return GameTheme.heart.opacity(0.18) }
+            if aligned { return GameTheme.path.opacity(0.18) }
+            if selected { return Color.white.opacity(0.10) }
+            return Color(red: 0.16, green: 0.19, blue: 0.24)
+        }()
+
+        return Text(text)
             .font(.subheadline.weight(.semibold))
             .multilineTextAlignment(.center)
             .foregroundStyle(.white)
@@ -85,67 +92,89 @@ struct MatchLinesBoard: View {
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(boxFill(selected: selected, correct: correct))
+                    .fill(fill)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(selected ? GameTheme.gem : Color.white.opacity(0.16), lineWidth: 2)
+                    .stroke(border, lineWidth: aligned || (checked && !aligned) ? 2.5 : 2)
             )
-            .background(
-                GeometryReader { geo in
-                    Color.clear.preference(
-                        key: MatchAnchorKey.self,
-                        value: [key: CGPoint(x: geo.frame(in: .named("matchBoard")).midX, y: geo.frame(in: .named("matchBoard")).midY)]
-                    )
+            .overlay(alignment: .topTrailing) {
+                if movable && !checked {
+                    Image(systemName: "line.3.horizontal")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white.opacity(0.35))
+                        .padding(8)
                 }
-            )
+            }
+            .accessibilityAddTraits(movable ? .isButton : [])
+            .accessibilityHint(movable ? "Move this word beside its match" : "Fixed word")
     }
 
-    private func boxFill(selected: Bool, correct: Bool?) -> Color {
-        if let correct {
-            return correct ? GameTheme.path.opacity(0.28) : GameTheme.heart.opacity(0.28)
-        }
-        return selected ? Color.white.opacity(0.10) : Color(red: 0.16, green: 0.19, blue: 0.24)
+    private func isAligned(_ index: Int) -> Bool {
+        guard pairs.indices.contains(index), rightItems.indices.contains(index) else { return false }
+        return rightItems[index] == pairs[index].right
     }
 
-    private func drawGesture(fromLeft left: String) -> some Gesture {
-        DragGesture(minimumDistance: 4, coordinateSpace: .named("matchBoard"))
+    private func reorderGesture(for right: String, at index: Int) -> some Gesture {
+        DragGesture(minimumDistance: 8, coordinateSpace: .named("matchBoard"))
             .onChanged { value in
                 guard !checked else { return }
-                activeLeft = left
-                dragStart = anchors["L:\(left)"] ?? value.startLocation
-                dragCurrent = value.location
+                draggingRight = right
+                selectedRight = right
+                dragOffset = value.translation.height
             }
             .onEnded { value in
                 defer {
-                    dragStart = nil
-                    dragCurrent = nil
-                    activeLeft = nil
+                    draggingRight = nil
+                    dragOffset = 0
                 }
                 guard !checked else { return }
-                if let right = rightItem(at: value.location) {
-                    connections = connections.filter { $0.value != right }
-                    connections[left] = right
-                }
+                let target = rowIndex(at: value.location) ?? index
+                moveRight(from: index, to: target)
             }
     }
 
-    private func rightItem(at point: CGPoint) -> String? {
-        rightItems.first { right in
-            guard let center = anchors["R:\(right)"] else { return false }
-            return abs(center.y - point.y) < 30 && point.x > center.x - 90
+    private func swapSelection(with right: String) {
+        guard !checked else { return }
+        if let selectedRight, selectedRight != right,
+           let from = rightItems.firstIndex(of: selectedRight),
+           let to = rightItems.firstIndex(of: right) {
+            moveRight(from: from, to: to)
+            self.selectedRight = nil
+        } else if selectedRight == right {
+            selectedRight = nil
+        } else {
+            selectedRight = right
         }
     }
 
-    private func isRightCorrect(_ right: String) -> Bool {
-        guard let left = connections.first(where: { $0.value == right })?.key else { return false }
-        return pairs.contains { $0.left == left && $0.right == right }
+    private func moveRight(from: Int, to: Int) {
+        guard rightItems.indices.contains(from), rightItems.indices.contains(to), from != to else { return }
+        withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
+            let item = rightItems.remove(at: from)
+            rightItems.insert(item, at: to)
+        }
+        selectedRight = nil
+    }
+
+    private func rowIndex(at point: CGPoint) -> Int? {
+        rowFrames.min { lhs, rhs in
+            abs(lhs.value.midY - point.y) < abs(rhs.value.midY - point.y)
+        }?.key
+    }
+
+    private func syncConnections() {
+        var next: [String: String] = [:]
+        for (index, pair) in pairs.enumerated() where rightItems.indices.contains(index) {
+            next[pair.left] = rightItems[index]
+        }
+        connections = next
     }
 }
 
-private struct MatchAnchorKey: PreferenceKey {
-    static var defaultValue: [String: CGPoint] = [:]
-    static func reduce(value: inout [String: CGPoint], nextValue: () -> [String: CGPoint]) {
+private struct MatchRowFrameKey: PreferenceKey {
+    static var defaultValue: [Int: CGRect] = [:]
+    static func reduce(value: inout [Int: CGRect], nextValue: () -> [Int: CGRect]) {
         value.merge(nextValue(), uniquingKeysWith: { $1 })
     }
 }

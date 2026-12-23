@@ -6,6 +6,7 @@ struct LessonSessionView: View {
     let node: LessonNode
     var customDrills: [DrillItem]? = nil
     var awardsLessonCredit: Bool = true
+    var cityNodeIds: [String] = []
 
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var profile: UserProfileStore
@@ -37,6 +38,7 @@ struct LessonSessionView: View {
     @State private var showCorrectBurst = false
     @State private var questionPop = false
     @State private var chargedCurrent = false
+    @Namespace private var wordFlight
 
     private var placedIds: [UUID] {
         slots.compactMap { $0 }
@@ -190,7 +192,7 @@ struct LessonSessionView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 22)
 
-            Text("Drag a word into a box. Tap a filled box to put the word back.")
+            Text(profile.text(.placeWordHint))
                 .font(.caption)
                 .foregroundStyle(GameTheme.muted)
                 .frame(maxWidth: .infinity)
@@ -213,6 +215,7 @@ struct LessonSessionView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 16)
         }
+        .animation(.spring(response: 0.4, dampingFraction: 0.86), value: checked)
     }
 
     private func promptHeader(_ item: DrillItem) -> some View {
@@ -274,13 +277,15 @@ struct LessonSessionView: View {
 
     private func dropBox(index: Int, tileId: UUID?, width: CGFloat, height: CGFloat) -> some View {
         let tile = tileId.flatMap { id in puzzleTiles.first { $0.id == id } }
+        let reviewed = checked && tile != nil
+        let accent = wasCorrect ? GameTheme.path : GameTheme.heart
         return ZStack {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(style: StrokeStyle(lineWidth: 2.5, dash: tile == nil ? [8, 6] : []))
-                .foregroundStyle(tile == nil ? Color.white.opacity(0.28) : Color.white.opacity(0.16))
+                .foregroundStyle(reviewed ? accent.opacity(0.9) : (tile == nil ? Color.white.opacity(0.28) : Color.white.opacity(0.16)))
                 .background(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(tile == nil ? Color.white.opacity(0.03) : Color(red: 0.16, green: 0.19, blue: 0.24))
+                        .fill(reviewed ? accent.opacity(0.16) : (tile == nil ? Color.white.opacity(0.03) : Color(red: 0.16, green: 0.19, blue: 0.24)))
                 )
             if let tile {
                 Text(tile.text)
@@ -288,18 +293,15 @@ struct LessonSessionView: View {
                     .foregroundStyle(.white)
                     .minimumScaleFactor(0.6)
                     .padding(.horizontal, 14)
+                    .matchedGeometryEffect(id: tile.id, in: wordFlight)
             }
         }
         .frame(width: width, height: height)
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .onTapGesture {
-            returnTile(from: index)
-        }
-        .modifier(OptionalDragModifier(id: tileId, enabled: (!checked || !wasCorrect) && tileId != nil))
-        .dropDestination(for: String.self) { items, _ in
-            guard !checked || !wasCorrect, let raw = items.first, let id = UUID(uuidString: raw) else { return false }
-            place(id, in: index)
-            return true
+            withAnimation(.spring(response: 0.42, dampingFraction: 0.78)) {
+                returnTile(from: index)
+            }
         }
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(tile == nil ? "Empty box" : "Tap to put \(tile?.text ?? "the word") back")
@@ -309,24 +311,21 @@ struct LessonSessionView: View {
         FlowLayout(spacing: 10) {
             ForEach(puzzleTiles) { tile in
                 let placed = placedIds.contains(tile.id)
-                puzzleChip(tile.text, placeholder: placed)
-                    .onTapGesture {
-                        guard placed else { return }
-                        clear(tile.id)
-                        unlockIfEditing()
-                    }
-                    .draggable(tile.id.uuidString) {
+                if placed {
+                    puzzleChip(tile.text, placeholder: true)
+                } else {
+                    Button {
+                        placeInNextBox(tile.id)
+                    } label: {
                         puzzleChip(tile.text, placeholder: false)
+                            .matchedGeometryEffect(id: tile.id, in: wordFlight)
                     }
+                    .buttonStyle(.plain)
+                    .disabled(checked && wasCorrect)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .center)
-        .dropDestination(for: String.self) { items, _ in
-            guard let raw = items.first, let id = UUID(uuidString: raw) else { return false }
-            clear(id)
-            unlockIfEditing()
-            return true
-        }
     }
 
     private func puzzleChip(_ text: String, placeholder: Bool) -> some View {
@@ -357,7 +356,7 @@ struct LessonSessionView: View {
                 .foregroundStyle(GameTheme.muted)
             MatchLinesBoard(
                 pairs: item.pairs,
-                rightItems: matchRights,
+                rightItems: $matchRights,
                 courseName: course.name,
                 englishLabel: profile.text(.englishLabel),
                 checked: checked,
@@ -387,7 +386,7 @@ struct LessonSessionView: View {
 
     private func speakBoard(_ item: DrillItem) -> some View {
         VStack(spacing: 18) {
-            Text("Say these words")
+            Text(profile.text(.sayTheseWords))
                 .font(.title2.bold())
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -425,7 +424,7 @@ struct LessonSessionView: View {
 
     private func writeBoard(_ item: DrillItem) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Write the answer")
+            Text(profile.text(.writeTheAnswer))
                 .font(.title2.bold())
                 .foregroundStyle(.white)
             promptBlock(item)
@@ -448,22 +447,26 @@ struct LessonSessionView: View {
     private func puzzleActions(_ item: DrillItem) -> some View {
         VStack(spacing: 10) {
             if checked && !wasCorrect {
-                Button("TRY AGAIN") {
+                Button(profile.text(.tryAgain)) {
                     checked = false
                     wasCorrect = false
                     shakeWrong = false
                 }
-                .font(.headline)
+                .font(.headline.weight(.semibold))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
-                .background(Color.white.opacity(0.1))
+                .padding(.vertical, 14)
+                .background(Color.white.opacity(0.08))
                 .foregroundStyle(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Color.white.opacity(0.14), lineWidth: 1)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             PuzzleCheckButton(
-                title: checked ? profile.text(.continueButton).uppercased() : profile.text(.checkPuzzle),
+                title: checked ? profile.text(.continueButton) : profile.text(.checkPuzzle),
                 enabled: canCheck || checked,
-                fill: checked ? (wasCorrect ? GameTheme.path : GameTheme.heart) : GameTheme.path
+                fill: GameTheme.path
             ) {
                 if checked {
                     advance()
@@ -554,7 +557,7 @@ struct LessonSessionView: View {
     private func matchBody(_ item: DrillItem) -> some View {
         MatchLinesBoard(
             pairs: item.pairs,
-            rightItems: matchRights,
+            rightItems: $matchRights,
             courseName: course.name,
             englishLabel: profile.text(.englishLabel),
             checked: checked,
@@ -592,27 +595,142 @@ struct LessonSessionView: View {
     }
 
     private var feedbackBanner: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(wasCorrect ? profile.text(.correct) : profile.text(.incorrect))
-                .font(.headline)
-            if let current, !wasCorrect {
-                Text("\(profile.text(.modelAnswer)): \(current.answer)")
-                    .font(.subheadline)
+        let accent = wasCorrect ? GameTheme.path : GameTheme.heart
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center, spacing: 12) {
+                ZStack {
+                    Circle()
+                        .fill(accent.opacity(0.18))
+                    Image(systemName: wasCorrect ? "checkmark" : "xmark")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(accent)
+                }
+                .frame(width: 34, height: 34)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(wasCorrect ? profile.text(.answerRightTitle) : profile.text(.answerWrongTitle))
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(.white)
+                    if wasCorrect, let current, !current.answer.isEmpty {
+                        Text(current.answer)
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.72))
+                            .lineLimit(2)
+                    }
+                }
+                Spacer(minLength: 0)
             }
-            if let current {
-                Text(current.explanation)
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.9))
+
+            if let current, !wasCorrect, !current.answer.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(profile.text(.correctAnswerLabel))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(accent)
+                        .textCase(.uppercase)
+                        .tracking(0.7)
+                    HStack(alignment: .center, spacing: 10) {
+                        Text(current.answer)
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 8)
+                        Button {
+                            speakReviewedAnswer(current)
+                        } label: {
+                            Image(systemName: "speaker.wave.2.fill")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 36, height: 36)
+                                .background(accent.opacity(0.22))
+                                .clipShape(Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(profile.text(.playAIVoice))
+                    }
+                    if let support = feedbackSupport(for: current) {
+                        Text(support)
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.7))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.white.opacity(0.05))
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            } else if let current, let support = feedbackSupport(for: current) {
+                Text(support)
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.7))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if let speakScore, current?.kind == .speak {
+                Text("\(profile.text(.accuracy)): \(speakScore)%")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(GameTheme.gold)
             }
         }
-        .foregroundStyle(.white)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(wasCorrect ? GameTheme.pathDark : GameTheme.heart.opacity(0.85))
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .scaleEffect(wasCorrect ? 1.02 : 1)
-        .offset(x: shakeWrong ? 8 : 0)
-        .animation(wasCorrect ? .spring(response: 0.32, dampingFraction: 0.55) : .default, value: checked)
+        .background(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color(red: 0.11, green: 0.13, blue: 0.17))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(accent.opacity(0.42), lineWidth: 1)
+        )
+        .overlay(alignment: .leading) {
+            Capsule()
+                .fill(accent)
+                .frame(width: 4)
+                .padding(.vertical, 16)
+                .padding(.leading, 8)
+        }
+        .offset(x: shakeWrong ? 6 : 0)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
+    }
+
+    private func feedbackSupport(for item: DrillItem) -> String? {
+        switch item.kind {
+        case .wordBank, .selectWord, .fillBlank, .typeListen, .speak:
+            let meaning = item.prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !meaning.isEmpty, meaning.localizedCaseInsensitiveCompare(item.answer) != .orderedSame {
+                return "\(profile.text(.meaningLabel)): \(meaning)"
+            }
+        case .selectMeaning, .listenSelect:
+            let source = (item.speakText.isEmpty ? item.prompt : item.speakText)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            if !source.isEmpty, source.localizedCaseInsensitiveCompare(item.answer) != .orderedSame {
+                return "\(course.name): \(source)"
+            }
+        case .matchPairs, .compare:
+            break
+        }
+        return cleanedExplanation(item)
+    }
+
+    private func cleanedExplanation(_ item: DrillItem) -> String? {
+        let explanation = item.explanation.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !explanation.isEmpty else { return nil }
+        if explanation.contains("→") || explanation.contains(" = ") { return nil }
+        if explanation.localizedCaseInsensitiveCompare(item.answer) == .orderedSame { return nil }
+        if explanation.localizedCaseInsensitiveCompare(item.prompt) == .orderedSame { return nil }
+        return explanation
+    }
+
+    private func speakReviewedAnswer(_ item: DrillItem) {
+        let englishAnswer = course.id == "ielts_english" || item.kind == .selectMeaning || item.kind == .listenSelect
+        voice.speak(item.answer, courseId: englishAnswer ? "ielts_english" : course.id)
+    }
+
+    private func shuffledRights(_ pairs: [MatchPair]) -> [String] {
+        var rights = pairs.map(\.right).shuffled()
+        if pairs.count > 1, zip(pairs, rights).allSatisfy({ $0.right == $1 }) {
+            rights.swapAt(0, 1)
+        }
+        return rights
     }
 
     private var resultsView: some View {
@@ -650,7 +768,7 @@ struct LessonSessionView: View {
         case .speak:
             return !speech.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || speakScore != nil
         case .matchPairs:
-            return connections.count == current.pairs.count
+            return !current.pairs.isEmpty && matchRights.count == current.pairs.count
         case .typeListen:
             return !typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
@@ -733,7 +851,7 @@ struct LessonSessionView: View {
         chargedCurrent = false
         speakScore = nil
         speech.transcript = ""
-        matchRights = (current?.pairs.map(\.right) ?? []).shuffled()
+        matchRights = shuffledRights(current?.pairs ?? [])
         if let current {
             switch current.kind {
             case .wordBank:
@@ -782,7 +900,7 @@ struct LessonSessionView: View {
             correct = score >= 70
             gameStore.recordSpeakingTurn()
         case .matchPairs:
-            correct = item.pairs.allSatisfy { connections[$0.left] == $0.right }
+            correct = zip(item.pairs, matchRights).allSatisfy { $0.right == $1 } && matchRights.count == item.pairs.count
         case .typeListen:
             correct = LessonPathBuilder.answersMatch(typed, item.answer)
         }
@@ -822,7 +940,17 @@ struct LessonSessionView: View {
         questionPop = false
         if index + 1 >= drills.count {
             if awardsLessonCredit {
-                gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
+                if cityNodeIds.isEmpty {
+                    gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
+                } else {
+                    gameStore.completeCityStage(
+                        courseId: course.id,
+                        nodeIds: cityNodeIds,
+                        primaryNodeId: node.id,
+                        correct: correctCount,
+                        total: drills.count
+                    )
+                }
                 let percent = drills.isEmpty ? 0 : Int((Double(correctCount) / Double(drills.count) * 100).rounded())
                 progressStore.recordSkillScore(languageId: course.id, week: week.week, skill: .quiz, percent: percent, course: course)
             } else {
@@ -832,6 +960,15 @@ struct LessonSessionView: View {
         } else {
             index += 1
             prepareCurrent()
+        }
+    }
+
+    private func placeInNextBox(_ tileId: UUID) {
+        guard !checked || !wasCorrect else { return }
+        guard !placedIds.contains(tileId) else { return }
+        guard let slot = slots.firstIndex(where: { $0 == nil }) else { return }
+        withAnimation(.spring(response: 0.46, dampingFraction: 0.76)) {
+            place(tileId, in: slot)
         }
     }
 
@@ -889,19 +1026,6 @@ struct LessonSessionView: View {
 private struct PuzzleTile: Identifiable, Hashable {
     let id = UUID()
     let text: String
-}
-
-private struct OptionalDragModifier: ViewModifier {
-    let id: UUID?
-    let enabled: Bool
-
-    func body(content: Content) -> some View {
-        if enabled, let id {
-            content.draggable(id.uuidString)
-        } else {
-            content
-        }
-    }
 }
 
 private struct DropBoxMetrics {

@@ -188,10 +188,12 @@ enum LessonPathBuilder {
         let beginner = isBeginnerLevel(week: week, unitIndex: unitIndex)
         let vocab = (week.vocabulary.isEmpty ? pack.words : week.vocabulary).shuffled()
         var pieces = vocab.map { piece(from: $0, lang: lang, beginner: beginner, boxLimit: stageBoxLimit(week: week, unitIndex: unitIndex)) }
-        if beginner {
+        if unitIndex <= 1 {
+            pieces = pieces.filter { $0.tokens.count <= 1 }
+        } else if beginner {
             pieces.append(contentsOf: shortSentencePieces(week: week, pack: pack, lang: lang))
         }
-        pieces = balancedPieces(pieces, recentPercent: recentPercent, beginner: beginner)
+        pieces = balancedPieces(pieces, recentPercent: recentPercent, beginner: beginner || unitIndex <= 1)
         var session: [DrillItem] = []
         for (idx, piece) in pieces.enumerated() {
             session.append(puzzleDrill(
@@ -255,7 +257,9 @@ enum LessonPathBuilder {
                     explanation: answer
                 ))
             }
-            items.append(speakDrill(id: "w\(week.week)-speak-line-\(idx)", text: line.line, hint: line.translation))
+            if unitIndex > 1 {
+                items.append(speakDrill(id: "w\(week.week)-speak-line-\(idx)", text: line.line, hint: line.translation))
+            }
         }
         let matchSource = week.vocabulary.count >= 2 ? week.vocabulary : pack.words
         if matchSource.count >= 2 {
@@ -316,7 +320,9 @@ enum LessonPathBuilder {
                     explanation: week.grammar.explanation
                 ))
             }
-            items.append(speakDrill(id: "w\(week.week)-g-speak-\(idx)", text: sentence, hint: week.grammar.title))
+            if week.week > 1 {
+                items.append(speakDrill(id: "w\(week.week)-g-speak-\(idx)", text: sentence, hint: week.grammar.title))
+            }
         }
 
         if let line = week.dialogue.first {
@@ -361,20 +367,24 @@ enum LessonPathBuilder {
                 compareRight: "",
                 explanation: "\(line.line) = \(line.translation)"
             ))
-            items.append(speakDrill(id: "w\(week.week)-ls-speak-\(idx)", text: line.line, hint: "Say this sentence"))
+            let earlyWord = week.vocabulary.indices.contains(idx) ? week.vocabulary[idx] : week.vocabulary.first
+            let speakText = week.week <= 1 ? (earlyWord?.word ?? line.line) : line.line
+            let speakHint = week.week <= 1 ? (earlyWord?.translation ?? line.translation) : "Say this sentence"
+            items.append(speakDrill(id: "w\(week.week)-ls-speak-\(idx)", text: speakText, hint: speakHint))
+            let typeAnswer = week.week <= 1 ? speakText : line.line
             items.append(DrillItem(
                 id: "w\(week.week)-ls-type-\(idx)",
                 kind: .typeListen,
-                prompt: "Type the sentence you hear",
-                hint: line.translation,
-                speakText: line.line,
+                prompt: week.week <= 1 ? "Type the word you hear" : "Type the sentence you hear",
+                hint: week.week <= 1 ? speakHint : line.translation,
+                speakText: typeAnswer,
                 options: [],
-                answer: line.line,
+                answer: typeAnswer,
                 tiles: [],
                 pairs: [],
                 compareLeft: "",
                 compareRight: "",
-                explanation: line.line
+                explanation: typeAnswer
             ))
         }
         return balancedStageSession(
@@ -404,7 +414,7 @@ enum LessonPathBuilder {
             id: id,
             kind: .matchPairs,
             prompt: "Match the words",
-            hint: "Draw a line between each word and its English meaning",
+            hint: "Move each English word beside its match",
             speakText: "",
             options: [],
             answer: "",
@@ -412,7 +422,7 @@ enum LessonPathBuilder {
             pairs: pairs,
             compareLeft: "",
             compareRight: "",
-            explanation: "Each word on the left matches the English word on the right."
+            explanation: "Each word on the left matches the English word beside it."
         )
     }
 
@@ -517,26 +527,26 @@ enum LessonPathBuilder {
         limit: Int
     ) -> [DrillItem] {
         let lang = GrammarCoach.languageCode(forCourseId: course.id)
-        var pool = items
+        let pace = practicePace(unitIndex: node.unitIndex, kind: node.kind)
+        var pool = items.filter { allows($0, pace: pace, lang: lang) }
         let vocab = week.vocabulary
         if !pool.contains(where: { $0.kind == .wordBank }) {
-            let limit = stageBoxLimit(week: week, unitIndex: node.unitIndex)
+            let limit = pace == .easy ? 1 : stageBoxLimit(week: week, unitIndex: node.unitIndex)
             let beginner = isBeginnerLevel(week: week, unitIndex: node.unitIndex)
             var fallback: LessonPiece?
-            if let line = week.dialogue.first(where: { tokens(for: $0.line, languageCode: lang).count <= limit && tokens(for: $0.line, languageCode: lang).count >= 1 }) {
+            if pace != .easy, let line = week.dialogue.first(where: { tokens(for: $0.line, languageCode: lang).count <= limit && tokens(for: $0.line, languageCode: lang).count >= 1 }) {
                 let lineTokens = tokens(for: line.line, languageCode: lang)
                 fallback = LessonPiece(target: lineTokens.joined(separator: lang == "ja" ? "" : " "), english: line.translation, tokens: lineTokens)
-            } else if let word = vocab.first(where: { tokens(for: $0.word, languageCode: lang).count >= min(2, limit) }) ?? vocab.first {
+            } else if let word = vocab.first(where: { tokens(for: $0.word, languageCode: lang).count <= limit }) ?? vocab.first {
                 fallback = piece(from: word, lang: lang, beginner: beginner, boxLimit: limit)
             }
             if let fallback {
                 pool.append(puzzleDrill(id: "\(node.id)-box", piece: fallback, week: week, lang: lang, beginner: beginner, preferMeaning: false))
             }
         }
-        if !pool.contains(where: { $0.kind == .speak }) {
-            let text = week.dialogue.first?.line ?? vocab.first?.word ?? week.grammar.example
-            let hint = week.dialogue.first?.translation ?? vocab.first?.translation ?? week.grammar.title
-            pool.append(speakDrill(id: "\(node.id)-speak", text: text, hint: hint))
+        if pace != .easy, !pool.contains(where: { $0.kind == .speak }) {
+            let spoken = speakTarget(week: week, lang: lang, pace: pace)
+            pool.append(speakDrill(id: "\(node.id)-speak", text: spoken.text, hint: spoken.hint))
         }
         if !pool.contains(where: { $0.kind == .matchPairs }) {
             let source = vocab.count >= 2 ? vocab : week.vocabulary
@@ -544,10 +554,12 @@ enum LessonPathBuilder {
                 pool.append(matchDrill(id: "\(node.id)-match", pairs: Array(source.prefix(4)).map { MatchPair(left: $0.word, right: $0.translation) }))
             }
         }
-        if !pool.contains(where: { $0.kind == .typeListen }) {
+        if pace == .challenge, !pool.contains(where: { $0.kind == .typeListen }) {
             let answer = week.dialogue.first?.line ?? vocab.first?.word ?? week.grammar.example
             let prompt = week.dialogue.first?.translation ?? vocab.first?.translation ?? "Write this in \(course.name)"
             pool.append(writeDrill(id: "\(node.id)-write", prompt: prompt, answer: answer))
+        } else if pace == .steady, !pool.contains(where: { $0.kind == .typeListen }), let word = vocab.first {
+            pool.append(writeDrill(id: "\(node.id)-write", prompt: word.translation, answer: word.word))
         }
 
         var chosen: [DrillItem] = []
@@ -556,16 +568,103 @@ enum LessonPathBuilder {
                 chosen.append(item)
             }
         }
-        take({ $0.kind == .wordBank }, count: 2)
-        take({ isBoxKind($0.kind) }, count: 4)
-        take({ $0.kind == .speak }, count: 2)
+        take({ $0.kind == .selectMeaning || $0.kind == .listenSelect }, count: pace == .easy ? 3 : 2)
         take({ $0.kind == .matchPairs }, count: 1)
-        take({ $0.kind == .typeListen }, count: 1)
+        take({ $0.kind == .wordBank || $0.kind == .fillBlank || $0.kind == .selectWord }, count: pace == .easy ? 3 : 2)
+        take({ isBoxKind($0.kind) }, count: 4)
         take({ $0.kind == .compare }, count: 1)
+        if pace != .easy {
+            take({ $0.kind == .speak }, count: pace == .steady ? 1 : 2)
+        }
+        if pace != .easy {
+            take({ $0.kind == .typeListen }, count: 1)
+        }
         for item in pool where chosen.count < limit && !chosen.contains(where: { $0.id == item.id }) {
             chosen.append(item)
         }
-        return Array(chosen.prefix(limit)).shuffled()
+        return Array(chosen.prefix(limit)).sorted { sessionRank($0) < sessionRank($1) }
+    }
+
+    private enum PracticePace {
+        case easy
+        case steady
+        case challenge
+    }
+
+    private static func practicePace(unitIndex: Int, kind: LessonNodeKind) -> PracticePace {
+        if unitIndex <= 1 {
+            switch kind {
+            case .words, .phrases:
+                return .easy
+            case .grammar, .listenSpeak, .review, .checkpoint:
+                return .steady
+            }
+        }
+        if unitIndex <= 3 {
+            return kind == .words ? .easy : .steady
+        }
+        if unitIndex <= 6 {
+            switch kind {
+            case .words, .phrases, .grammar:
+                return .steady
+            case .listenSpeak, .review, .checkpoint:
+                return .challenge
+            }
+        }
+        return .challenge
+    }
+
+    private static func allows(_ item: DrillItem, pace: PracticePace, lang: String) -> Bool {
+        let length = tokens(for: item.answer, languageCode: lang).count
+        switch pace {
+        case .easy:
+            if item.kind == .speak || item.kind == .typeListen { return false }
+            if item.kind == .wordBank { return length <= 2 }
+            if item.kind == .selectMeaning || item.kind == .listenSelect || item.kind == .selectWord {
+                return promptLength(item, lang: lang) <= 2
+            }
+            return true
+        case .steady:
+            if item.kind == .speak || item.kind == .typeListen { return length <= 2 }
+            if item.kind == .selectMeaning || item.kind == .listenSelect {
+                return promptLength(item, lang: lang) <= 4
+            }
+            return true
+        case .challenge:
+            return true
+        }
+    }
+
+    private static func promptLength(_ item: DrillItem, lang: String) -> Int {
+        let text = item.speakText.isEmpty ? item.prompt : item.speakText
+        return tokens(for: text, languageCode: lang).count
+    }
+
+    private static func speakTarget(week: CourseWeek, lang: String, pace: PracticePace) -> (text: String, hint: String) {
+        let maxTokens = pace == .challenge ? 8 : 2
+        if let word = week.vocabulary.first(where: {
+            let count = tokens(for: $0.word, languageCode: lang).count
+            return count >= 1 && count <= maxTokens
+        }) {
+            return (word.word, word.translation)
+        }
+        if pace == .challenge, let line = week.dialogue.first {
+            return (line.line, line.translation)
+        }
+        let fallback = week.vocabulary.first
+        return (fallback?.word ?? week.grammar.example, fallback?.translation ?? week.grammar.title)
+    }
+
+    private static func sessionRank(_ item: DrillItem) -> Int {
+        switch item.kind {
+        case .selectMeaning, .listenSelect: return 0
+        case .matchPairs: return 1
+        case .selectWord, .fillBlank: return 2
+        case .wordBank: return 3
+        case .compare: return 4
+        case .speak: return 5
+        case .typeListen: return 6
+        }
     }
 
     private static func isBoxKind(_ kind: DrillKind) -> Bool {

@@ -124,6 +124,16 @@ final class GameStore: ObservableObject {
         lessonStars[lessonKey(courseId: courseId, nodeId: nodeId)] ?? 0
     }
 
+    func unitStars(courseId: String, nodeIds: [String]) -> Int {
+        let earned = nodeIds.map { stars(courseId: courseId, nodeId: $0) }.filter { $0 > 0 }
+        if let best = earned.max() { return best }
+        return nodeIds.contains(where: { isLessonCompleted(courseId: courseId, nodeId: $0) }) ? 1 : 0
+    }
+
+    func isUnitCleared(courseId: String, nodeIds: [String]) -> Bool {
+        !nodeIds.isEmpty && nodeIds.allSatisfy { isLessonCompleted(courseId: courseId, nodeId: $0) }
+    }
+
     func scoreLabel(courseId: String, nodeId: String) -> String? {
         lessonScores[lessonKey(courseId: courseId, nodeId: nodeId)]
     }
@@ -233,6 +243,44 @@ final class GameStore: ObservableObject {
         addXP(gained)
         dailyLessonDone = true
         markPracticedToday()
+        persist()
+    }
+
+    /// One map city is one stage. Finishing it clears every lesson in that city.
+    func completeCityStage(courseId: String, nodeIds: [String], primaryNodeId: String, correct: Int, total: Int) {
+        completeLesson(courseId: courseId, nodeId: primaryNodeId, correct: correct, total: total)
+        let earned = max(stars(courseId: courseId, nodeId: primaryNodeId), 1)
+        markLessonsCleared(courseId: courseId, nodeIds: nodeIds, stars: earned)
+    }
+
+    /// Older saves stored several lessons inside one city. A finished lesson now clears that city.
+    func reconcileCityStages(courseId: String, units: [(id: String, nodeIds: [String])]) {
+        var changed = false
+        for unit in units {
+            let started = unit.nodeIds.contains { isLessonCompleted(courseId: courseId, nodeId: $0) }
+            let cleared = isUnitCleared(courseId: courseId, nodeIds: unit.nodeIds)
+            guard started, !cleared else { continue }
+            let earned = max(unitStars(courseId: courseId, nodeIds: unit.nodeIds), 1)
+            for id in unit.nodeIds {
+                let key = lessonKey(courseId: courseId, nodeId: id)
+                if completedLessons.insert(key).inserted { changed = true }
+                if (lessonStars[key] ?? 0) < earned {
+                    lessonStars[key] = earned
+                    changed = true
+                }
+            }
+        }
+        if changed { persist() }
+    }
+
+    private func markLessonsCleared(courseId: String, nodeIds: [String], stars earned: Int) {
+        for id in nodeIds {
+            let key = lessonKey(courseId: courseId, nodeId: id)
+            completedLessons.insert(key)
+            if earned > (lessonStars[key] ?? 0) {
+                lessonStars[key] = earned
+            }
+        }
         persist()
     }
 

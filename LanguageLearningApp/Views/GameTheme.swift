@@ -73,8 +73,8 @@ struct PuzzleCheckButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.headline.weight(.heavy))
-                .tracking(0.6)
+                .font(.headline.weight(.semibold))
+                .tracking(0.2)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
                 .background(enabled ? fill : Color(red: 0.22, green: 0.25, blue: 0.30))

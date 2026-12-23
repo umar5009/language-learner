@@ -76,47 +76,53 @@ struct PathPrizeBadge: View {
     let livesRemaining: Int
     let showLives: Bool
     var bob: Bool = false
+    var compact: Bool = false
 
     var body: some View {
-        VStack(spacing: 2) {
+        VStack(spacing: compact ? 1 : 2) {
             ZStack {
                 if !claimed {
                     Circle()
                         .fill(Color.white.opacity(0.28))
-                        .frame(width: 46, height: 46)
+                        .frame(width: compact ? 24 : 46, height: compact ? 24 : 46)
                         .scaleEffect(bob ? 1.12 : 0.94)
                 }
                 Image(prize.imageName)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: claimed ? 28 : 38, height: claimed ? 28 : 38)
+                    .frame(width: gemSize, height: gemSize)
                     .opacity(claimed ? 0.55 : 1)
-                    .offset(y: bob && !claimed ? -3 : 2)
-                    .shadow(color: .black.opacity(0.18), radius: 3, y: 2)
+                    .offset(y: bob && !claimed ? -2 : 1)
+                    .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
             }
             if claimed {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.caption2.bold())
+                    .font(.system(size: compact ? 8 : 11, weight: .bold))
                     .foregroundStyle(Color(red: 0.18, green: 0.52, blue: 0.32))
             } else if showLives {
                 Text("\(livesRemaining)")
-                    .font(.caption2.bold().monospacedDigit())
+                    .font(.system(size: compact ? 8 : 11, weight: .bold).monospacedDigit())
                     .foregroundStyle(Color(red: 0.12, green: 0.22, blue: 0.18))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
+                    .padding(.horizontal, compact ? 4 : 6)
+                    .padding(.vertical, 1)
                     .background(Color.white.opacity(0.9))
                     .clipShape(Capsule())
             } else {
                 Text("+\(prize.reward)")
-                    .font(.caption2.bold())
+                    .font(.system(size: compact ? 8 : 11, weight: .bold))
                     .foregroundStyle(Color(red: 0.12, green: 0.22, blue: 0.18))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
+                    .padding(.horizontal, compact ? 4 : 6)
+                    .padding(.vertical, 1)
                     .background(Color.white.opacity(0.86))
                     .clipShape(Capsule())
             }
         }
-        .frame(width: 56)
+        .frame(width: compact ? 32 : 56)
+    }
+
+    private var gemSize: CGFloat {
+        if compact { return claimed ? 16 : 20 }
+        return claimed ? 28 : 38
     }
 }
 

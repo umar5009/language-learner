@@ -258,6 +258,13 @@ enum L10n {
         case drawLinesHint
         case englishLabel
         case preparingWords
+        case answerRightTitle
+        case answerWrongTitle
+        case correctAnswerLabel
+        case meaningLabel
+        case placeWordHint
+        case writeTheAnswer
+        case sayTheseWords
     }
 
     private static func normalized(_ code: String) -> String {
@@ -1783,12 +1790,84 @@ enum L10n {
         .selectMatchingWord: ["en": "Select the matching word"],
         .writeThisIn: ["en": "Write this in"],
         .fillBlankTitle: ["en": "Fill in the blank"],
-        .checkPuzzle: ["en": "CHECK"],
+        .checkPuzzle: [
+            "en": "Check", "es": "Comprobar", "fr": "Vérifier", "de": "Prüfen",
+            "pt": "Verificar", "it": "Controlla", "cs": "Zkontrolovat", "fi": "Tarkista",
+            "ja": "確認", "ko": "확인", "ar": "تحقق", "ur": "جانچیں",
+            "zh": "检查", "hi": "जाँचें"
+        ],
         .dragToFill: ["en": "Drag a word into an empty box"],
         .matchWords: ["en": "Match the words"],
-        .drawLinesHint: ["en": "Draw a line from each word to its English match"],
+        .drawLinesHint: [
+            "en": "Move each English word so it sits beside its match. A green border means it is in the right place.",
+            "es": "Mueve cada palabra en inglés para ponerla junto a su pareja. Un borde verde indica que está en el lugar correcto.",
+            "fr": "Déplacez chaque mot anglais pour le placer à côté de son équivalent. Une bordure verte indique la bonne place.",
+            "de": "Verschieben Sie jedes englische Wort neben die passende Bedeutung. Ein grüner Rand zeigt die richtige Stelle.",
+            "pt": "Mova cada palavra em inglês para junto do par certo. Uma borda verde mostra que está no lugar certo.",
+            "it": "Sposta ogni parola inglese accanto al suo abbinamento. Un bordo verde indica il posto giusto.",
+            "cs": "Přesuňte každé anglické slovo vedle jeho páru. Zelený okraj znamená správné místo.",
+            "fi": "Siirrä jokainen englanninkielinen sana oikean parin viereen. Vihreä reuna kertoo oikean paikan.",
+            "ja": "英語の語を動かして、対応する語の横に置きます。緑の枠は正しい位置です。",
+            "ko": "영어 단어를 옮겨 짝이 되는 말 옆에 두세요. 초록 테두리는 제자리라는 뜻입니다.",
+            "ar": "حرّك كل كلمة إنجليزية لتكون بجانب مقابلها. الإطار الأخضر يعني أنها في المكان الصحيح.",
+            "ur": "ہر انگریزی لفظ کو اس کے جوڑے کے سامنے لے جائیں۔ سبز کنارہ درست جگہ بتاتا ہے۔",
+            "zh": "移动每个英文词，放到对应词的旁边。绿色边框表示位置正确。",
+            "hi": "हर अंग्रेज़ी शब्द को उसके जोड़े के सामने ले जाएँ। हरी किनारी सही जगह बताती है।"
+        ],
         .englishLabel: ["en": "English"],
         .preparingWords: ["en": "Preparing words for your level"],
+        .answerRightTitle: [
+            "en": "Well done", "es": "Bien hecho", "fr": "Bien joué", "de": "Gut gemacht",
+            "pt": "Muito bem", "it": "Ben fatto", "cs": "Výborně", "fi": "Hyvin tehty",
+            "ja": "よくできました", "ko": "잘했어요", "ar": "أحسنت", "ur": "شاباش",
+            "zh": "做得好", "hi": "बहुत बढ़िया"
+        ],
+        .answerWrongTitle: [
+            "en": "Review this answer", "es": "Revisa esta respuesta", "fr": "Revoyez cette réponse", "de": "Antwort prüfen",
+            "pt": "Revise esta resposta", "it": "Rivedi questa risposta", "cs": "Zkontrolujte odpověď", "fi": "Tarkista vastaus",
+            "ja": "答えを確認しましょう", "ko": "답을 다시 보세요", "ar": "راجع هذه الإجابة", "ur": "اس جواب کا جائزہ لیں",
+            "zh": "请看正确答案", "hi": "इस उत्तर की समीक्षा करें"
+        ],
+        .correctAnswerLabel: [
+            "en": "Correct answer", "es": "Respuesta correcta", "fr": "Bonne réponse", "de": "Richtige Antwort",
+            "pt": "Resposta correta", "it": "Risposta corretta", "cs": "Správná odpověď", "fi": "Oikea vastaus",
+            "ja": "正しい答え", "ko": "정답", "ar": "الإجابة الصحيحة", "ur": "درست جواب",
+            "zh": "正确答案", "hi": "सही उत्तर"
+        ],
+        .meaningLabel: [
+            "en": "Meaning", "es": "Significado", "fr": "Sens", "de": "Bedeutung",
+            "pt": "Significado", "it": "Significato", "cs": "Význam", "fi": "Merkitys",
+            "ja": "意味", "ko": "의미", "ar": "المعنى", "ur": "معنی",
+            "zh": "意思", "hi": "अर्थ"
+        ],
+        .placeWordHint: [
+            "en": "Tap a word to place it. Tap a filled box to remove it.",
+            "es": "Toca una palabra para colocarla. Toca una casilla llena para quitarla.",
+            "fr": "Touchez un mot pour le placer. Touchez une case remplie pour le retirer.",
+            "de": "Tippen Sie auf ein Wort, um es einzusetzen. Tippen Sie auf ein gefülltes Feld, um es zu entfernen.",
+            "pt": "Toque numa palavra para a colocar. Toque numa caixa preenchida para a remover.",
+            "it": "Tocca una parola per inserirla. Tocca una casella piena per rimuoverla.",
+            "cs": "Klepnutím slovo vložíte. Klepnutím na vyplněné pole ho odeberete.",
+            "fi": "Napauta sanaa asettaaksesi sen. Napauta täytettyä ruutua poistaaksesi sen.",
+            "ja": "単語をタップして入れます。入ったマスをタップすると戻せます。",
+            "ko": "단어를 눌러 넣으세요. 채워진 칸을 누르면 다시 빠집니다.",
+            "ar": "المس كلمة لوضعها. المس مربعًا ممتلئًا لإزالتها.",
+            "ur": "لفظ رکھنے کے لیے اس پر ٹیپ کریں۔ بھرے خانے پر ٹیپ کر کے اسے ہٹائیں۔",
+            "zh": "点按词语即可放入。点按已填的格子即可取回。",
+            "hi": "शब्द रखने के लिए उस पर टैप करें। भरे बॉक्स पर टैप करके उसे हटाएँ।"
+        ],
+        .writeTheAnswer: [
+            "en": "Write the answer", "es": "Escribe la respuesta", "fr": "Écrivez la réponse", "de": "Schreiben Sie die Antwort",
+            "pt": "Escreva a resposta", "it": "Scrivi la risposta", "cs": "Napište odpověď", "fi": "Kirjoita vastaus",
+            "ja": "答えを書いてください", "ko": "답을 쓰세요", "ar": "اكتب الإجابة", "ur": "جواب لکھیں",
+            "zh": "写下答案", "hi": "उत्तर लिखें"
+        ],
+        .sayTheseWords: [
+            "en": "Say these words", "es": "Di estas palabras", "fr": "Dites ces mots", "de": "Sagen Sie diese Wörter",
+            "pt": "Diga estas palavras", "it": "Pronuncia queste parole", "cs": "Řekněte tato slova", "fi": "Sano nämä sanat",
+            "ja": "この言葉を言ってください", "ko": "이 말을 해 보세요", "ar": "قل هذه الكلمات", "ur": "یہ الفاظ کہیں",
+            "zh": "请说出这些词", "hi": "ये शब्द बोलें"
+        ],
     ]
 }
 

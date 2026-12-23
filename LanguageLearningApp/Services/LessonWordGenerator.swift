@@ -71,10 +71,15 @@ enum LessonWordGenerator {
         let beginner = LessonPathBuilder.isBeginnerLevel(week: week, unitIndex: node.unitIndex)
         let vocab = week.vocabulary.map { "\($0.word) = \($0.translation)" }.joined(separator: "; ")
         let sentences = week.dialogue.map { "\($0.line) = \($0.translation)" }.joined(separator: "; ")
-        let boxRule = beginner
-            ? "Level 1 items must use 1 box for a single word, or 2 boxes for a short phrase or two-word sentence."
-            : "Use short phrases and sentences that match \(level)."
-        let difficulty = recentPercent >= 90 ? "slightly harder combinations" : (recentPercent > 0 && recentPercent < 70 ? "easier single words and very short phrases" : "normal difficulty for this level")
+        let openingUnit = node.unitIndex <= 1 && (node.kind == .words || node.kind == .phrases)
+        let boxRule = openingUnit
+            ? "This is the opening stage. Use single words only. Do not ask for full sentences."
+            : (beginner
+                ? "Level 1 items must use 1 box for a single word, or 2 boxes for a short phrase or two-word sentence."
+                : "Use short phrases and sentences that match \(level).")
+        let difficulty = openingUnit
+            ? "easy recognition and single words"
+            : (recentPercent >= 90 ? "slightly harder combinations" : (recentPercent > 0 && recentPercent < 70 ? "easier single words and very short phrases" : "normal difficulty for this level"))
         let prompt = """
         Create a fresh practice set for a \(course.name) learner.
         CEFR level: \(level). Unit: \(week.title). Focus: \(week.focus).
@@ -87,7 +92,7 @@ enum LessonWordGenerator {
         [{"target":"word or short phrase in \(course.name)","english":"English meaning","boxes":1}]
         boxes must be 1 or 2 for level 1, otherwise 1 to 4.
         Use only real \(course.name) words. Do not invent translations.
-        Mix single words and short sentences.
+        \(openingUnit ? "Use single words only." : "Mix single words and short sentences.")
         """
         do {
             let session = LanguageModelSession(instructions: "You write beginner language-practice items. Reply with JSON only.")
