@@ -42,6 +42,18 @@ enum CountryMapCatalog {
                 stop("stuttgart", "Stuttgart", "Southwest", 0.32, 0.62),
                 stop("munich", "Munich", "Bavaria", 0.50, 0.72)
             ])
+        case "swedish":
+            return CountryMapPlan(imageName: "MapSweden", countryName: "Sweden", stops: [
+                stop("malmo", "Malmo", "Skane", 0.44, 0.84),
+                stop("goteborg", "Goteborg", "West Coast", 0.34, 0.76),
+                stop("jonkoping", "Jonkoping", "Smaland", 0.48, 0.70),
+                stop("stockholm", "Stockholm", "East Coast", 0.62, 0.62),
+                stop("orebro", "Orebro", "Narke", 0.40, 0.58),
+                stop("uppsala", "Uppsala", "Uppland", 0.58, 0.52),
+                stop("gavle", "Gavle", "Gastrikland", 0.50, 0.44),
+                stop("sundsvall", "Sundsvall", "Medelpad", 0.48, 0.34),
+                stop("umea", "Umea", "Vasterbotten", 0.54, 0.20)
+            ])
         case "french":
             return CountryMapPlan(imageName: "MapFrance", countryName: "France", stops: [
                 stop("lille", "Lille", "North", 0.52, 0.24),

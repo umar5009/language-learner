@@ -1,0 +1,1108 @@
+{
+  "id": "swedish",
+  "name": "Swedish",
+  "flagEmoji": "🇸🇪",
+  "institute": "LinguaPath Swedish",
+  "framework": "CEFR Pre-A1 → B2",
+  "description": "A stage-by-stage Swedish course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
+  "weeks": [
+    {
+      "week": 1,
+      "level": "Pre-A1 · Letters and sounds",
+      "title": "Bokstäver och ljud",
+      "focus": "Hear and match the letters of the language before any sentences.",
+      "vocabulary": [
+        {
+          "word": "bokstav",
+          "translation": "letter",
+          "example": "A är en bokstav."
+        },
+        {
+          "word": "ljud",
+          "translation": "sound",
+          "example": "Lyssna på ljudet."
+        },
+        {
+          "word": "namn",
+          "translation": "name",
+          "example": "Namnet är be."
+        },
+        {
+          "word": "säg",
+          "translation": "say",
+          "example": "Säg bokstaven."
+        },
+        {
+          "word": "lyssna",
+          "translation": "listen",
+          "example": "Lyssna igen."
+        },
+        {
+          "word": "upprepa",
+          "translation": "repeat",
+          "example": "Upprepa efter mig."
+        },
+        {
+          "word": "första",
+          "translation": "first",
+          "example": "A är den första."
+        },
+        {
+          "word": "sista",
+          "translation": "last",
+          "example": "Ö är den sista."
+        }
+      ],
+      "grammar": {
+        "title": "Bokstavsnamn",
+        "explanation": "Varje bokstav har ett namn och ett ljud. Först namnet, sedan ljudet.",
+        "example": "Å, Ä och Ö hör till alfabetet."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Lyssna. A.",
+          "translation": "Listen. A."
+        },
+        {
+          "speaker": "B",
+          "line": "A.",
+          "translation": "A."
+        },
+        {
+          "speaker": "A",
+          "line": "Nu be.",
+          "translation": "Now B."
+        },
+        {
+          "speaker": "B",
+          "line": "Be.",
+          "translation": "B."
+        }
+      ],
+      "cultureNote": "Hear and match the letters of the language before any sentences.",
+      "quiz": [
+        {
+          "question": "'bokstav' → ?",
+          "options": [
+            "letter",
+            "sound",
+            "name",
+            "say"
+          ],
+          "answerIndex": 0,
+          "explanation": "'bokstav' = letter."
+        },
+        {
+          "question": "'ljud' → ?",
+          "options": [
+            "sound",
+            "letter",
+            "name",
+            "say"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ljud' = sound."
+        },
+        {
+          "question": "'namn' → ?",
+          "options": [
+            "name",
+            "letter",
+            "sound",
+            "say"
+          ],
+          "answerIndex": 0,
+          "explanation": "'namn' = name."
+        },
+        {
+          "question": "'säg' → ?",
+          "options": [
+            "say",
+            "letter",
+            "sound",
+            "name"
+          ],
+          "answerIndex": 0,
+          "explanation": "'säg' = say."
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "level": "Pre-A1 · First words",
+      "title": "Första orden",
+      "focus": "Learn the first useful words: hello, yes, no, please, and numbers.",
+      "vocabulary": [
+        {
+          "word": "Hej",
+          "translation": "hello",
+          "example": "Hej!"
+        },
+        {
+          "word": "Ja",
+          "translation": "yes",
+          "example": "Ja, tack."
+        },
+        {
+          "word": "Nej",
+          "translation": "no",
+          "example": "Nej, tack."
+        },
+        {
+          "word": "Tack",
+          "translation": "thank you",
+          "example": "Tack så mycket."
+        },
+        {
+          "word": "Snälla",
+          "translation": "please",
+          "example": "Vatten, snälla."
+        },
+        {
+          "word": "Vatten",
+          "translation": "water",
+          "example": "Vatten, tack."
+        },
+        {
+          "word": "Ett",
+          "translation": "one",
+          "example": "Ett, tack."
+        },
+        {
+          "word": "Två",
+          "translation": "two",
+          "example": "Två, tack."
+        }
+      ],
+      "grammar": {
+        "title": "Ett ord i taget",
+        "explanation": "Ett första ord kan stå ensamt: hej, ja, nej, tack.",
+        "example": "Hej. Ja. Tack."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Hej.",
+          "translation": "Hello."
+        },
+        {
+          "speaker": "B",
+          "line": "Hej.",
+          "translation": "Hello."
+        },
+        {
+          "speaker": "A",
+          "line": "Vatten, tack.",
+          "translation": "Water, please."
+        },
+        {
+          "speaker": "B",
+          "line": "Ja. Tack.",
+          "translation": "Yes. Thank you."
+        }
+      ],
+      "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
+      "quiz": [
+        {
+          "question": "'Hej' → ?",
+          "options": [
+            "hello",
+            "yes",
+            "no",
+            "thank you"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Hej' = hello."
+        },
+        {
+          "question": "'Ja' → ?",
+          "options": [
+            "yes",
+            "hello",
+            "no",
+            "thank you"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Ja' = yes."
+        },
+        {
+          "question": "'Nej' → ?",
+          "options": [
+            "no",
+            "hello",
+            "yes",
+            "thank you"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Nej' = no."
+        },
+        {
+          "question": "'Tack' → ?",
+          "options": [
+            "thank you",
+            "hello",
+            "yes",
+            "no"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Tack' = thank you."
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "level": "A1 · Greet people",
+      "title": "Hälsa",
+      "focus": "Greet someone, say your name, and ask a simple question.",
+      "vocabulary": [
+        {
+          "word": "God morgon",
+          "translation": "good morning",
+          "example": "God morgon!"
+        },
+        {
+          "word": "Hej då",
+          "translation": "goodbye",
+          "example": "Hej då!"
+        },
+        {
+          "word": "Jag heter",
+          "translation": "my name is",
+          "example": "Jag heter Ana."
+        },
+        {
+          "word": "Och du?",
+          "translation": "and you?",
+          "example": "Och du?"
+        },
+        {
+          "word": "Vän",
+          "translation": "friend",
+          "example": "Det är min vän."
+        },
+        {
+          "word": "Välkommen",
+          "translation": "welcome",
+          "example": "Välkommen!"
+        },
+        {
+          "word": "Vi ses",
+          "translation": "see you",
+          "example": "Vi ses!"
+        },
+        {
+          "word": "Hur mår du?",
+          "translation": "how are you?",
+          "example": "Hur mår du?"
+        }
+      ],
+      "grammar": {
+        "title": "Jag heter",
+        "explanation": "Use Jag heter to say your name.",
+        "example": "Hej. Jag heter Ana."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Hej. Jag heter Ana.",
+          "translation": "Hello. My name is Ana."
+        },
+        {
+          "speaker": "B",
+          "line": "Hej Ana. Jag är Sam.",
+          "translation": "Hi Ana. I am Sam."
+        },
+        {
+          "speaker": "A",
+          "line": "Hur mår du?",
+          "translation": "How are you?"
+        },
+        {
+          "speaker": "B",
+          "line": "Bra, tack. Och du?",
+          "translation": "Good, thanks. And you?"
+        }
+      ],
+      "cultureNote": "Greet someone, say your name, and ask a simple question.",
+      "quiz": [
+        {
+          "question": "'God morgon' → ?",
+          "options": [
+            "good morning",
+            "goodbye",
+            "my name is",
+            "and you?"
+          ],
+          "answerIndex": 0,
+          "explanation": "'God morgon' = good morning."
+        },
+        {
+          "question": "'Hej då' → ?",
+          "options": [
+            "goodbye",
+            "good morning",
+            "my name is",
+            "and you?"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Hej då' = goodbye."
+        },
+        {
+          "question": "'Jag heter' → ?",
+          "options": [
+            "my name is",
+            "good morning",
+            "goodbye",
+            "and you?"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Jag heter' = my name is."
+        },
+        {
+          "question": "'Och du?' → ?",
+          "options": [
+            "and you?",
+            "good morning",
+            "goodbye",
+            "my name is"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Och du?' = and you?."
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "level": "A1 · Food and drink",
+      "title": "Mat och dryck",
+      "focus": "Ask for food and drink with please and thank you.",
+      "vocabulary": [
+        {
+          "word": "Kaffe",
+          "translation": "coffee",
+          "example": "En kaffe, tack."
+        },
+        {
+          "word": "Te",
+          "translation": "tea",
+          "example": "Te, tack."
+        },
+        {
+          "word": "Bröd",
+          "translation": "bread",
+          "example": "Bröd, tack."
+        },
+        {
+          "word": "Mjölk",
+          "translation": "milk",
+          "example": "Mjölk, tack."
+        },
+        {
+          "word": "Äpple",
+          "translation": "apple",
+          "example": "Ett äpple, tack."
+        },
+        {
+          "word": "Notan",
+          "translation": "the bill",
+          "example": "Notan, tack."
+        },
+        {
+          "word": "Hungrig",
+          "translation": "hungry",
+          "example": "Jag är hungrig."
+        },
+        {
+          "word": "Törstig",
+          "translation": "thirsty",
+          "example": "Jag är törstig."
+        }
+      ],
+      "grammar": {
+        "title": "Jag vill ha",
+        "explanation": "Use Jag vill ha or tack to ask for food.",
+        "example": "En kaffe, tack."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "En kaffe, tack.",
+          "translation": "A coffee, please."
+        },
+        {
+          "speaker": "B",
+          "line": "Med mjölk?",
+          "translation": "With milk?"
+        },
+        {
+          "speaker": "A",
+          "line": "Ja, tack.",
+          "translation": "Yes, please."
+        },
+        {
+          "speaker": "B",
+          "line": "Varsågod.",
+          "translation": "Here you are."
+        }
+      ],
+      "cultureNote": "Ask for food and drink with please and thank you.",
+      "quiz": [
+        {
+          "question": "'Kaffe' → ?",
+          "options": [
+            "coffee",
+            "tea",
+            "bread",
+            "milk"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Kaffe' = coffee."
+        },
+        {
+          "question": "'Te' → ?",
+          "options": [
+            "tea",
+            "coffee",
+            "bread",
+            "milk"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Te' = tea."
+        },
+        {
+          "question": "'Bröd' → ?",
+          "options": [
+            "bread",
+            "coffee",
+            "tea",
+            "milk"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Bröd' = bread."
+        },
+        {
+          "question": "'Mjölk' → ?",
+          "options": [
+            "milk",
+            "coffee",
+            "tea",
+            "bread"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Mjölk' = milk."
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "level": "A1 · Family and people",
+      "title": "Familj och personer",
+      "focus": "Name family members and say who someone is.",
+      "vocabulary": [
+        {
+          "word": "Mamma",
+          "translation": "mother",
+          "example": "Det här är min mamma."
+        },
+        {
+          "word": "Pappa",
+          "translation": "father",
+          "example": "Det här är min pappa."
+        },
+        {
+          "word": "Syster",
+          "translation": "sister",
+          "example": "Min syster är här."
+        },
+        {
+          "word": "Bror",
+          "translation": "brother",
+          "example": "Min bror är här."
+        },
+        {
+          "word": "Barn",
+          "translation": "child",
+          "example": "Barnet är glad."
+        },
+        {
+          "word": "Familj",
+          "translation": "family",
+          "example": "Min familj är liten."
+        },
+        {
+          "word": "Kvinna",
+          "translation": "woman",
+          "example": "Kvinnan är min moster."
+        },
+        {
+          "word": "Man",
+          "translation": "man",
+          "example": "Mannen är min farbror."
+        }
+      ],
+      "grammar": {
+        "title": "Det här är",
+        "explanation": "Use Det här är to introduce a person.",
+        "example": "Det här är min mamma."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Det här är min mamma.",
+          "translation": "This is my mother."
+        },
+        {
+          "speaker": "B",
+          "line": "Hej. Välkommen.",
+          "translation": "Hello. Welcome."
+        },
+        {
+          "speaker": "A",
+          "line": "Och det här är min bror.",
+          "translation": "And this is my brother."
+        },
+        {
+          "speaker": "B",
+          "line": "Trevligt att träffas.",
+          "translation": "Nice to meet you."
+        }
+      ],
+      "cultureNote": "Name family members and say who someone is.",
+      "quiz": [
+        {
+          "question": "'Mamma' → ?",
+          "options": [
+            "mother",
+            "father",
+            "sister",
+            "brother"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Mamma' = mother."
+        },
+        {
+          "question": "'Pappa' → ?",
+          "options": [
+            "father",
+            "mother",
+            "sister",
+            "brother"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Pappa' = father."
+        },
+        {
+          "question": "'Syster' → ?",
+          "options": [
+            "sister",
+            "mother",
+            "father",
+            "brother"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Syster' = sister."
+        },
+        {
+          "question": "'Bror' → ?",
+          "options": [
+            "brother",
+            "mother",
+            "father",
+            "sister"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Bror' = brother."
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "level": "A2 · Daily routine",
+      "title": "Vardagsrutin",
+      "focus": "Say what you do in a normal day and at what time.",
+      "vocabulary": [
+        {
+          "word": "Jag vaknar",
+          "translation": "I wake up",
+          "example": "Jag vaknar klockan sju."
+        },
+        {
+          "word": "Frukost",
+          "translation": "breakfast",
+          "example": "Jag äter frukost."
+        },
+        {
+          "word": "Jag arbetar",
+          "translation": "I work",
+          "example": "Jag arbetar på morgonen."
+        },
+        {
+          "word": "Lunch",
+          "translation": "lunch",
+          "example": "Jag äter lunch klockan ett."
+        },
+        {
+          "word": "Jag pluggar",
+          "translation": "I study",
+          "example": "Jag pluggar på kvällen."
+        },
+        {
+          "word": "På kvällen",
+          "translation": "in the evening",
+          "example": "På kvällen vilar jag."
+        },
+        {
+          "word": "Idag",
+          "translation": "today",
+          "example": "Idag är jag upptagen."
+        },
+        {
+          "word": "Imorgon",
+          "translation": "tomorrow",
+          "example": "Vi ses imorgon."
+        }
+      ],
+      "grammar": {
+        "title": "Presens för vanor",
+        "explanation": "Use the present tense for daily habits.",
+        "example": "Jag vaknar klockan sju."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "När vaknar du?",
+          "translation": "What time do you wake up?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag vaknar klockan sju.",
+          "translation": "I wake up at seven."
+        },
+        {
+          "speaker": "A",
+          "line": "Och sedan?",
+          "translation": "And then?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag äter frukost och arbetar.",
+          "translation": "I eat breakfast and I work."
+        }
+      ],
+      "cultureNote": "Say what you do in a normal day and at what time.",
+      "quiz": [
+        {
+          "question": "'Jag vaknar' → ?",
+          "options": [
+            "I wake up",
+            "breakfast",
+            "I work",
+            "lunch"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Jag vaknar' = I wake up."
+        },
+        {
+          "question": "'Frukost' → ?",
+          "options": [
+            "breakfast",
+            "I wake up",
+            "I work",
+            "lunch"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Frukost' = breakfast."
+        },
+        {
+          "question": "'Jag arbetar' → ?",
+          "options": [
+            "I work",
+            "I wake up",
+            "breakfast",
+            "lunch"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Jag arbetar' = I work."
+        },
+        {
+          "question": "'Lunch' → ?",
+          "options": [
+            "lunch",
+            "I wake up",
+            "breakfast",
+            "I work"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Lunch' = lunch."
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "level": "A2 · Places in town",
+      "title": "Platser i staden",
+      "focus": "Ask where a place is and say where you are going.",
+      "vocabulary": [
+        {
+          "word": "Station",
+          "translation": "station",
+          "example": "Stationen ligger nära."
+        },
+        {
+          "word": "Affär",
+          "translation": "shop",
+          "example": "Affären är öppen."
+        },
+        {
+          "word": "Gata",
+          "translation": "street",
+          "example": "Den här gatan är lugn."
+        },
+        {
+          "word": "Vänster",
+          "translation": "left",
+          "example": "Sväng vänster."
+        },
+        {
+          "word": "Höger",
+          "translation": "right",
+          "example": "Sväng höger."
+        },
+        {
+          "word": "Nära",
+          "translation": "near",
+          "example": "Caféet ligger nära."
+        },
+        {
+          "word": "Långt",
+          "translation": "far",
+          "example": "Parken ligger långt bort."
+        },
+        {
+          "word": "Här",
+          "translation": "here",
+          "example": "Jag är här."
+        }
+      ],
+      "grammar": {
+        "title": "Var ligger",
+        "explanation": "Use Var ligger to ask for a place.",
+        "example": "Var ligger stationen?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Var ligger stationen?",
+          "translation": "Where is the station?"
+        },
+        {
+          "speaker": "B",
+          "line": "Gå rakt fram, sedan vänster.",
+          "translation": "Go straight, then left."
+        },
+        {
+          "speaker": "A",
+          "line": "Är det långt?",
+          "translation": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "line": "Nej, den ligger nära.",
+          "translation": "No, it is near."
+        }
+      ],
+      "cultureNote": "Ask where a place is and say where you are going.",
+      "quiz": [
+        {
+          "question": "'Station' → ?",
+          "options": [
+            "station",
+            "shop",
+            "street",
+            "left"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Station' = station."
+        },
+        {
+          "question": "'Affär' → ?",
+          "options": [
+            "shop",
+            "station",
+            "street",
+            "left"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Affär' = shop."
+        },
+        {
+          "question": "'Gata' → ?",
+          "options": [
+            "street",
+            "station",
+            "shop",
+            "left"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Gata' = street."
+        },
+        {
+          "question": "'Vänster' → ?",
+          "options": [
+            "left",
+            "station",
+            "shop",
+            "street"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Vänster' = left."
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "level": "B1 · Plans and the past",
+      "title": "Planer och dåtid",
+      "focus": "Talk about a simple plan and something that already happened.",
+      "vocabulary": [
+        {
+          "word": "Igår",
+          "translation": "yesterday",
+          "example": "Igår stannade jag hemma."
+        },
+        {
+          "word": "Förra veckan",
+          "translation": "last week",
+          "example": "Förra veckan reste jag."
+        },
+        {
+          "word": "Plan",
+          "translation": "plan",
+          "example": "Min plan är enkel."
+        },
+        {
+          "word": "Besöka",
+          "translation": "to visit",
+          "example": "Jag ska besöka min moster."
+        },
+        {
+          "word": "Eftersom",
+          "translation": "because",
+          "example": "Jag stannade hemma eftersom jag var trött."
+        },
+        {
+          "word": "Helg",
+          "translation": "weekend",
+          "example": "På helgen vilar jag."
+        },
+        {
+          "word": "Redan",
+          "translation": "already",
+          "example": "Jag har redan ätit."
+        },
+        {
+          "word": "Senare",
+          "translation": "later",
+          "example": "Jag ringer dig senare."
+        }
+      ],
+      "grammar": {
+        "title": "Ska och preteritum",
+        "explanation": "Use ska for a plan and the past tense for yesterday.",
+        "example": "Igår träffade jag en vän. Imorgon ska jag vila."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Vad gjorde du igår?",
+          "translation": "What did you do yesterday?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag träffade en vän.",
+          "translation": "I met a friend."
+        },
+        {
+          "speaker": "A",
+          "line": "Och imorgon?",
+          "translation": "And tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "line": "Imorgon ska jag vila.",
+          "translation": "Tomorrow I am going to rest."
+        }
+      ],
+      "cultureNote": "Talk about a simple plan and something that already happened.",
+      "quiz": [
+        {
+          "question": "'Igår' → ?",
+          "options": [
+            "yesterday",
+            "last week",
+            "plan",
+            "to visit"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Igår' = yesterday."
+        },
+        {
+          "question": "'Förra veckan' → ?",
+          "options": [
+            "last week",
+            "yesterday",
+            "plan",
+            "to visit"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Förra veckan' = last week."
+        },
+        {
+          "question": "'Plan' → ?",
+          "options": [
+            "plan",
+            "yesterday",
+            "last week",
+            "to visit"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Plan' = plan."
+        },
+        {
+          "question": "'Besöka' → ?",
+          "options": [
+            "to visit",
+            "yesterday",
+            "last week",
+            "plan"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Besöka' = to visit."
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "level": "B2 · Opinions and reasons",
+      "title": "Åsikter och skäl",
+      "focus": "Give a simple opinion and a reason in a short conversation.",
+      "vocabulary": [
+        {
+          "word": "Åsikt",
+          "translation": "opinion",
+          "example": "Enligt min åsikt är det här användbart."
+        },
+        {
+          "word": "Håller med",
+          "translation": "agree",
+          "example": "Jag håller med dig."
+        },
+        {
+          "word": "Håller inte med",
+          "translation": "disagree",
+          "example": "Jag håller inte helt med."
+        },
+        {
+          "word": "Skäl",
+          "translation": "reason",
+          "example": "Skälet är enkelt."
+        },
+        {
+          "word": "Däremot",
+          "translation": "however",
+          "example": "Den är liten, däremot livlig."
+        },
+        {
+          "word": "Jag föredrar",
+          "translation": "I prefer",
+          "example": "Jag föredrar morgonen."
+        },
+        {
+          "word": "Användbar",
+          "translation": "useful",
+          "example": "Den här frasen är användbar."
+        },
+        {
+          "word": "Även om",
+          "translation": "although",
+          "example": "Även om det är kallt går jag."
+        }
+      ],
+      "grammar": {
+        "title": "Jag tycker eftersom",
+        "explanation": "Use Jag tycker for an opinion and eftersom for a reason.",
+        "example": "Jag tycker att den här staden är trevlig eftersom den är lugn."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Vad tycker du om den här staden?",
+          "translation": "What do you think of this city?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag tycker att den är trevlig eftersom den är lugn.",
+          "translation": "I think it is pleasant because it is quiet."
+        },
+        {
+          "speaker": "A",
+          "line": "Jag håller med, även om centrum är fullt.",
+          "translation": "I agree, although the centre is busy."
+        },
+        {
+          "speaker": "B",
+          "line": "Ja. Däremot föredrar jag morgonen.",
+          "translation": "Yes. However, I prefer the morning."
+        }
+      ],
+      "cultureNote": "Give a simple opinion and a reason in a short conversation.",
+      "quiz": [
+        {
+          "question": "'Åsikt' → ?",
+          "options": [
+            "opinion",
+            "agree",
+            "disagree",
+            "reason"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Åsikt' = opinion."
+        },
+        {
+          "question": "'Håller med' → ?",
+          "options": [
+            "agree",
+            "opinion",
+            "disagree",
+            "reason"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Håller med' = agree."
+        },
+        {
+          "question": "'Håller inte med' → ?",
+          "options": [
+            "disagree",
+            "opinion",
+            "agree",
+            "reason"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Håller inte med' = disagree."
+        },
+        {
+          "question": "'Skäl' → ?",
+          "options": [
+            "reason",
+            "opinion",
+            "agree",
+            "disagree"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Skäl' = reason."
+        }
+      ]
+    }
+  ]
+}

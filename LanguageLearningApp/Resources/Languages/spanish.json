@@ -3,140 +3,128 @@
   "name": "Spanish",
   "flagEmoji": "🇪🇸",
   "institute": "Instituto Cervantes (Spanish Ministry of Education)",
-  "framework": "DELE A1 → C2 (Instituto Cervantes)",
-  "description": "An Instituto Cervantes / DELE pathway: A1–B2 four-skill diplomas, C1 integrated skills, and a C2 mock with mediation. Passing follows the official grouped-score rule in classroom form.",
+  "framework": "CEFR Pre-A1 → B2",
+  "description": "A stage-by-stage Spanish course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
   "weeks": [
     {
       "week": 1,
-      "level": "A1 · DELE A1",
-      "title": "Saludos y presentaciones (Greetings & Introductions)",
-      "focus": "Instituto Cervantes / DELE A1 module",
+      "level": "Pre-A1 · Letters and sounds",
+      "title": "Letras y sonidos",
+      "focus": "Hear and match the letters of the language before any sentences.",
       "vocabulary": [
         {
-          "word": "Hola",
-          "translation": "hello",
-          "example": "¡Hola! ¿Qué tal?"
+          "word": "letra",
+          "translation": "letter",
+          "example": "La A es una letra."
         },
         {
-          "word": "llamarse",
-          "translation": "to be named",
-          "example": "Me llamo Carlos."
+          "word": "sonido",
+          "translation": "sound",
+          "example": "Escucha el sonido."
         },
         {
-          "word": "de dónde",
-          "translation": "from where",
-          "example": "¿De dónde eres?"
+          "word": "nombre",
+          "translation": "name",
+          "example": "El nombre es be."
         },
         {
-          "word": "vivir",
-          "translation": "to live/reside",
-          "example": "Vivo en Madrid."
+          "word": "di",
+          "translation": "say",
+          "example": "Di la letra."
         },
         {
-          "word": "gracias",
-          "translation": "thank you",
-          "example": "Muchas gracias."
+          "word": "escucha",
+          "translation": "listen",
+          "example": "Escucha otra vez."
         },
         {
-          "word": "por favor",
-          "translation": "please",
-          "example": "Un café, por favor."
+          "word": "repite",
+          "translation": "repeat",
+          "example": "Repite conmigo."
+        },
+        {
+          "word": "primera",
+          "translation": "first",
+          "example": "La A es la primera."
+        },
+        {
+          "word": "última",
+          "translation": "last",
+          "example": "La Z es la última."
         }
       ],
       "grammar": {
-        "title": "Verbo 'ser' y pronombres personales",
-        "explanation": "'Ser' (to be, permanent): yo soy, tú eres, él/ella es, nosotros somos, vosotros sois, ellos son. Used for identity, origin, profession.",
-        "example": "Yo soy estudiante. Ella es de Perú. Ellos son amables."
+        "title": "Nombres de las letras",
+        "explanation": "Cada letra tiene un nombre y un sonido. Primero el nombre, luego el sonido.",
+        "example": "La letra eñe es Ñ."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "¡Hola! ¿Cómo te llamas?",
-          "translation": "Hi! What's your name?"
+          "line": "Escucha. A.",
+          "translation": "Listen. A."
         },
         {
           "speaker": "B",
-          "line": "Me llamo Sara. ¿Y tú?",
-          "translation": "My name is Sara. And you?"
+          "line": "A.",
+          "translation": "A."
         },
         {
           "speaker": "A",
-          "line": "Soy Diego. ¿De dónde eres?",
-          "translation": "I'm Diego. Where are you from?"
+          "line": "Ahora be.",
+          "translation": "Now B."
         },
         {
           "speaker": "B",
-          "line": "Soy de Pakistán, ahora vivo en Madrid.",
-          "translation": "I'm from Pakistan, now I live in Madrid."
+          "line": "Be.",
+          "translation": "B."
         }
       ],
-      "cultureNote": "DELE A1 (Instituto Cervantes) evaluates basic survival Spanish - greetings, personal information, simple everyday exchanges. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Hear and match the letters of the language before any sentences.",
       "quiz": [
         {
-          "question": "'Hola' → ?",
+          "question": "'letra' → ?",
           "options": [
-            "hello",
-            "to be named",
-            "from where",
-            "to live/reside"
+            "letter",
+            "sound",
+            "name",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "'Hola' = hello."
+          "explanation": "'letra' = letter."
         },
         {
-          "question": "'llamarse' → ?",
+          "question": "'sonido' → ?",
           "options": [
-            "hello",
-            "from where",
-            "to live/reside",
-            "to be named"
-          ],
-          "answerIndex": 3,
-          "explanation": "'llamarse' = to be named."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Verbo 'ser' y pronombres personales",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "sound",
+            "letter",
+            "name",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "'Ser' (to be, permanent): yo soy, tú eres, él/ella es, nosotros somos, vosotros sois, ellos son. Used for identity, origin, profession."
+          "explanation": "'sonido' = sound."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'nombre' → ?",
           "options": [
-            "Yo soy estudiante. Ella es de Perú. Ellos son amables.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "name",
+            "letter",
+            "sound",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'nombre' = name."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'di' → ?",
           "options": [
-            "¡Hola! ¿Cómo te llamas?",
-            "Soy de Pakistán, ahora vivo en Madrid.",
-            "Hola",
-            "..."
+            "say",
+            "letter",
+            "sound",
+            "name"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A1 task: choose the most basic survival response.",
-          "options": [
-            "A short personal introduction",
-            "A formal debate speech",
-            "A research critique",
-            "A legal analysis"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A1 exam expectations."
+          "explanation": "'di' = say."
         }
       ],
       "speakingInterview": [
@@ -1257,135 +1245,123 @@
     },
     {
       "week": 2,
-      "level": "A1 · DELE A1",
-      "title": "Familia y números (Family & Numbers)",
-      "focus": "Instituto Cervantes A1 module",
+      "level": "Pre-A1 · First words",
+      "title": "Primeras palabras",
+      "focus": "Learn the first useful words: hello, yes, no, please, and numbers.",
       "vocabulary": [
         {
-          "word": "la familia",
-          "translation": "family",
-          "example": "Mi familia es grande."
+          "word": "Hola",
+          "translation": "hello",
+          "example": "¡Hola!"
         },
         {
-          "word": "el hermano / la hermana",
-          "translation": "brother / sister",
-          "example": "Tengo un hermano y una hermana."
+          "word": "Sí",
+          "translation": "yes",
+          "example": "Sí, por favor."
         },
         {
-          "word": "trabajar",
-          "translation": "to work",
-          "example": "Trabajo todos los días."
+          "word": "No",
+          "translation": "no",
+          "example": "No, gracias."
         },
         {
-          "word": "el niño, los niños",
-          "translation": "child, children",
-          "example": "Tiene dos niños."
+          "word": "Gracias",
+          "translation": "thank you",
+          "example": "Muchas gracias."
         },
         {
-          "word": "la profesión",
-          "translation": "profession",
-          "example": "¿Cuál es tu profesión?"
+          "word": "Por favor",
+          "translation": "please",
+          "example": "Agua, por favor."
         },
         {
-          "word": "tener",
-          "translation": "to have",
-          "example": "Tengo veinte años."
+          "word": "Agua",
+          "translation": "water",
+          "example": "Agua, por favor."
+        },
+        {
+          "word": "Uno",
+          "translation": "one",
+          "example": "Uno, por favor."
+        },
+        {
+          "word": "Dos",
+          "translation": "two",
+          "example": "Dos, por favor."
         }
       ],
       "grammar": {
-        "title": "Adjetivos posesivos y números 1-20",
-        "explanation": "Possessive adjectives (mi/mis) don't change by gender but do by number. Numbers 1-20: uno, dos, tres... veinte.",
-        "example": "Este es mi hermano. Mi hermana es médica."
+        "title": "Una palabra cada vez",
+        "explanation": "Una primera palabra puede ir sola: hola, sí, no, gracias.",
+        "example": "Hola. Sí. Gracias."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "¿Tienes hermanos?",
-          "translation": "Do you have siblings?"
+          "line": "Hola.",
+          "translation": "Hello."
         },
         {
           "speaker": "B",
-          "line": "Sí, tengo un hermano y una hermana.",
-          "translation": "Yes, I have a brother and a sister."
+          "line": "Hola.",
+          "translation": "Hello."
         },
         {
           "speaker": "A",
-          "line": "¿A qué se dedican?",
-          "translation": "What do they do?"
+          "line": "Agua, por favor.",
+          "translation": "Water, please."
         },
         {
           "speaker": "B",
-          "line": "Mi hermano trabaja de ingeniero, mi hermana es profesora.",
-          "translation": "My brother works as an engineer, my sister is a teacher."
+          "line": "Sí. Gracias.",
+          "translation": "Yes. Thank you."
         }
       ],
-      "cultureNote": "In Spanish, most nouns/adjectives change endings for gender (o/a) and number (s) - a foundational A1 grammar point. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
       "quiz": [
         {
-          "question": "'la familia' → ?",
+          "question": "'Hola' → ?",
           "options": [
-            "family",
-            "brother / sister",
-            "to work",
-            "child, children"
+            "hello",
+            "yes",
+            "no",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "'la familia' = family."
+          "explanation": "'Hola' = hello."
         },
         {
-          "question": "'el hermano / la hermana' → ?",
+          "question": "'Sí' → ?",
           "options": [
-            "family",
-            "to work",
-            "child, children",
-            "brother / sister"
-          ],
-          "answerIndex": 3,
-          "explanation": "'el hermano / la hermana' = brother / sister."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Adjetivos posesivos y números 1-20",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "yes",
+            "hello",
+            "no",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "Possessive adjectives (mi/mis) don't change by gender but do by number. Numbers 1-20: uno, dos, tres... veinte."
+          "explanation": "'Sí' = yes."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'No' → ?",
           "options": [
-            "Este es mi hermano. Mi hermana es médica.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "no",
+            "hello",
+            "yes",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'No' = no."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Gracias' → ?",
           "options": [
-            "¿Tienes hermanos?",
-            "Mi hermano trabaja de ingeniero, mi hermana es profesora.",
-            "la familia",
-            "..."
+            "thank you",
+            "hello",
+            "yes",
+            "no"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A1 task: choose the most basic survival response.",
-          "options": [
-            "A short personal introduction",
-            "A formal debate speech",
-            "A research critique",
-            "A legal analysis"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A1 exam expectations."
+          "explanation": "'Gracias' = thank you."
         }
       ],
       "speakingInterview": [
@@ -2506,135 +2482,123 @@
     },
     {
       "week": 3,
-      "level": "A2 · DELE A2",
-      "title": "De compras (Shopping)",
-      "focus": "Instituto Cervantes / DELE A2 module",
+      "level": "A1 · Greet people",
+      "title": "Saludar",
+      "focus": "Greet someone, say your name, and ask a simple question.",
       "vocabulary": [
         {
-          "word": "comprar",
-          "translation": "to buy",
-          "example": "Voy a comprar pan."
+          "word": "Buenos días",
+          "translation": "good morning",
+          "example": "¡Buenos días!"
         },
         {
-          "word": "el precio",
-          "translation": "the price",
-          "example": "¿Cuál es el precio?"
+          "word": "Adiós",
+          "translation": "goodbye",
+          "example": "¡Adiós!"
         },
         {
-          "word": "barato / caro",
-          "translation": "cheap / expensive",
-          "example": "Esto es muy caro."
+          "word": "Me llamo",
+          "translation": "my name is",
+          "example": "Me llamo Ana."
         },
         {
-          "word": "necesitar",
-          "translation": "to need",
-          "example": "Necesito leche y huevos."
+          "word": "¿Y tú?",
+          "translation": "and you?",
+          "example": "¿Y tú?"
         },
         {
-          "word": "la tienda",
-          "translation": "the shop/store",
-          "example": "La tienda cierra a las ocho."
+          "word": "Amigo",
+          "translation": "friend",
+          "example": "Es mi amigo."
         },
         {
-          "word": "pagar",
-          "translation": "to pay",
-          "example": "¿Cómo va a pagar?"
+          "word": "Bienvenido",
+          "translation": "welcome",
+          "example": "¡Bienvenido!"
+        },
+        {
+          "word": "Hasta luego",
+          "translation": "see you later",
+          "example": "Hasta luego."
+        },
+        {
+          "word": "¿Qué tal?",
+          "translation": "how are you?",
+          "example": "¿Qué tal?"
         }
       ],
       "grammar": {
-        "title": "Pretérito indefinido (verbos regulares)",
-        "explanation": "The preterite (simple past) describes completed actions: -ar → -é/-aste/-ó; -er/-ir → -í/-iste/-ió.",
-        "example": "Compré un libro ayer. Ella pagó con tarjeta."
+        "title": "Me llamo",
+        "explanation": "Use Me llamo to say your name.",
+        "example": "Hola. Me llamo Ana."
       },
       "dialogue": [
         {
-          "speaker": "Dependiente",
-          "line": "Buenos días, ¿le puedo ayudar?",
-          "translation": "Good morning, can I help you?"
+          "speaker": "A",
+          "line": "Hola. Me llamo Ana.",
+          "translation": "Hello. My name is Ana."
         },
         {
-          "speaker": "Cliente",
-          "line": "Sí, necesito un suéter. ¿Cuánto cuesta?",
-          "translation": "Yes, I need a sweater. How much does it cost?"
+          "speaker": "B",
+          "line": "Hola Ana. Yo soy Sam.",
+          "translation": "Hi Ana. I am Sam."
         },
         {
-          "speaker": "Dependiente",
-          "line": "Cuesta treinta euros.",
-          "translation": "It costs thirty euros."
+          "speaker": "A",
+          "line": "¿Qué tal?",
+          "translation": "How are you?"
         },
         {
-          "speaker": "Cliente",
-          "line": "Bien, lo compro. ¿Puedo pagar con tarjeta?",
-          "translation": "OK, I'll buy it. Can I pay by card?"
+          "speaker": "B",
+          "line": "Bien, gracias. ¿Y tú?",
+          "translation": "Good, thanks. And you?"
         }
       ],
-      "cultureNote": "DELE A2 includes short transactional dialogues (shops, restaurants, transport) that test everyday practical Spanish. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Greet someone, say your name, and ask a simple question.",
       "quiz": [
         {
-          "question": "'comprar' → ?",
+          "question": "'Buenos días' → ?",
           "options": [
-            "to buy",
-            "the price",
-            "cheap / expensive",
-            "to need"
+            "good morning",
+            "goodbye",
+            "my name is",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "'comprar' = to buy."
+          "explanation": "'Buenos días' = good morning."
         },
         {
-          "question": "'el precio' → ?",
+          "question": "'Adiós' → ?",
           "options": [
-            "to buy",
-            "cheap / expensive",
-            "to need",
-            "the price"
-          ],
-          "answerIndex": 3,
-          "explanation": "'el precio' = the price."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Pretérito indefinido (verbos regulares)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "goodbye",
+            "good morning",
+            "my name is",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "The preterite (simple past) describes completed actions: -ar → -é/-aste/-ó; -er/-ir → -í/-iste/-ió."
+          "explanation": "'Adiós' = goodbye."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Me llamo' → ?",
           "options": [
-            "Compré un libro ayer. Ella pagó con tarjeta.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "my name is",
+            "good morning",
+            "goodbye",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Me llamo' = my name is."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'¿Y tú?' → ?",
           "options": [
-            "Buenos días, ¿le puedo ayudar?",
-            "Bien, lo compro. ¿Puedo pagar con tarjeta?",
-            "comprar",
-            "..."
+            "and you?",
+            "good morning",
+            "goodbye",
+            "my name is"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A2 task: choose the everyday description skill.",
-          "options": [
-            "Describe a past weekend simply",
-            "Write a dissertation abstract",
-            "Chair a board meeting",
-            "Analyse poetry metre"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A2 exam expectations."
+          "explanation": "'¿Y tú?' = and you?."
         }
       ],
       "speakingInterview": [
@@ -3755,135 +3719,123 @@
     },
     {
       "week": 4,
-      "level": "A2 · DELE A2",
-      "title": "Direcciones y pasado (Directions & Past Tense)",
-      "focus": "Instituto Cervantes A2 module",
+      "level": "A1 · Food and drink",
+      "title": "Comida y bebida",
+      "focus": "Ask for food and drink with please and thank you.",
       "vocabulary": [
         {
-          "word": "izquierda / derecha",
-          "translation": "left / right",
-          "example": "Gire a la izquierda."
+          "word": "Café",
+          "translation": "coffee",
+          "example": "Un café, por favor."
         },
         {
-          "word": "todo recto",
-          "translation": "straight ahead",
-          "example": "Siga todo recto."
+          "word": "Té",
+          "translation": "tea",
+          "example": "Un té, por favor."
         },
         {
-          "word": "la calle",
-          "translation": "the street",
-          "example": "Vivo en esta calle."
+          "word": "Pan",
+          "translation": "bread",
+          "example": "Pan, por favor."
         },
         {
-          "word": "ayer",
-          "translation": "yesterday",
-          "example": "Ayer estuve en casa."
+          "word": "Leche",
+          "translation": "milk",
+          "example": "Leche, por favor."
         },
         {
-          "word": "visitar",
-          "translation": "to visit",
-          "example": "Visité a mi abuela."
+          "word": "Manzana",
+          "translation": "apple",
+          "example": "Una manzana, por favor."
         },
         {
-          "word": "el viaje",
-          "translation": "the trip/journey",
-          "example": "El viaje fue bonito."
+          "word": "La cuenta",
+          "translation": "the bill",
+          "example": "La cuenta, por favor."
+        },
+        {
+          "word": "Hambre",
+          "translation": "hunger",
+          "example": "Tengo hambre."
+        },
+        {
+          "word": "Sed",
+          "translation": "thirst",
+          "example": "Tengo sed."
         }
       ],
       "grammar": {
-        "title": "Pretérito indefinido (verbos irregulares) e imperfecto",
-        "explanation": "Irregular preterites (fui, tuve, hice) describe single past events; the imperfect (era, iba) describes ongoing/habitual past states.",
-        "example": "Fui a Barcelona el año pasado. Cuando era niño, vivía en Perú."
+        "title": "Quiero / por favor",
+        "explanation": "Use Quiero or por favor to ask for food.",
+        "example": "Un café, por favor."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "¿Qué hiciste ayer?",
-          "translation": "What did you do yesterday?"
+          "line": "Un café, por favor.",
+          "translation": "A coffee, please."
         },
         {
           "speaker": "B",
-          "line": "Visité a mi abuela y cocinamos juntos.",
-          "translation": "I visited my grandma and we cooked together."
+          "line": "¿Con leche?",
+          "translation": "With milk?"
         },
         {
           "speaker": "A",
-          "line": "¿Cómo llegaste allí?",
-          "translation": "How did you get there?"
+          "line": "Sí, por favor.",
+          "translation": "Yes, please."
         },
         {
           "speaker": "B",
-          "line": "Fui en tren.",
-          "translation": "I went by train."
+          "line": "Aquí tiene.",
+          "translation": "Here you are."
         }
       ],
-      "cultureNote": "Choosing between pretérito (completed action) and imperfecto (background/habitual) is a classic A2-B1 challenge for Spanish learners. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Ask for food and drink with please and thank you.",
       "quiz": [
         {
-          "question": "'izquierda / derecha' → ?",
+          "question": "'Café' → ?",
           "options": [
-            "left / right",
-            "straight ahead",
-            "the street",
-            "yesterday"
+            "coffee",
+            "tea",
+            "bread",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "'izquierda / derecha' = left / right."
+          "explanation": "'Café' = coffee."
         },
         {
-          "question": "'todo recto' → ?",
+          "question": "'Té' → ?",
           "options": [
-            "left / right",
-            "the street",
-            "yesterday",
-            "straight ahead"
-          ],
-          "answerIndex": 3,
-          "explanation": "'todo recto' = straight ahead."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Pretérito indefinido (verbos irregulares) e imperfecto",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "tea",
+            "coffee",
+            "bread",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "Irregular preterites (fui, tuve, hice) describe single past events; the imperfect (era, iba) describes ongoing/habitual past states."
+          "explanation": "'Té' = tea."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Pan' → ?",
           "options": [
-            "Fui a Barcelona el año pasado. Cuando era niño, vivía en Perú.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "bread",
+            "coffee",
+            "tea",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Pan' = bread."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Leche' → ?",
           "options": [
-            "¿Qué hiciste ayer?",
-            "Fui en tren.",
-            "izquierda / derecha",
-            "..."
+            "milk",
+            "coffee",
+            "tea",
+            "bread"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A2 task: choose the everyday description skill.",
-          "options": [
-            "Describe a past weekend simply",
-            "Write a dissertation abstract",
-            "Chair a board meeting",
-            "Analyse poetry metre"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A2 exam expectations."
+          "explanation": "'Leche' = milk."
         }
       ],
       "speakingInterview": [
@@ -5004,125 +4956,123 @@
     },
     {
       "week": 5,
-      "level": "B1 · DELE B1",
-      "title": "Dar opiniones (Expressing Opinions)",
-      "focus": "Instituto Cervantes B1 module",
+      "level": "A1 · Family and people",
+      "title": "Familia y personas",
+      "focus": "Name family members and say who someone is.",
       "vocabulary": [
         {
-          "word": "en mi opinión",
-          "translation": "in my opinion",
-          "example": "En mi opinión, es importante."
+          "word": "Madre",
+          "translation": "mother",
+          "example": "Esta es mi madre."
         },
         {
-          "word": "la ventaja / la desventaja",
-          "translation": "advantage / disadvantage",
-          "example": "Tiene muchas ventajas."
+          "word": "Padre",
+          "translation": "father",
+          "example": "Este es mi padre."
         },
         {
-          "word": "decidir",
-          "translation": "to decide",
-          "example": "Tengo que decidir."
+          "word": "Hermana",
+          "translation": "sister",
+          "example": "Mi hermana está aquí."
         },
         {
-          "word": "el medio ambiente",
-          "translation": "the environment",
-          "example": "Debemos cuidar el medio ambiente."
+          "word": "Hermano",
+          "translation": "brother",
+          "example": "Mi hermano está aquí."
         },
         {
-          "word": "dudar",
-          "translation": "to doubt",
-          "example": "Dudo que sea verdad."
+          "word": "Niño",
+          "translation": "child",
+          "example": "El niño está feliz."
         },
         {
-          "word": "convencer",
-          "translation": "to convince",
-          "example": "Me convenció."
+          "word": "Familia",
+          "translation": "family",
+          "example": "Mi familia es pequeña."
+        },
+        {
+          "word": "Mujer",
+          "translation": "woman",
+          "example": "La mujer es mi tía."
+        },
+        {
+          "word": "Hombre",
+          "translation": "man",
+          "example": "El hombre es mi tío."
         }
       ],
       "grammar": {
-        "title": "Subjuntivo con expresiones de duda/opinión",
-        "explanation": "The subjunctive follows expressions of doubt or emotion: dudo que + subjunctive; creo que + indicative (certainty).",
-        "example": "Dudo que sea fácil. Creo que el teletrabajo es práctico."
+        "title": "Este / esta es",
+        "explanation": "Use Este es or Esta es to introduce a person.",
+        "example": "Esta es mi madre."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "¿Qué piensas del teletrabajo?",
-          "translation": "What do you think about remote work?"
+          "line": "Esta es mi madre.",
+          "translation": "This is my mother."
         },
         {
           "speaker": "B",
-          "line": "En mi opinión es práctico, aunque dudo que funcione para todos los trabajos.",
-          "translation": "In my opinion it's practical, although I doubt it works for every job."
+          "line": "Hola. Bienvenida.",
+          "translation": "Hello. Welcome."
+        },
+        {
+          "speaker": "A",
+          "line": "Y este es mi hermano.",
+          "translation": "And this is my brother."
+        },
+        {
+          "speaker": "B",
+          "line": "Mucho gusto.",
+          "translation": "Nice to meet you."
         }
       ],
-      "cultureNote": "DELE B1 is often required for Spanish residency and university programs - a key practical milestone for learners. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Name family members and say who someone is.",
       "quiz": [
         {
-          "question": "'en mi opinión' → ?",
+          "question": "'Madre' → ?",
           "options": [
-            "in my opinion",
-            "advantage / disadvantage",
-            "to decide",
-            "the environment"
+            "mother",
+            "father",
+            "sister",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "'en mi opinión' = in my opinion."
+          "explanation": "'Madre' = mother."
         },
         {
-          "question": "'la ventaja / la desventaja' → ?",
+          "question": "'Padre' → ?",
           "options": [
-            "in my opinion",
-            "to decide",
-            "the environment",
-            "advantage / disadvantage"
-          ],
-          "answerIndex": 3,
-          "explanation": "'la ventaja / la desventaja' = advantage / disadvantage."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Subjuntivo con expresiones de duda/opinión",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "father",
+            "mother",
+            "sister",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "The subjunctive follows expressions of doubt or emotion: dudo que + subjunctive; creo que + indicative (certainty)."
+          "explanation": "'Padre' = father."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Hermana' → ?",
           "options": [
-            "Dudo que sea fácil. Creo que el teletrabajo es práctico.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "sister",
+            "mother",
+            "father",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Hermana' = sister."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Hermano' → ?",
           "options": [
-            "¿Qué piensas del teletrabajo?",
-            "En mi opinión es práctico, aunque dudo que funcione para todos los trabajos.",
-            "en mi opinión",
-            "..."
+            "brother",
+            "mother",
+            "father",
+            "sister"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B1 task: best answer style?",
-          "options": [
-            "Give reasons and examples",
-            "One-word replies",
-            "Ignore the question",
-            "Read a dictionary aloud"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B1 exam expectations."
+          "explanation": "'Hermano' = brother."
         }
       ],
       "speakingInterview": [
@@ -6243,125 +6193,123 @@
     },
     {
       "week": 6,
-      "level": "B1 · DELE B1",
-      "title": "Planes futuros y condicional (Future Plans & Conditional)",
-      "focus": "Instituto Cervantes B1 module",
+      "level": "A2 · Daily routine",
+      "title": "Rutina diaria",
+      "focus": "Say what you do in a normal day and at what time.",
       "vocabulary": [
         {
-          "word": "planear",
-          "translation": "to plan",
-          "example": "Planeo estudiar en el extranjero."
+          "word": "Me levanto",
+          "translation": "I get up",
+          "example": "Me levanto a las siete."
         },
         {
-          "word": "la meta",
-          "translation": "the goal",
-          "example": "Mi meta es hablar con fluidez."
+          "word": "Desayuno",
+          "translation": "breakfast / I have breakfast",
+          "example": "Desayuno a las ocho."
         },
         {
-          "word": "lograr",
-          "translation": "to achieve",
-          "example": "Quiero lograr mi meta."
+          "word": "Trabajo",
+          "translation": "I work",
+          "example": "Trabajo por la mañana."
         },
         {
-          "word": "si",
-          "translation": "if (conditional)",
-          "example": "Si llueve, nos quedamos en casa."
+          "word": "Como",
+          "translation": "I eat",
+          "example": "Como a la una."
         },
         {
-          "word": "me gustaría",
-          "translation": "I would like (conditional)",
-          "example": "Me gustaría viajar más."
+          "word": "Estudio",
+          "translation": "I study",
+          "example": "Estudio por la tarde."
         },
         {
-          "word": "la posibilidad",
-          "translation": "the possibility",
-          "example": "Hay muchas posibilidades."
+          "word": "Por la noche",
+          "translation": "in the evening",
+          "example": "Por la noche descanso."
+        },
+        {
+          "word": "Hoy",
+          "translation": "today",
+          "example": "Hoy estoy ocupado."
+        },
+        {
+          "word": "Mañana",
+          "translation": "tomorrow",
+          "example": "Hasta mañana."
         }
       ],
       "grammar": {
-        "title": "Condicional simple",
-        "explanation": "The simple conditional (hablaría, comería, viviría) expresses wishes/hypotheticals: infinitive + ía endings.",
-        "example": "Si tuviera tiempo, viajaría más."
+        "title": "Presente de hábitos",
+        "explanation": "Use the present tense for daily habits.",
+        "example": "Me levanto a las siete."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "¿Qué harías si tuvieras tiempo libre?",
-          "translation": "What would you do if you had free time?"
+          "line": "¿A qué hora te levantas?",
+          "translation": "What time do you get up?"
         },
         {
           "speaker": "B",
-          "line": "Me gustaría aprender un idioma y viajar.",
-          "translation": "I would like to learn a language and travel."
+          "line": "Me levanto a las siete.",
+          "translation": "I get up at seven."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Y después?",
+          "translation": "And then?"
+        },
+        {
+          "speaker": "B",
+          "line": "Desayuno y trabajo.",
+          "translation": "I have breakfast and I work."
         }
       ],
-      "cultureNote": "The conditional softens requests and expresses politeness - essential for natural B1-level Spanish conversation. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Say what you do in a normal day and at what time.",
       "quiz": [
         {
-          "question": "'planear' → ?",
+          "question": "'Me levanto' → ?",
           "options": [
-            "to plan",
-            "the goal",
-            "to achieve",
-            "if (conditional)"
+            "I get up",
+            "breakfast / I have breakfast",
+            "I work",
+            "I eat"
           ],
           "answerIndex": 0,
-          "explanation": "'planear' = to plan."
+          "explanation": "'Me levanto' = I get up."
         },
         {
-          "question": "'la meta' → ?",
+          "question": "'Desayuno' → ?",
           "options": [
-            "to plan",
-            "to achieve",
-            "if (conditional)",
-            "the goal"
-          ],
-          "answerIndex": 3,
-          "explanation": "'la meta' = the goal."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Condicional simple",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "breakfast / I have breakfast",
+            "I get up",
+            "I work",
+            "I eat"
           ],
           "answerIndex": 0,
-          "explanation": "The simple conditional (hablaría, comería, viviría) expresses wishes/hypotheticals: infinitive + ía endings."
+          "explanation": "'Desayuno' = breakfast / I have breakfast."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Trabajo' → ?",
           "options": [
-            "Si tuviera tiempo, viajaría más.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "I work",
+            "I get up",
+            "breakfast / I have breakfast",
+            "I eat"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Trabajo' = I work."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Como' → ?",
           "options": [
-            "¿Qué harías si tuvieras tiempo libre?",
-            "Me gustaría aprender un idioma y viajar.",
-            "planear",
-            "..."
+            "I eat",
+            "I get up",
+            "breakfast / I have breakfast",
+            "I work"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B1 task: best answer style?",
-          "options": [
-            "Give reasons and examples",
-            "One-word replies",
-            "Ignore the question",
-            "Read a dictionary aloud"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B1 exam expectations."
+          "explanation": "'Como' = I eat."
         }
       ],
       "speakingInterview": [
@@ -7482,125 +7430,123 @@
     },
     {
       "week": 7,
-      "level": "B2 · DELE B2",
-      "title": "Debates y argumentación (Debates & Argumentation)",
-      "focus": "Instituto Cervantes / DELE B2 module",
+      "level": "A2 · Places in town",
+      "title": "Lugares en la ciudad",
+      "focus": "Ask where a place is and say where you are going.",
       "vocabulary": [
         {
-          "word": "la afirmación",
-          "translation": "the claim/assertion",
-          "example": "Su afirmación es falsa."
+          "word": "Estación",
+          "translation": "station",
+          "example": "La estación está cerca."
         },
         {
-          "word": "contradecir",
-          "translation": "to contradict",
-          "example": "Te contradigo."
+          "word": "Tienda",
+          "translation": "shop",
+          "example": "La tienda está abierta."
         },
         {
-          "word": "por un lado...por otro lado",
-          "translation": "on one hand...on the other",
-          "example": "Por un lado es caro, por otro es útil."
+          "word": "Calle",
+          "translation": "street",
+          "example": "Esta calle es tranquila."
         },
         {
-          "word": "el impacto",
-          "translation": "the impact",
-          "example": "Tiene un gran impacto."
+          "word": "Izquierda",
+          "translation": "left",
+          "example": "Gira a la izquierda."
         },
         {
-          "word": "tener en cuenta",
-          "translation": "to take into account",
-          "example": "Hay que tener en cuenta todos los factores."
+          "word": "Derecha",
+          "translation": "right",
+          "example": "Gira a la derecha."
         },
         {
-          "word": "la consecuencia",
-          "translation": "the consequence",
-          "example": "Tiene consecuencias serias."
+          "word": "Cerca",
+          "translation": "near",
+          "example": "El café está cerca."
+        },
+        {
+          "word": "Lejos",
+          "translation": "far",
+          "example": "El parque está lejos."
+        },
+        {
+          "word": "Aquí",
+          "translation": "here",
+          "example": "Estoy aquí."
         }
       ],
       "grammar": {
-        "title": "Voz pasiva y estilo formal",
-        "explanation": "Passive voice: ser + past participle, common in formal writing to emphasize the action over the doer.",
-        "example": "El informe será publicado mañana. La ley fue aprobada el año pasado."
+        "title": "¿Dónde está?",
+        "explanation": "Use ¿Dónde está? to ask for a place.",
+        "example": "¿Dónde está la estación?"
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "¿Debería regularse el teletrabajo por ley?",
-          "translation": "Should remote work be regulated by law?"
+          "line": "¿Dónde está la estación?",
+          "translation": "Where is the station?"
         },
         {
           "speaker": "B",
-          "line": "Por un lado protege a los empleados, por otro limita la flexibilidad.",
-          "translation": "On one hand it protects employees, on the other it limits flexibility."
+          "line": "Sigue recto y gira a la izquierda.",
+          "translation": "Go straight and turn left."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Está lejos?",
+          "translation": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "line": "No, está cerca.",
+          "translation": "No, it is near."
         }
       ],
-      "cultureNote": "DELE B2 requires structured argumentative essays and debate-style speaking tasks with formal connectors. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Ask where a place is and say where you are going.",
       "quiz": [
         {
-          "question": "'la afirmación' → ?",
+          "question": "'Estación' → ?",
           "options": [
-            "the claim/assertion",
-            "to contradict",
-            "on one hand...on the other",
-            "the impact"
+            "station",
+            "shop",
+            "street",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "'la afirmación' = the claim/assertion."
+          "explanation": "'Estación' = station."
         },
         {
-          "question": "'contradecir' → ?",
+          "question": "'Tienda' → ?",
           "options": [
-            "the claim/assertion",
-            "on one hand...on the other",
-            "the impact",
-            "to contradict"
-          ],
-          "answerIndex": 3,
-          "explanation": "'contradecir' = to contradict."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Voz pasiva y estilo formal",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "shop",
+            "station",
+            "street",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "Passive voice: ser + past participle, common in formal writing to emphasize the action over the doer."
+          "explanation": "'Tienda' = shop."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Calle' → ?",
           "options": [
-            "El informe será publicado mañana. La ley fue aprobada el año pasado.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "street",
+            "station",
+            "shop",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Calle' = street."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Izquierda' → ?",
           "options": [
-            "¿Debería regularse el teletrabajo por ley?",
-            "Por un lado protege a los empleados, por otro limita la flexibilidad.",
-            "la afirmación",
-            "..."
+            "left",
+            "station",
+            "shop",
+            "street"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B2 task: strongest response?",
-          "options": [
-            "Compare advantages and disadvantages",
-            "Say only hello",
-            "Refuse to answer",
-            "Repeat one noun"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B2 exam expectations."
+          "explanation": "'Izquierda' = left."
         }
       ],
       "speakingInterview": [
@@ -8721,125 +8667,123 @@
     },
     {
       "week": 8,
-      "level": "B2 · DELE B2",
-      "title": "Trabajo y carrera (Work & Career)",
-      "focus": "Instituto Cervantes B2 module",
+      "level": "B1 · Plans and the past",
+      "title": "Planes y pasado",
+      "focus": "Talk about a simple plan and something that already happened.",
       "vocabulary": [
         {
-          "word": "la solicitud de empleo",
-          "translation": "job application",
-          "example": "Envié mi solicitud de empleo."
+          "word": "Ayer",
+          "translation": "yesterday",
+          "example": "Ayer me quedé en casa."
         },
         {
-          "word": "la cualificación",
-          "translation": "qualification",
-          "example": "Tiene buenas cualificaciones."
+          "word": "La semana pasada",
+          "translation": "last week",
+          "example": "La semana pasada viajé."
         },
         {
-          "word": "negociar",
-          "translation": "to negotiate",
-          "example": "Tenemos que negociar el salario."
+          "word": "Plan",
+          "translation": "plan",
+          "example": "Mi plan es sencillo."
         },
         {
-          "word": "el desafío",
-          "translation": "the challenge",
-          "example": "Es un gran desafío."
+          "word": "Visitar",
+          "translation": "to visit",
+          "example": "Voy a visitar a mi tía."
         },
         {
-          "word": "ser responsable de",
-          "translation": "to be responsible for",
-          "example": "Soy responsable del proyecto."
+          "word": "Porque",
+          "translation": "because",
+          "example": "Me quedé en casa porque estaba cansado."
         },
         {
-          "word": "el ascenso",
-          "translation": "the promotion",
-          "example": "Consiguió un ascenso."
+          "word": "Fin de semana",
+          "translation": "weekend",
+          "example": "El fin de semana descanso."
+        },
+        {
+          "word": "Ya",
+          "translation": "already",
+          "example": "Ya he comido."
+        },
+        {
+          "word": "Más tarde",
+          "translation": "later",
+          "example": "Te llamo más tarde."
         }
       ],
       "grammar": {
-        "title": "Oraciones de relativo (que, quien, el cual)",
-        "explanation": "Relative clauses use que/quien/el cual to add detail about a noun without repeating it.",
-        "example": "Esta es la empresa que me ofreció el trabajo."
+        "title": "Ir a y pretérito",
+        "explanation": "Use ir a for a plan and the preterite for yesterday.",
+        "example": "Ayer visité a un amigo. Mañana voy a descansar."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Cuéntame sobre tu nuevo puesto.",
-          "translation": "Tell me about your new position."
+          "line": "¿Qué hiciste ayer?",
+          "translation": "What did you do yesterday?"
         },
         {
           "speaker": "B",
-          "line": "Es un puesto que trae mucha responsabilidad, pero también desafíos interesantes.",
-          "translation": "It's a position that brings a lot of responsibility but also interesting challenges."
+          "line": "Visité a un amigo.",
+          "translation": "I visited a friend."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Y mañana?",
+          "translation": "And tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "line": "Mañana voy a descansar.",
+          "translation": "Tomorrow I am going to rest."
         }
       ],
-      "cultureNote": "Spanish CVs (currículum) often follow the Europass format across the EU and Latin America, though conventions vary by country. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Talk about a simple plan and something that already happened.",
       "quiz": [
         {
-          "question": "'la solicitud de empleo' → ?",
+          "question": "'Ayer' → ?",
           "options": [
-            "job application",
-            "qualification",
-            "to negotiate",
-            "the challenge"
+            "yesterday",
+            "last week",
+            "plan",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "'la solicitud de empleo' = job application."
+          "explanation": "'Ayer' = yesterday."
         },
         {
-          "question": "'la cualificación' → ?",
+          "question": "'La semana pasada' → ?",
           "options": [
-            "job application",
-            "to negotiate",
-            "the challenge",
-            "qualification"
-          ],
-          "answerIndex": 3,
-          "explanation": "'la cualificación' = qualification."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Oraciones de relativo (que, quien, el cual)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "last week",
+            "yesterday",
+            "plan",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "Relative clauses use que/quien/el cual to add detail about a noun without repeating it."
+          "explanation": "'La semana pasada' = last week."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Plan' → ?",
           "options": [
-            "Esta es la empresa que me ofreció el trabajo.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "plan",
+            "yesterday",
+            "last week",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Plan' = plan."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Visitar' → ?",
           "options": [
-            "Cuéntame sobre tu nuevo puesto.",
-            "Es un puesto que trae mucha responsabilidad, pero también desafíos interesantes.",
-            "la solicitud de empleo",
-            "..."
+            "to visit",
+            "yesterday",
+            "last week",
+            "plan"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B2 task: strongest response?",
-          "options": [
-            "Compare advantages and disadvantages",
-            "Say only hello",
-            "Refuse to answer",
-            "Repeat one noun"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B2 exam expectations."
+          "explanation": "'Visitar' = to visit."
         }
       ],
       "speakingInterview": [
@@ -9960,125 +9904,123 @@
     },
     {
       "week": 9,
-      "level": "C1 · DELE C1",
-      "title": "Temas abstractos y estilo (Abstract Topics & Style)",
-      "focus": "Instituto Cervantes / DELE C1 module",
+      "level": "B2 · Opinions and reasons",
+      "title": "Opiniones y razones",
+      "focus": "Give a simple opinion and a reason in a short conversation.",
       "vocabulary": [
         {
-          "word": "el matiz",
-          "translation": "the nuance",
-          "example": "Entiende los matices finos."
+          "word": "Opinión",
+          "translation": "opinion",
+          "example": "En mi opinión, esto es útil."
         },
         {
-          "word": "controvertido",
-          "translation": "controversial",
-          "example": "Es un tema controvertido."
+          "word": "De acuerdo",
+          "translation": "agree",
+          "example": "Estoy de acuerdo."
         },
         {
-          "word": "la paradoja",
-          "translation": "the paradox",
-          "example": "Suena como una paradoja."
+          "word": "No estoy de acuerdo",
+          "translation": "I disagree",
+          "example": "No estoy de acuerdo del todo."
         },
         {
-          "word": "matizado",
-          "translation": "nuanced",
-          "example": "Argumenta de forma muy matizada."
+          "word": "Razón",
+          "translation": "reason",
+          "example": "La razón es sencilla."
         },
         {
-          "word": "sin embargo",
-          "translation": "nevertheless/however",
-          "example": "Fue difícil; sin embargo, lo logramos."
+          "word": "Sin embargo",
+          "translation": "however",
+          "example": "Es pequeña; sin embargo, es animada."
         },
         {
-          "word": "el alcance",
-          "translation": "the significance/scope",
-          "example": "Subestiman el alcance de la decisión."
+          "word": "Prefiero",
+          "translation": "I prefer",
+          "example": "Prefiero la mañana."
+        },
+        {
+          "word": "Útil",
+          "translation": "useful",
+          "example": "Esta frase es útil."
+        },
+        {
+          "word": "Aunque",
+          "translation": "although",
+          "example": "Aunque hace frío, camino."
         }
       ],
       "grammar": {
-        "title": "Estilo nominal y registro formal",
-        "explanation": "Advanced/academic Spanish often nominalizes verbs (la consideración, el análisis) for a formal, written register.",
-        "example": "La consideración de esta cuestión requiere un análisis matizado."
+        "title": "Creo que porque",
+        "explanation": "Use Creo que for an opinion and porque for a reason.",
+        "example": "Creo que esta ciudad es agradable porque es tranquila."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "¿Cómo evalúa el alcance a largo plazo de esta política?",
-          "translation": "How do you assess the long-term significance of this policy?"
+          "line": "¿Qué opinas de esta ciudad?",
+          "translation": "What do you think of this city?"
         },
         {
           "speaker": "B",
-          "line": "Es un tema controvertido; sin embargo, se puede decir que se necesita una visión matizada.",
-          "translation": "It's a controversial topic; nevertheless a nuanced view is needed."
+          "line": "Creo que es agradable porque es tranquila.",
+          "translation": "I think it is pleasant because it is quiet."
+        },
+        {
+          "speaker": "A",
+          "line": "Estoy de acuerdo, aunque el centro está lleno.",
+          "translation": "I agree, although the centre is busy."
+        },
+        {
+          "speaker": "B",
+          "line": "Sí. Sin embargo, prefiero la mañana.",
+          "translation": "Yes. However, I prefer the morning."
         }
       ],
-      "cultureNote": "DELE C1 expects academic register, nominal style, and precise argumentation - the level used for university admission in Spain. Termina la semana con una entrevista oral de preparación a tu nivel.",
+      "cultureNote": "Give a simple opinion and a reason in a short conversation.",
       "quiz": [
         {
-          "question": "'el matiz' → ?",
+          "question": "'Opinión' → ?",
           "options": [
-            "the nuance",
-            "controversial",
-            "the paradox",
-            "nuanced"
+            "opinion",
+            "agree",
+            "I disagree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "'el matiz' = the nuance."
+          "explanation": "'Opinión' = opinion."
         },
         {
-          "question": "'controvertido' → ?",
+          "question": "'De acuerdo' → ?",
           "options": [
-            "the nuance",
-            "the paradox",
-            "nuanced",
-            "controversial"
-          ],
-          "answerIndex": 3,
-          "explanation": "'controvertido' = controversial."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Estilo nominal y registro formal",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "agree",
+            "opinion",
+            "I disagree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "Advanced/academic Spanish often nominalizes verbs (la consideración, el análisis) for a formal, written register."
+          "explanation": "'De acuerdo' = agree."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'No estoy de acuerdo' → ?",
           "options": [
-            "La consideración de esta cuestión requiere un análisis matizado.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "I disagree",
+            "opinion",
+            "agree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'No estoy de acuerdo' = I disagree."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Razón' → ?",
           "options": [
-            "¿Cómo evalúa el alcance a largo plazo de esta política?",
-            "Es un tema controvertido; sin embargo, se puede decir que se necesita una visión matizada.",
-            "el matiz",
-            "..."
+            "reason",
+            "opinion",
+            "agree",
+            "I disagree"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "C1 task: choose the advanced skill.",
-          "options": [
-            "Develop a nuanced argument",
-            "Only introduce your name",
-            "Point at pictures silently",
-            "Use only present simple forever"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to C1 exam expectations."
+          "explanation": "'Razón' = reason."
         }
       ],
       "speakingInterview": [

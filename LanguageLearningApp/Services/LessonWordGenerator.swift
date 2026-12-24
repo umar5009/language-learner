@@ -19,6 +19,10 @@ enum LessonWordGenerator {
             course: course,
             recentPercent: recentPercent
         )
+        let band = CourseStartCatalog.band(unitIndex: node.unitIndex, ageBand: UserProfileStore.shared.ageBand)
+        guard band == .sentence || band == .paragraph else {
+            return local
+        }
         guard node.kind == .words || node.kind == .phrases || node.kind == .review else {
             return local
         }
@@ -71,12 +75,13 @@ enum LessonWordGenerator {
         let beginner = LessonPathBuilder.isBeginnerLevel(week: week, unitIndex: node.unitIndex)
         let vocab = week.vocabulary.map { "\($0.word) = \($0.translation)" }.joined(separator: "; ")
         let sentences = week.dialogue.map { "\($0.line) = \($0.translation)" }.joined(separator: "; ")
-        let openingUnit = node.unitIndex <= 1 && (node.kind == .words || node.kind == .phrases)
-        let boxRule = openingUnit
-            ? "This is the opening stage. Use single words only. Do not ask for full sentences."
+        let band = CourseStartCatalog.band(unitIndex: node.unitIndex, ageBand: UserProfileStore.shared.ageBand)
+        let openingUnit = band == .alphabet || band == .words || band == .shortPhrase
+        let boxRule = band == .shortPhrase
+            ? "Use single words or short two-word phrases only. Do not ask for full sentences."
             : (beginner
-                ? "Level 1 items must use 1 box for a single word, or 2 boxes for a short phrase or two-word sentence."
-                : "Use short phrases and sentences that match \(level).")
+                ? "Use short phrases and simple sentences that match \(level)."
+                : "Use sentences that match \(level).")
         let difficulty = openingUnit
             ? "easy recognition and single words"
             : (recentPercent >= 90 ? "slightly harder combinations" : (recentPercent > 0 && recentPercent < 70 ? "easier single words and very short phrases" : "normal difficulty for this level"))

@@ -200,6 +200,7 @@ enum CustomPlanEngine {
         case "german": return "Wohnen und Arbeit"
         case "french": return "la ville et le travail"
         case "spanish": return "la ciudad y el trabajo"
+        case "swedish": return "staden och vardagen"
         default: return "study and daily life"
         }
     }
@@ -225,7 +226,7 @@ enum CustomPlanEngine {
 
     private static func languageCode(_ courseId: String) -> String {
         ["ielts_english": "en", "spanish": "es", "french": "fr", "german": "de",
-         "czech": "cs", "finnish": "fi", "japanese": "ja", "korean": "ko"][courseId] ?? "en"
+         "swedish": "sv", "czech": "cs", "finnish": "fi", "japanese": "ja", "korean": "ko"][courseId] ?? "en"
     }
 
     private static func listeningTitle(_ courseId: String) -> String {

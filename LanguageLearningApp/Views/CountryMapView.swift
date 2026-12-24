@@ -222,7 +222,7 @@ struct CountryMapView: View {
             Text(stop.name)
                 .font(.headline.bold())
                 .foregroundStyle(Color(red: 0.12, green: 0.18, blue: 0.20))
-            Text("Keep exploring \(course.name)")
+            Text(units.indices.contains(currentUnitIndex) ? units[currentUnitIndex].title : "Keep exploring \(course.name)")
                 .font(.caption)
                 .foregroundStyle(Color(red: 0.28, green: 0.36, blue: 0.38))
         }

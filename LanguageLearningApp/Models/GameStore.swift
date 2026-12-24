@@ -253,6 +253,15 @@ final class GameStore: ObservableObject {
         markLessonsCleared(courseId: courseId, nodeIds: nodeIds, stars: earned)
     }
 
+    /// Starting at A2, B1, or B2 clears the earlier cities so the first questions match that level.
+    func placeAtStart(courseId: String, units: [LessonUnit], startLevel: String) {
+        let startUnit = CourseStartCatalog.startUnit(for: startLevel)
+        guard startUnit > 1 else { return }
+        for unit in units where unit.index < startUnit {
+            markLessonsCleared(courseId: courseId, nodeIds: unit.nodes.map(\.id), stars: 1)
+        }
+    }
+
     /// Older saves stored several lessons inside one city. A finished lesson now clears that city.
     func reconcileCityStages(courseId: String, units: [(id: String, nodeIds: [String])]) {
         var changed = false

@@ -21,6 +21,22 @@ final class UserProfileStore: ObservableObject {
         didSet { UserDefaults.standard.set(avatarOutfitIndex, forKey: Keys.avatarOutfit) }
     }
 
+    @Published var ageBand: String {
+        didSet { UserDefaults.standard.set(ageBand, forKey: Keys.ageBand) }
+    }
+
+    @Published var startLevel: String {
+        didSet { UserDefaults.standard.set(startLevel, forKey: Keys.startLevel) }
+    }
+
+    @Published var launchFirstLesson: Bool {
+        didSet { UserDefaults.standard.set(launchFirstLesson, forKey: Keys.launchFirstLesson) }
+    }
+
+    @Published var dailyGoalMinutes: Int {
+        didSet { UserDefaults.standard.set(dailyGoalMinutes, forKey: Keys.dailyGoal) }
+    }
+
     var hasCompletedOnboarding: Bool {
         selectedCourseId != nil
     }
@@ -30,19 +46,40 @@ final class UserProfileStore: ObservableObject {
         static let courseId = "profile.selectedCourseId.v1"
         static let avatarSkin = "profile.avatarSkin.v1"
         static let avatarOutfit = "profile.avatarOutfit.v1"
+        static let ageBand = "profile.ageBand.v1"
+        static let startLevel = "profile.startLevel.v1"
+        static let launchFirstLesson = "profile.launchFirstLesson.v1"
+        static let dailyGoal = "profile.dailyGoalMinutes.v1"
     }
 
     private init() {
         uiLanguageCode = UserDefaults.standard.string(forKey: Keys.uiLanguage)
             ?? Locale.current.language.languageCode?.identifier
             ?? "en"
-        selectedCourseId = UserDefaults.standard.string(forKey: Keys.courseId)
+        let savedCourse = UserDefaults.standard.string(forKey: Keys.courseId)
+        let offeredCourses = ["ielts_english", "spanish", "french", "german", "swedish"]
+        if let savedCourse, offeredCourses.contains(savedCourse) {
+            selectedCourseId = savedCourse
+        } else {
+            selectedCourseId = nil
+            if savedCourse != nil {
+                UserDefaults.standard.removeObject(forKey: Keys.courseId)
+            }
+        }
         avatarSkinIndex = UserDefaults.standard.object(forKey: Keys.avatarSkin) as? Int ?? 2
         avatarOutfitIndex = UserDefaults.standard.object(forKey: Keys.avatarOutfit) as? Int ?? 0
+        ageBand = UserDefaults.standard.string(forKey: Keys.ageBand) ?? "adult"
+        startLevel = UserDefaults.standard.string(forKey: Keys.startLevel) ?? "zero"
+        launchFirstLesson = UserDefaults.standard.bool(forKey: Keys.launchFirstLesson)
+        dailyGoalMinutes = UserDefaults.standard.object(forKey: Keys.dailyGoal) as? Int ?? 10
     }
 
-    func completeOnboarding(uiLanguageCode: String, courseId: String) {
+    func completeOnboarding(uiLanguageCode: String, courseId: String, ageBand: String, startLevel: String, dailyGoalMinutes: Int) {
         self.uiLanguageCode = uiLanguageCode
+        self.ageBand = ageBand
+        self.startLevel = startLevel
+        self.dailyGoalMinutes = dailyGoalMinutes
+        self.launchFirstLesson = true
         self.selectedCourseId = courseId
     }
 
@@ -72,6 +109,7 @@ struct RegionalLanguage: Identifiable, Hashable {
         .init(code: "it", name: "Italian", nativeName: "Italiano", flagEmoji: "🇮🇹"),
         .init(code: "cs", name: "Czech", nativeName: "Čeština", flagEmoji: "🇨🇿"),
         .init(code: "fi", name: "Finnish", nativeName: "Suomi", flagEmoji: "🇫🇮"),
+        .init(code: "sv", name: "Swedish", nativeName: "Svenska", flagEmoji: "🇸🇪"),
         .init(code: "ja", name: "Japanese", nativeName: "日本語", flagEmoji: "🇯🇵"),
         .init(code: "ko", name: "Korean", nativeName: "한국어", flagEmoji: "🇰🇷"),
         .init(code: "ar", name: "Arabic", nativeName: "العربية", flagEmoji: "🇸🇦"),

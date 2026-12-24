@@ -71,6 +71,14 @@ struct LearnPathView: View {
                 withAnimation(.easeInOut(duration: 1.1).delay(0.25)) {
                     progressFill = Double(progressPercent) / 100
                 }
+                if profile.launchFirstLesson {
+                    profile.launchFirstLesson = false
+                    if let unit = LessonPathBuilder.units(for: course).first(where: { unit in
+                        !gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
+                    }) {
+                        openStage(unit)
+                    }
+                }
             }
             .onChange(of: walkCue) { _, _ in
                 withAnimation(.easeInOut(duration: 0.8)) {

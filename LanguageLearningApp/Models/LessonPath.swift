@@ -121,6 +121,17 @@ enum LessonPathBuilder {
     }
 
     static func drills(for node: LessonNode, week: CourseWeek, course: LanguageCourse, recentPercent: Int = 0) -> [DrillItem] {
+        let band = CourseStartCatalog.band(unitIndex: node.unitIndex, ageBand: UserProfileStore.shared.ageBand)
+        switch band {
+        case .alphabet:
+            return alphabetDrills(course: course, node: node)
+        case .words:
+            return firstWordDrills(course: course, week: week, node: node)
+        case .shortPhrase:
+            return shortPhraseDrills(week: week, course: course, node: node, recentPercent: recentPercent)
+        case .sentence, .paragraph:
+            break
+        }
         let lang = GrammarCoach.languageCode(forCourseId: course.id)
         let pack = LevelExerciseBank.pack(for: course, week: week)
         switch node.kind {
@@ -171,6 +182,142 @@ enum LessonPathBuilder {
             items.append(contentsOf: listenSpeakDrills(week: week, lang: lang, course: course).prefix(2))
         }
         return Array(items.shuffled().prefix(10))
+    }
+
+    private static func alphabetDrills(course: LanguageCourse, node: LessonNode) -> [DrillItem] {
+        let nativeLanguage = UserProfileStore.shared.uiLanguageCode
+        let pairs = CourseStartCatalog.letterPairs(learningCourseId: course.id, nativeLanguage: nativeLanguage)
+        let learnPool = pairs.map(\.learnForm)
+        let nativePool = pairs.filter(\.hasNative).map(\.nativeForm)
+        var unique = pairs.filter { !$0.hasNative }
+        var shared = pairs.filter(\.hasNative)
+        unique.shuffle()
+        shared.shuffle()
+        let sample = Array(unique.prefix(1)) + Array(shared.prefix(4)) + Array(unique.dropFirst().prefix(1))
+        var items: [DrillItem] = []
+        for (idx, pair) in sample.enumerated() {
+            if !pair.hasNative {
+                items.append(letterDrill(
+                    id: "\(node.id)-letter-only-\(idx)",
+                    kind: .listenSelect,
+                    prompt: pair.learnForm,
+                    hint: "learning-only",
+                    speakText: pair.learnUpper,
+                    answer: pair.learnForm,
+                    pool: learnPool,
+                    explanation: "\(pair.learnForm) is a letter in the language you are learning."
+                ))
+            } else if idx % 2 == 0 {
+                items.append(letterDrill(
+                    id: "\(node.id)-letter-learn-\(idx)",
+                    kind: .listenSelect,
+                    prompt: pair.learnForm,
+                    hint: "learning-letter",
+                    speakText: pair.learnUpper,
+                    answer: pair.nativeForm,
+                    pool: nativePool,
+                    explanation: "\(pair.learnForm) matches \(pair.nativeForm)."
+                ))
+            } else {
+                items.append(letterDrill(
+                    id: "\(node.id)-letter-native-\(idx)",
+                    kind: .selectMeaning,
+                    prompt: pair.nativeForm,
+                    hint: "native-letter",
+                    speakText: pair.nativeUpper,
+                    answer: pair.learnForm,
+                    pool: learnPool,
+                    explanation: "\(pair.nativeForm) matches \(pair.learnForm)."
+                ))
+            }
+        }
+        let matchPairs = shared.prefix(4).map { pair in
+            MatchPair(left: pair.learnForm, right: pair.nativeForm)
+        }
+        if matchPairs.count >= 2 {
+            items.append(matchDrill(id: "\(node.id)-letter-match", pairs: matchPairs))
+        }
+        return Array(items.prefix(8))
+    }
+
+    private static func letterDrill(
+        id: String,
+        kind: DrillKind,
+        prompt: String,
+        hint: String,
+        speakText: String,
+        answer: String,
+        pool: [String],
+        explanation: String
+    ) -> DrillItem {
+        DrillItem(
+            id: id,
+            kind: kind,
+            prompt: prompt,
+            hint: hint,
+            speakText: speakText,
+            options: distractors(correct: answer, pool: pool, count: 3),
+            answer: answer,
+            tiles: [],
+            pairs: [],
+            compareLeft: "",
+            compareRight: "",
+            explanation: explanation
+        )
+    }
+
+    private static func firstWordDrills(course: LanguageCourse, week: CourseWeek, node: LessonNode) -> [DrillItem] {
+        let lang = GrammarCoach.languageCode(forCourseId: course.id)
+        var words = CourseStartCatalog.firstWords(for: course.id).filter {
+            tokens(for: $0.word, languageCode: lang).count <= 1
+        }
+        for item in week.vocabulary {
+            let clean = item.word.split(separator: "(").first.map(String.init)?.trimmingCharacters(in: .whitespaces) ?? item.word
+            if tokens(for: clean, languageCode: lang).count == 1,
+               !words.contains(where: { $0.word.localizedCaseInsensitiveCompare(clean) == .orderedSame }) {
+                words.append((clean, item.translation))
+            }
+        }
+        let chosen = Array(words.prefix(8))
+        let meanings = chosen.map(\.meaning)
+        var items: [DrillItem] = []
+        for (idx, item) in chosen.enumerated() {
+            items.append(DrillItem(
+                id: "\(node.id)-word-\(idx)",
+                kind: .selectMeaning,
+                prompt: item.word,
+                hint: "Choose the meaning",
+                speakText: item.word,
+                options: distractors(correct: item.meaning, pool: meanings, count: 3),
+                answer: item.meaning,
+                tiles: [],
+                pairs: [],
+                compareLeft: "",
+                compareRight: "",
+                explanation: "\(item.word) means \(item.meaning)."
+            ))
+        }
+        let pairs = chosen.prefix(4).map { MatchPair(left: $0.word, right: $0.meaning) }
+        if pairs.count >= 2 {
+            items.append(matchDrill(id: "\(node.id)-word-match", pairs: Array(pairs)))
+        }
+        return Array(items.prefix(8))
+    }
+
+    private static func shortPhraseDrills(week: CourseWeek, course: LanguageCourse, node: LessonNode, recentPercent: Int) -> [DrillItem] {
+        let lang = GrammarCoach.languageCode(forCourseId: course.id)
+        let pack = LevelExerciseBank.pack(for: course, week: week)
+        var items = wordDrills(week: week, lang: lang, pack: pack, course: course, unitIndex: node.unitIndex, recentPercent: recentPercent)
+        items = items.filter { item in
+            let text = item.speakText.isEmpty ? item.answer : item.speakText
+            return tokens(for: text, languageCode: lang).count <= 2
+                && item.kind != .speak
+                && item.kind != .typeListen
+        }
+        if items.count < 6 {
+            items.append(contentsOf: firstWordDrills(course: course, week: week, node: node))
+        }
+        return Array(items.prefix(8))
     }
 
     private static func node(week: CourseWeek, unit: Int, kind: LessonNodeKind, title: String, subtitle: String) -> LessonNode {

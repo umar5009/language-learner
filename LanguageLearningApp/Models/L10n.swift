@@ -13,6 +13,15 @@ enum L10n {
         case chooseRegionalSubtitle
         case chooseCourseTitle
         case chooseCourseSubtitle
+        case chooseAgeTitle
+        case chooseAgeSubtitle
+        case chooseLevelTitle
+        case chooseLevelSubtitle
+        case welcomeTitle
+        case welcomeSubtitle
+        case getStarted
+        case chooseGoalTitle
+        case chooseGoalSubtitle
         case continueButton
         case startLearning
         case dashboard
@@ -342,6 +351,33 @@ enum L10n {
             "ur": "آپ ایک کورس کریں گے جس میں ہفتہ وار سننے، بولنے، پڑھنے اور لکھنے کے امتحان ہوں گے۔",
             "zh": "你将学习一门完整课程，含每周听说读写测验。",
             "hi": "आप एक पूरा कोर्स करेंगे जिसमें साप्ताहिक सुनना, बोलना, पढ़ना और लिखना परीक्षा होगी।"
+        ],
+        .chooseAgeTitle: [
+            "en": "How old are you?"
+        ],
+        .chooseAgeSubtitle: [
+            "en": "We'll keep the first lessons comfortable for your age."
+        ],
+        .chooseLevelTitle: [
+            "en": "Where do you want to start?"
+        ],
+        .chooseLevelSubtitle: [
+            "en": "New learners begin with letters and first words. Sentences come later."
+        ],
+        .welcomeTitle: [
+            "en": "Learn a language your way"
+        ],
+        .welcomeSubtitle: [
+            "en": "Short daily lessons with words you'll actually use."
+        ],
+        .getStarted: [
+            "en": "Get started"
+        ],
+        .chooseGoalTitle: [
+            "en": "Set your daily goal"
+        ],
+        .chooseGoalSubtitle: [
+            "en": "Pick a pace you can keep."
         ],
         .continueButton: [
             "en": "Continue", "es": "Continuar", "fr": "Continuer", "de": "Weiter",

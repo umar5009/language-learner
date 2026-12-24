@@ -80,6 +80,7 @@
 		AA00000000000000000000D0 /* PathPrize.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D1 /* PathPrize.swift */; };
 		AA00000000000000000000D2 /* CountryMapCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D3 /* CountryMapCatalog.swift */; };
 		AA00000000000000000000D4 /* CountryMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D5 /* CountryMapView.swift */; };
+		AA00000000000000000000D6 /* CourseStartCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D7 /* CourseStartCatalog.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -156,6 +157,7 @@
 		AA00000000000000000000CF /* PathMapBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathMapBackground.swift; sourceTree = "<group>"; };
 		AA00000000000000000000D1 /* PathPrize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathPrize.swift; sourceTree = "<group>"; };
 		AA00000000000000000000D3 /* CountryMapCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryMapCatalog.swift; sourceTree = "<group>"; };
+		AA00000000000000000000D7 /* CourseStartCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseStartCatalog.swift; sourceTree = "<group>"; };
 		AA00000000000000000000D5 /* CountryMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryMapView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -215,6 +217,7 @@
 				AA0000000000000000000091 /* GameStore.swift */,
 				AA00000000000000000000D1 /* PathPrize.swift */,
 				AA00000000000000000000D3 /* CountryMapCatalog.swift */,
+				AA00000000000000000000D7 /* CourseStartCatalog.swift */,
 				AA0000000000000000000093 /* LessonPath.swift */,
 				AA00000000000000000000A7 /* LevelExerciseBank.swift */,
 			);
@@ -444,6 +447,7 @@
 				AA00000000000000000000B8 /* StreakCalendarView.swift in Sources */,
 				AA00000000000000000000C6 /* PathMapView.swift in Sources */,
 				AA00000000000000000000D4 /* CountryMapView.swift in Sources */,
+				AA00000000000000000000D6 /* CourseStartCatalog.swift in Sources */,
 				AA00000000000000000000CC /* LearnerAvatarView.swift in Sources */,
 				AA00000000000000000000CE /* PathMapBackground.swift in Sources */,
 			);

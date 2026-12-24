@@ -1,142 +1,130 @@
 {
   "id": "ielts_english",
-  "name": "IELTS English",
+  "name": "English",
   "flagEmoji": "🇬🇧",
-  "institute": "British Council, IDP IELTS, Cambridge University Press & Assessment",
-  "framework": "IELTS bands 0–9 mapped to CEFR A1 → C2",
-  "description": "A 9-week IELTS pathway using the official four papers (Listening, Reading, Writing, Speaking). Weeks 1–2 target A1 / bands ~2.0–2.5, 3–4 A2 / 3.0–3.5, 5–6 B1 / 4.0–5.0, 7–8 B2 / 5.5–6.5, week 9 C1 / 7.0–8.0, with a C2 / 8.5–9.0 mock after week 9. Classroom scores are practice estimates, not British Council results.",
+  "institute": "LinguaPath English",
+  "framework": "CEFR Pre-A1 → B2",
+  "description": "A stage-by-stage English course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
   "weeks": [
     {
       "week": 1,
-      "level": "A1 · Band 2.0–2.5",
-      "title": "Personal Information & Greetings",
-      "focus": "IELTS Speaking Part 1 basics; British Council A1 module",
+      "level": "Pre-A1 · Letters and sounds",
+      "title": "Letters and sounds",
+      "focus": "Hear and match the letters of the language before any sentences.",
       "vocabulary": [
         {
-          "word": "introduce",
-          "translation": "to tell someone your name/background",
-          "example": "Let me introduce myself, my name is Ana."
+          "word": "letter",
+          "translation": "a written sign",
+          "example": "A is a letter."
         },
         {
-          "word": "occupation",
-          "translation": "a person's job",
-          "example": "My occupation is teacher."
+          "word": "sound",
+          "translation": "what you hear",
+          "example": "Listen to the sound."
         },
         {
-          "word": "nationality",
-          "translation": "the country you belong to",
-          "example": "Her nationality is Brazilian."
+          "word": "name",
+          "translation": "what a letter is called",
+          "example": "The name is B."
         },
         {
-          "word": "hobby",
-          "translation": "an activity done for pleasure",
-          "example": "My hobby is painting."
+          "word": "say",
+          "translation": "to speak",
+          "example": "Say the letter."
         },
         {
-          "word": "married",
-          "translation": "having a spouse",
-          "example": "My brother is married."
+          "word": "listen",
+          "translation": "to hear",
+          "example": "Listen again."
         },
         {
-          "word": "hometown",
-          "translation": "the town where you were born/raised",
-          "example": "My hometown is Lahore."
+          "word": "repeat",
+          "translation": "to say it again",
+          "example": "Repeat after me."
+        },
+        {
+          "word": "first",
+          "translation": "before the others",
+          "example": "A is first."
+        },
+        {
+          "word": "last",
+          "translation": "after the others",
+          "example": "Z is last."
         }
       ],
       "grammar": {
-        "title": "Verb 'to be' + Simple Present",
-        "explanation": "Use am/is/are for identity and habits. Subject + am/is/are + noun/adjective. For habitual actions use base verb (+s for he/she/it).",
-        "example": "I am a student. She works in a bank. They live in London."
+        "title": "Letter names",
+        "explanation": "Each letter has a name and a sound. Learn the name first, then the sound.",
+        "example": "A is the first letter."
       },
       "dialogue": [
         {
-          "speaker": "Examiner",
-          "line": "Can you tell me your full name, please?",
-          "translation": "Can you tell me your full name, please?"
+          "speaker": "A",
+          "line": "Listen. A.",
+          "translation": "Listen. A."
         },
         {
-          "speaker": "Candidate",
-          "line": "Yes, my name is Sara Ahmed.",
-          "translation": "Yes, my name is Sara Ahmed."
+          "speaker": "B",
+          "line": "A.",
+          "translation": "A."
         },
         {
-          "speaker": "Examiner",
-          "line": "What do you do, Sara?",
-          "translation": "What do you do, Sara?"
+          "speaker": "A",
+          "line": "Now B.",
+          "translation": "Now B."
         },
         {
-          "speaker": "Candidate",
-          "line": "I'm a university student. I study economics.",
-          "translation": "I'm a university student. I study economics."
+          "speaker": "B",
+          "line": "B.",
+          "translation": "B."
         }
       ],
-      "cultureNote": "IELTS Speaking Part 1 always opens with simple identity questions - name, home, work/study. Keep answers short (2-3 sentences) and natural. End the week with a timed speaking interview at your level.",
+      "cultureNote": "Hear and match the letters of the language before any sentences.",
       "quiz": [
         {
-          "question": "What does 'introduce' mean?",
+          "question": "'letter' → ?",
           "options": [
-            "to tell someone your name/background",
-            "a person's job",
-            "the country you belong to",
-            "an activity done for pleasure"
+            "a written sign",
+            "what you hear",
+            "what a letter is called",
+            "to speak"
           ],
           "answerIndex": 0,
-          "explanation": "'introduce' = to tell someone your name/background."
+          "explanation": "'letter' = a written sign."
         },
         {
-          "question": "What does 'occupation' mean?",
+          "question": "'sound' → ?",
           "options": [
-            "to tell someone your name/background",
-            "the country you belong to",
-            "an activity done for pleasure",
-            "a person's job"
-          ],
-          "answerIndex": 3,
-          "explanation": "'occupation' = a person's job."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Verb 'to be' + Simple Present",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "what you hear",
+            "a written sign",
+            "what a letter is called",
+            "to speak"
           ],
           "answerIndex": 0,
-          "explanation": "Use am/is/are for identity and habits. Subject + am/is/are + noun/adjective. For habitual actions use base verb (+s for he/she/it)."
+          "explanation": "'sound' = what you hear."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'name' → ?",
           "options": [
-            "I am a student. She works in a bank. They live in London.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "what a letter is called",
+            "a written sign",
+            "what you hear",
+            "to speak"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'name' = what a letter is called."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'say' → ?",
           "options": [
-            "Can you tell me your full name, please?",
-            "I'm a university student. I study economics.",
-            "introduce",
-            "..."
+            "to speak",
+            "a written sign",
+            "what you hear",
+            "what a letter is called"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "At a café, how do you greet politely?",
-          "options": [
-            "Hello, please.",
-            "Discuss fiscal policy.",
-            "Argue about philosophy.",
-            "Negotiate a contract."
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A1 exam expectations."
+          "explanation": "'say' = to speak."
         }
       ],
       "speakingInterview": [
@@ -1288,135 +1276,123 @@
     },
     {
       "week": 2,
-      "level": "A1 · Band 2.0–2.5",
-      "title": "Daily Routines & Simple Present",
-      "focus": "IELTS Listening Section 1 (forms/personal details); British Council A1 module",
+      "level": "Pre-A1 · First words",
+      "title": "First words",
+      "focus": "Learn the first useful words: hello, yes, no, please, and numbers.",
       "vocabulary": [
         {
-          "word": "wake up",
-          "translation": "to stop sleeping",
-          "example": "I wake up at 7 a.m."
+          "word": "hello",
+          "translation": "a greeting",
+          "example": "Hello!"
         },
         {
-          "word": "commute",
-          "translation": "to travel to work/school regularly",
-          "example": "He commutes by bus."
+          "word": "yes",
+          "translation": "agreement",
+          "example": "Yes, please."
         },
         {
-          "word": "schedule",
-          "translation": "a plan of times for events",
-          "example": "Check the class schedule."
+          "word": "no",
+          "translation": "refusal",
+          "example": "No, thank you."
         },
         {
-          "word": "appointment",
-          "translation": "an arranged meeting",
-          "example": "I have a dentist appointment."
+          "word": "please",
+          "translation": "a polite word",
+          "example": "Water, please."
         },
         {
-          "word": "routine",
-          "translation": "a regular sequence of actions",
-          "example": "My morning routine is short."
+          "word": "thanks",
+          "translation": "gratitude",
+          "example": "Thanks!"
         },
         {
-          "word": "deadline",
-          "translation": "the time by which something must be done",
-          "example": "The deadline is Friday."
+          "word": "water",
+          "translation": "a drink",
+          "example": "Water, please."
+        },
+        {
+          "word": "one",
+          "translation": "the number 1",
+          "example": "One, please."
+        },
+        {
+          "word": "two",
+          "translation": "the number 2",
+          "example": "Two, please."
         }
       ],
       "grammar": {
-        "title": "Simple Present for Habits & Frequency Adverbs",
-        "explanation": "Use simple present with adverbs of frequency (always, usually, often, sometimes, never) placed before the main verb but after 'to be'.",
-        "example": "I usually wake up at six. She is never late."
+        "title": "One word at a time",
+        "explanation": "A first word can stand alone: hello, yes, no, please.",
+        "example": "Hello. Yes. Thank you."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "What time do you usually get up?",
-          "translation": "What time do you usually get up?"
+          "line": "Hello.",
+          "translation": "Hello."
         },
         {
           "speaker": "B",
-          "line": "I usually wake up at six thirty and go for a run.",
-          "translation": "I usually wake up at six thirty and go for a run."
+          "line": "Hello.",
+          "translation": "Hello."
         },
         {
           "speaker": "A",
-          "line": "Do you commute to work?",
-          "translation": "Do you commute to work?"
+          "line": "Water, please.",
+          "translation": "Water, please."
         },
         {
           "speaker": "B",
-          "line": "Yes, I take the train every morning.",
-          "translation": "Yes, I take the train every morning."
+          "line": "Yes. Thanks.",
+          "translation": "Yes. Thanks."
         }
       ],
-      "cultureNote": "IELTS Listening Section 1 is typically a conversation with form-filling (names, dates, times) - practise catching spelled letters and numbers. End the week with a timed speaking interview at your level.",
+      "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
       "quiz": [
         {
-          "question": "What does 'wake up' mean?",
+          "question": "'hello' → ?",
           "options": [
-            "to stop sleeping",
-            "to travel to work/school regularly",
-            "a plan of times for events",
-            "an arranged meeting"
+            "a greeting",
+            "agreement",
+            "refusal",
+            "a polite word"
           ],
           "answerIndex": 0,
-          "explanation": "'wake up' = to stop sleeping."
+          "explanation": "'hello' = a greeting."
         },
         {
-          "question": "What does 'commute' mean?",
+          "question": "'yes' → ?",
           "options": [
-            "to stop sleeping",
-            "a plan of times for events",
-            "an arranged meeting",
-            "to travel to work/school regularly"
-          ],
-          "answerIndex": 3,
-          "explanation": "'commute' = to travel to work/school regularly."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Simple Present for Habits & Frequency Adverbs",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "agreement",
+            "a greeting",
+            "refusal",
+            "a polite word"
           ],
           "answerIndex": 0,
-          "explanation": "Use simple present with adverbs of frequency (always, usually, often, sometimes, never) placed before the main verb but after 'to be'."
+          "explanation": "'yes' = agreement."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'no' → ?",
           "options": [
-            "I usually wake up at six. She is never late.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "refusal",
+            "a greeting",
+            "agreement",
+            "a polite word"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'no' = refusal."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'please' → ?",
           "options": [
-            "What time do you usually get up?",
-            "Yes, I take the train every morning.",
-            "wake up",
-            "..."
+            "a polite word",
+            "a greeting",
+            "agreement",
+            "refusal"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "At a café, how do you greet politely?",
-          "options": [
-            "Hello, please.",
-            "Discuss fiscal policy.",
-            "Argue about philosophy.",
-            "Negotiate a contract."
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A1 exam expectations."
+          "explanation": "'please' = a polite word."
         }
       ],
       "speakingInterview": [
@@ -2568,135 +2544,123 @@
     },
     {
       "week": 3,
-      "level": "A2 · Band 3.0–3.5",
-      "title": "Past Experiences & Simple Past",
-      "focus": "IELTS Reading short texts; British Council A2 module",
+      "level": "A1 · Greet people",
+      "title": "Greet people",
+      "focus": "Greet someone, say your name, and ask a simple question.",
       "vocabulary": [
         {
-          "word": "achievement",
-          "translation": "something accomplished successfully",
-          "example": "Graduating was a big achievement."
+          "word": "good morning",
+          "translation": "a morning greeting",
+          "example": "Good morning!"
         },
         {
-          "word": "journey",
-          "translation": "a trip from one place to another",
-          "example": "The journey took five hours."
+          "word": "goodbye",
+          "translation": "a leaving word",
+          "example": "Goodbye!"
         },
         {
-          "word": "memorable",
-          "translation": "worth remembering",
-          "example": "It was a memorable holiday."
+          "word": "my name",
+          "translation": "how you introduce yourself",
+          "example": "My name is Sam."
         },
         {
-          "word": "experience",
-          "translation": "knowledge/skill from doing something",
-          "example": "I have experience in teaching."
+          "word": "and you",
+          "translation": "asking the other person",
+          "example": "And you?"
         },
         {
-          "word": "decade",
-          "translation": "a period of ten years",
-          "example": "She lived there for a decade."
+          "word": "friend",
+          "translation": "a person you know",
+          "example": "This is my friend."
         },
         {
-          "word": "recall",
-          "translation": "to remember",
-          "example": "I can't recall his name."
+          "word": "welcome",
+          "translation": "a kind greeting",
+          "example": "Welcome!"
+        },
+        {
+          "word": "see you",
+          "translation": "a short goodbye",
+          "example": "See you!"
+        },
+        {
+          "word": "how are you",
+          "translation": "a simple check-in",
+          "example": "How are you?"
         }
       ],
       "grammar": {
-        "title": "Simple Past (regular & irregular verbs)",
-        "explanation": "Use simple past for finished actions at a specific past time. Regular verbs add -ed; irregular verbs change form.",
-        "example": "I visited Paris last year. She went to school by bus."
+        "title": "I am / my name",
+        "explanation": "Use I am or My name is to introduce yourself.",
+        "example": "Hello. My name is Ana."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Did you go anywhere interesting last year?",
-          "translation": "Did you go anywhere interesting last year?"
+          "line": "Hello. My name is Ana.",
+          "translation": "Hello. My name is Ana."
         },
         {
           "speaker": "B",
-          "line": "Yes, I visited my grandparents in the countryside.",
-          "translation": "Yes, I visited my grandparents in the countryside."
+          "line": "Hi Ana. I am Sam.",
+          "translation": "Hi Ana. I am Sam."
         },
         {
           "speaker": "A",
-          "line": "What did you do there?",
-          "translation": "What did you do there?"
+          "line": "How are you?",
+          "translation": "How are you?"
         },
         {
           "speaker": "B",
-          "line": "We walked in the hills and cooked together.",
-          "translation": "We walked in the hills and cooked together."
+          "line": "Good, thanks. And you?",
+          "translation": "Good, thanks. And you?"
         }
       ],
-      "cultureNote": "IELTS Reading at A2 level uses short factual texts (notices, adverts, simple articles) - practise scanning for specific details. End the week with a timed speaking interview at your level.",
+      "cultureNote": "Greet someone, say your name, and ask a simple question.",
       "quiz": [
         {
-          "question": "What does 'achievement' mean?",
+          "question": "'good morning' → ?",
           "options": [
-            "something accomplished successfully",
-            "a trip from one place to another",
-            "worth remembering",
-            "knowledge/skill from doing something"
+            "a morning greeting",
+            "a leaving word",
+            "how you introduce yourself",
+            "asking the other person"
           ],
           "answerIndex": 0,
-          "explanation": "'achievement' = something accomplished successfully."
+          "explanation": "'good morning' = a morning greeting."
         },
         {
-          "question": "What does 'journey' mean?",
+          "question": "'goodbye' → ?",
           "options": [
-            "something accomplished successfully",
-            "worth remembering",
-            "knowledge/skill from doing something",
-            "a trip from one place to another"
-          ],
-          "answerIndex": 3,
-          "explanation": "'journey' = a trip from one place to another."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Simple Past (regular & irregular verbs)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "a leaving word",
+            "a morning greeting",
+            "how you introduce yourself",
+            "asking the other person"
           ],
           "answerIndex": 0,
-          "explanation": "Use simple past for finished actions at a specific past time. Regular verbs add -ed; irregular verbs change form."
+          "explanation": "'goodbye' = a leaving word."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'my name' → ?",
           "options": [
-            "I visited Paris last year. She went to school by bus.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "how you introduce yourself",
+            "a morning greeting",
+            "a leaving word",
+            "asking the other person"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'my name' = how you introduce yourself."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'and you' → ?",
           "options": [
-            "Did you go anywhere interesting last year?",
-            "We walked in the hills and cooked together.",
-            "achievement",
-            "..."
+            "asking the other person",
+            "a morning greeting",
+            "a leaving word",
+            "how you introduce yourself"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "You describe last weekend. Which tense is most natural?",
-          "options": [
-            "Past simple",
-            "Future perfect",
-            "Subjunctive only",
-            "Archaic forms"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A2 exam expectations."
+          "explanation": "'and you' = asking the other person."
         }
       ],
       "speakingInterview": [
@@ -3848,135 +3812,123 @@
     },
     {
       "week": 4,
-      "level": "A2 · Band 3.0–3.5",
-      "title": "Describing People & Places",
-      "focus": "IELTS Writing Task 1 basics (simple description); British Council A2 module",
+      "level": "A1 · Food and drink",
+      "title": "Food and drink",
+      "focus": "Ask for food and drink with please and thank you.",
       "vocabulary": [
         {
-          "word": "landscape",
-          "translation": "scenery of an area",
-          "example": "The landscape was beautiful."
+          "word": "coffee",
+          "translation": "a hot drink",
+          "example": "A coffee, please."
         },
         {
-          "word": "crowded",
-          "translation": "full of people",
-          "example": "The market was crowded."
+          "word": "tea",
+          "translation": "a hot drink",
+          "example": "Tea, please."
         },
         {
-          "word": "spacious",
-          "translation": "having a lot of space",
-          "example": "Their new flat is spacious."
+          "word": "bread",
+          "translation": "a basic food",
+          "example": "Bread, please."
         },
         {
-          "word": "resemble",
-          "translation": "to look like",
-          "example": "She resembles her mother."
+          "word": "milk",
+          "translation": "a white drink",
+          "example": "Milk, please."
         },
         {
-          "word": "appearance",
-          "translation": "how someone/something looks",
-          "example": "His appearance surprised me."
+          "word": "apple",
+          "translation": "a fruit",
+          "example": "An apple, please."
         },
         {
-          "word": "surroundings",
-          "translation": "the area around a place",
-          "example": "The surroundings were peaceful."
+          "word": "the bill",
+          "translation": "what you pay",
+          "example": "The bill, please."
+        },
+        {
+          "word": "hungry",
+          "translation": "wanting food",
+          "example": "I am hungry."
+        },
+        {
+          "word": "thirsty",
+          "translation": "wanting a drink",
+          "example": "I am thirsty."
         }
       ],
       "grammar": {
-        "title": "Comparatives & Superlatives",
-        "explanation": "Use -er/more for comparatives and -est/most for superlatives to compare two or more things.",
-        "example": "This city is bigger than mine. It's the most crowded city I've seen."
+        "title": "I would like",
+        "explanation": "Use I would like or please to ask for food.",
+        "example": "A coffee, please."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "What's your hometown like?",
-          "translation": "What's your hometown like?"
+          "line": "A coffee, please.",
+          "translation": "A coffee, please."
         },
         {
           "speaker": "B",
-          "line": "It's smaller than the capital, but quieter and greener.",
-          "translation": "It's smaller than the capital, but quieter and greener."
+          "line": "Milk?",
+          "translation": "Milk?"
         },
         {
           "speaker": "A",
-          "line": "Would you say it's the best place to live?",
-          "translation": "Would you say it's the best place to live?"
+          "line": "Yes, please.",
+          "translation": "Yes, please."
         },
         {
           "speaker": "B",
-          "line": "For me, yes - it's the most peaceful place I know.",
-          "translation": "For me, yes - it's the most peaceful place I know."
+          "line": "Here you are.",
+          "translation": "Here you are."
         }
       ],
-      "cultureNote": "IELTS Writing Task 1 (General Training) often asks for descriptive letters; Academic Task 1 asks you to describe charts - both need clear comparative language. End the week with a timed speaking interview at your level.",
+      "cultureNote": "Ask for food and drink with please and thank you.",
       "quiz": [
         {
-          "question": "What does 'landscape' mean?",
+          "question": "'coffee' → ?",
           "options": [
-            "scenery of an area",
-            "full of people",
-            "having a lot of space",
-            "to look like"
+            "a hot drink",
+            "a basic food",
+            "a white drink",
+            "a fruit"
           ],
           "answerIndex": 0,
-          "explanation": "'landscape' = scenery of an area."
+          "explanation": "'coffee' = a hot drink."
         },
         {
-          "question": "What does 'crowded' mean?",
+          "question": "'tea' → ?",
           "options": [
-            "scenery of an area",
-            "having a lot of space",
-            "to look like",
-            "full of people"
-          ],
-          "answerIndex": 3,
-          "explanation": "'crowded' = full of people."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Comparatives & Superlatives",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "a hot drink",
+            "a basic food",
+            "a white drink",
+            "a fruit"
           ],
           "answerIndex": 0,
-          "explanation": "Use -er/more for comparatives and -est/most for superlatives to compare two or more things."
+          "explanation": "'tea' = a hot drink."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'bread' → ?",
           "options": [
-            "This city is bigger than mine. It's the most crowded city I've seen.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "a basic food",
+            "a hot drink",
+            "a white drink",
+            "a fruit"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'bread' = a basic food."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'milk' → ?",
           "options": [
-            "What's your hometown like?",
-            "For me, yes - it's the most peaceful place I know.",
-            "landscape",
-            "..."
+            "a white drink",
+            "a hot drink",
+            "a basic food",
+            "a fruit"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "You describe last weekend. Which tense is most natural?",
-          "options": [
-            "Past simple",
-            "Future perfect",
-            "Subjunctive only",
-            "Archaic forms"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A2 exam expectations."
+          "explanation": "'milk' = a white drink."
         }
       ],
       "speakingInterview": [
@@ -5128,125 +5080,123 @@
     },
     {
       "week": 5,
-      "level": "B1 · Band 4.0–5.0",
-      "title": "Opinions & Comparatives",
-      "focus": "IELTS Speaking Part 2 cue card intro; British Council B1 module",
+      "level": "A1 · Family and people",
+      "title": "Family and people",
+      "focus": "Name family members and say who someone is.",
       "vocabulary": [
         {
-          "word": "perspective",
-          "translation": "a particular way of viewing things",
-          "example": "From my perspective, it's fair."
+          "word": "mother",
+          "translation": "a female parent",
+          "example": "This is my mother."
         },
         {
-          "word": "advantage",
-          "translation": "a benefit",
-          "example": "Remote work has many advantages."
+          "word": "father",
+          "translation": "a male parent",
+          "example": "This is my father."
         },
         {
-          "word": "drawback",
-          "translation": "a disadvantage",
-          "example": "The main drawback is cost."
+          "word": "sister",
+          "translation": "a female sibling",
+          "example": "My sister is here."
         },
         {
-          "word": "in my opinion",
-          "translation": "phrase for stating a view",
-          "example": "In my opinion, it's worth it."
+          "word": "brother",
+          "translation": "a male sibling",
+          "example": "My brother is here."
         },
         {
-          "word": "assume",
-          "translation": "to suppose without proof",
-          "example": "I assume you're right."
+          "word": "child",
+          "translation": "a young person",
+          "example": "The child is happy."
         },
         {
-          "word": "consider",
-          "translation": "to think carefully about",
-          "example": "We should consider both sides."
+          "word": "family",
+          "translation": "parents and children",
+          "example": "My family is small."
+        },
+        {
+          "word": "woman",
+          "translation": "an adult female",
+          "example": "The woman is my aunt."
+        },
+        {
+          "word": "man",
+          "translation": "an adult male",
+          "example": "The man is my uncle."
         }
       ],
       "grammar": {
-        "title": "Expressing Opinions & Giving Reasons (because/since/as)",
-        "explanation": "State an opinion, then justify it using because/since/as + reason, followed by an example.",
-        "example": "I think online learning is useful because it saves time and money."
+        "title": "This is",
+        "explanation": "Use This is to introduce a person.",
+        "example": "This is my mother."
       },
       "dialogue": [
         {
-          "speaker": "Examiner",
-          "line": "Describe a skill you learned. You should say: what it was, how you learned it, and explain why it was useful.",
-          "translation": "Describe a skill you learned."
+          "speaker": "A",
+          "line": "This is my mother.",
+          "translation": "This is my mother."
         },
         {
-          "speaker": "Candidate",
-          "line": "I'd like to talk about learning to swim, which I taught myself as a teenager because I wanted to feel safer near water...",
-          "translation": "I'd like to talk about learning to swim..."
+          "speaker": "B",
+          "line": "Hello. Welcome.",
+          "translation": "Hello. Welcome."
+        },
+        {
+          "speaker": "A",
+          "line": "And this is my brother.",
+          "translation": "And this is my brother."
+        },
+        {
+          "speaker": "B",
+          "line": "Nice to meet you.",
+          "translation": "Nice to meet you."
         }
       ],
-      "cultureNote": "IELTS Speaking Part 2 gives a cue card and one minute to prepare a 1-2 minute monologue - always cover all bullet points on the card. End the week with a timed speaking interview at your level.",
+      "cultureNote": "Name family members and say who someone is.",
       "quiz": [
         {
-          "question": "What does 'perspective' mean?",
+          "question": "'mother' → ?",
           "options": [
-            "a particular way of viewing things",
-            "a benefit",
-            "a disadvantage",
-            "phrase for stating a view"
+            "a female parent",
+            "a male parent",
+            "a female sibling",
+            "a male sibling"
           ],
           "answerIndex": 0,
-          "explanation": "'perspective' = a particular way of viewing things."
+          "explanation": "'mother' = a female parent."
         },
         {
-          "question": "What does 'advantage' mean?",
+          "question": "'father' → ?",
           "options": [
-            "a particular way of viewing things",
-            "a disadvantage",
-            "phrase for stating a view",
-            "a benefit"
-          ],
-          "answerIndex": 3,
-          "explanation": "'advantage' = a benefit."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Expressing Opinions & Giving Reasons (because/since/as)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "a male parent",
+            "a female parent",
+            "a female sibling",
+            "a male sibling"
           ],
           "answerIndex": 0,
-          "explanation": "State an opinion, then justify it using because/since/as + reason, followed by an example."
+          "explanation": "'father' = a male parent."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'sister' → ?",
           "options": [
-            "I think online learning is useful because it saves time and money.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "a female sibling",
+            "a female parent",
+            "a male parent",
+            "a male sibling"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'sister' = a female sibling."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'brother' → ?",
           "options": [
-            "Describe a skill you learned. You should say: what it was, how you learned it, and explain why it was useful.",
-            "I'd like to talk about learning to swim, which I taught myself as a teenager because I wanted to feel safer near water...",
-            "perspective",
-            "..."
+            "a male sibling",
+            "a female parent",
+            "a male parent",
+            "a female sibling"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "In a B1 interview, what should you add?",
-          "options": [
-            "Reasons and simple opinions",
-            "Only yes/no",
-            "Only single words",
-            "Silence"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B1 exam expectations."
+          "explanation": "'brother' = a male sibling."
         }
       ],
       "speakingInterview": [
@@ -6398,125 +6348,123 @@
     },
     {
       "week": 6,
-      "level": "B1 · Band 4.0–5.0",
-      "title": "Future Plans & First Conditional",
-      "focus": "IELTS Writing Task 2 intro (opinion paragraph); British Council B1 module",
+      "level": "A2 · Daily routine",
+      "title": "Daily routine",
+      "focus": "Say what you do in a normal day and at what time.",
       "vocabulary": [
         {
-          "word": "intend",
-          "translation": "to plan to do something",
-          "example": "I intend to study abroad."
+          "word": "wake up",
+          "translation": "to stop sleeping",
+          "example": "I wake up at seven."
         },
         {
-          "word": "likely",
-          "translation": "probable",
-          "example": "It's likely to rain today."
+          "word": "breakfast",
+          "translation": "the morning meal",
+          "example": "I eat breakfast."
         },
         {
-          "word": "goal",
-          "translation": "an aim or purpose",
-          "example": "My goal is to improve my English."
+          "word": "work",
+          "translation": "to do a job",
+          "example": "I work in the morning."
         },
         {
-          "word": "outcome",
-          "translation": "a result",
-          "example": "The outcome was positive."
+          "word": "lunch",
+          "translation": "the midday meal",
+          "example": "I eat lunch at one."
         },
         {
-          "word": "achieve",
-          "translation": "to successfully complete",
-          "example": "She achieved her target score."
+          "word": "study",
+          "translation": "to learn",
+          "example": "I study in the evening."
         },
         {
-          "word": "consequence",
-          "translation": "a result of an action",
-          "example": "Every choice has a consequence."
+          "word": "evening",
+          "translation": "the end of the day",
+          "example": "In the evening I rest."
+        },
+        {
+          "word": "today",
+          "translation": "this day",
+          "example": "Today I am busy."
+        },
+        {
+          "word": "tomorrow",
+          "translation": "the next day",
+          "example": "See you tomorrow."
         }
       ],
       "grammar": {
-        "title": "First Conditional (real future possibility)",
-        "explanation": "If + present simple, will + base verb, to talk about real/likely future results.",
-        "example": "If I practise every day, I will improve quickly."
+        "title": "Present simple",
+        "explanation": "Use the present simple for habits: I wake up, I eat, I work.",
+        "example": "I wake up at seven."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "What will you do if you don't reach your target band score?",
-          "translation": "What will you do if you don't reach your target band score?"
+          "line": "What time do you wake up?",
+          "translation": "What time do you wake up?"
         },
         {
           "speaker": "B",
-          "line": "If I don't achieve it this time, I'll take the test again next month.",
-          "translation": "If I don't achieve it this time, I'll take the test again next month."
+          "line": "I wake up at seven.",
+          "translation": "I wake up at seven."
+        },
+        {
+          "speaker": "A",
+          "line": "And then?",
+          "translation": "And then?"
+        },
+        {
+          "speaker": "B",
+          "line": "I eat breakfast and I work.",
+          "translation": "I eat breakfast and I work."
         }
       ],
-      "cultureNote": "IELTS Writing Task 2 requires a clear position/opinion supported by reasons and examples in 4 well-organised paragraphs (intro, 2 body, conclusion). End the week with a timed speaking interview at your level.",
+      "cultureNote": "Say what you do in a normal day and at what time.",
       "quiz": [
         {
-          "question": "What does 'intend' mean?",
+          "question": "'wake up' → ?",
           "options": [
-            "to plan to do something",
-            "probable",
-            "an aim or purpose",
-            "a result"
+            "to stop sleeping",
+            "the morning meal",
+            "to do a job",
+            "the midday meal"
           ],
           "answerIndex": 0,
-          "explanation": "'intend' = to plan to do something."
+          "explanation": "'wake up' = to stop sleeping."
         },
         {
-          "question": "What does 'likely' mean?",
+          "question": "'breakfast' → ?",
           "options": [
-            "to plan to do something",
-            "an aim or purpose",
-            "a result",
-            "probable"
-          ],
-          "answerIndex": 3,
-          "explanation": "'likely' = probable."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "First Conditional (real future possibility)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "the morning meal",
+            "to stop sleeping",
+            "to do a job",
+            "the midday meal"
           ],
           "answerIndex": 0,
-          "explanation": "If + present simple, will + base verb, to talk about real/likely future results."
+          "explanation": "'breakfast' = the morning meal."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'work' → ?",
           "options": [
-            "If I practise every day, I will improve quickly.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "to do a job",
+            "to stop sleeping",
+            "the morning meal",
+            "the midday meal"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'work' = to do a job."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'lunch' → ?",
           "options": [
-            "What will you do if you don't reach your target band score?",
-            "If I don't achieve it this time, I'll take the test again next month.",
-            "intend",
-            "..."
+            "the midday meal",
+            "to stop sleeping",
+            "the morning meal",
+            "to do a job"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "In a B1 interview, what should you add?",
-          "options": [
-            "Reasons and simple opinions",
-            "Only yes/no",
-            "Only single words",
-            "Silence"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B1 exam expectations."
+          "explanation": "'lunch' = the midday meal."
         }
       ],
       "speakingInterview": [
@@ -7668,125 +7616,123 @@
     },
     {
       "week": 7,
-      "level": "B2 · Band 5.5–6.5",
-      "title": "Advantages & Disadvantages Essays",
-      "focus": "IELTS Reading matching headings; British Council B2 module",
+      "level": "A2 · Places in town",
+      "title": "Places in town",
+      "focus": "Ask where a place is and say where you are going.",
       "vocabulary": [
         {
-          "word": "furthermore",
-          "translation": "in addition; moreover",
-          "example": "Furthermore, costs have risen."
+          "word": "station",
+          "translation": "a train stop",
+          "example": "The station is near."
         },
         {
-          "word": "nevertheless",
-          "translation": "despite that",
-          "example": "It was expensive; nevertheless, we bought it."
+          "word": "shop",
+          "translation": "a place to buy things",
+          "example": "The shop is open."
         },
         {
-          "word": "significant",
-          "translation": "important; notable",
-          "example": "There was a significant increase."
+          "word": "street",
+          "translation": "a road in town",
+          "example": "This street is quiet."
         },
         {
-          "word": "outweigh",
-          "translation": "to be greater in importance than",
-          "example": "Benefits outweigh the risks."
+          "word": "left",
+          "translation": "the left side",
+          "example": "Turn left."
         },
         {
-          "word": "controversial",
-          "translation": "causing disagreement",
-          "example": "It's a controversial topic."
+          "word": "right",
+          "translation": "the right side",
+          "example": "Turn right."
         },
         {
-          "word": "mitigate",
-          "translation": "to make less severe",
-          "example": "Steps were taken to mitigate the damage."
+          "word": "near",
+          "translation": "close by",
+          "example": "The cafe is near."
+        },
+        {
+          "word": "far",
+          "translation": "not close",
+          "example": "The park is far."
+        },
+        {
+          "word": "here",
+          "translation": "this place",
+          "example": "I am here."
         }
       ],
       "grammar": {
-        "title": "Cohesive Devices for Balanced Essays",
-        "explanation": "Use linking words (however, furthermore, on the other hand, nevertheless) to contrast and add ideas smoothly across paragraphs.",
-        "example": "On the other hand, some argue that the drawbacks outweigh the benefits."
+        "title": "Where is",
+        "explanation": "Use Where is to ask for a place.",
+        "example": "Where is the station?"
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Some people think social media has more disadvantages than advantages. What's your opinion?",
-          "translation": "Some people think social media has more disadvantages than advantages."
+          "line": "Where is the station?",
+          "translation": "Where is the station?"
         },
         {
           "speaker": "B",
-          "line": "While it connects people globally, I'd argue the drawbacks - misinformation and addiction - are significant, and, furthermore, hard to regulate.",
-          "translation": "While it connects people globally, I'd argue the drawbacks are significant."
+          "line": "Go straight, then turn left.",
+          "translation": "Go straight, then turn left."
+        },
+        {
+          "speaker": "A",
+          "line": "Is it far?",
+          "translation": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "line": "No, it is near.",
+          "translation": "No, it is near."
         }
       ],
-      "cultureNote": "IELTS Reading 'Matching Headings' tasks require identifying the main idea of each paragraph - look for topic sentences, not just repeated keywords. End the week with a timed speaking interview at your level.",
+      "cultureNote": "Ask where a place is and say where you are going.",
       "quiz": [
         {
-          "question": "What does 'furthermore' mean?",
+          "question": "'station' → ?",
           "options": [
-            "in addition; moreover",
-            "despite that",
-            "important; notable",
-            "to be greater in importance than"
+            "a train stop",
+            "a place to buy things",
+            "a road in town",
+            "the left side"
           ],
           "answerIndex": 0,
-          "explanation": "'furthermore' = in addition; moreover."
+          "explanation": "'station' = a train stop."
         },
         {
-          "question": "What does 'nevertheless' mean?",
+          "question": "'shop' → ?",
           "options": [
-            "in addition; moreover",
-            "important; notable",
-            "to be greater in importance than",
-            "despite that"
-          ],
-          "answerIndex": 3,
-          "explanation": "'nevertheless' = despite that."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Cohesive Devices for Balanced Essays",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "a place to buy things",
+            "a train stop",
+            "a road in town",
+            "the left side"
           ],
           "answerIndex": 0,
-          "explanation": "Use linking words (however, furthermore, on the other hand, nevertheless) to contrast and add ideas smoothly across paragraphs."
+          "explanation": "'shop' = a place to buy things."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'street' → ?",
           "options": [
-            "On the other hand, some argue that the drawbacks outweigh the benefits.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "a road in town",
+            "a train stop",
+            "a place to buy things",
+            "the left side"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'street' = a road in town."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'left' → ?",
           "options": [
-            "Some people think social media has more disadvantages than advantages. What's your opinion?",
-            "While it connects people globally, I'd argue the drawbacks - misinformation and addiction - are significant, and, furthermore, hard to regulate.",
-            "furthermore",
-            "..."
+            "the left side",
+            "a train stop",
+            "a place to buy things",
+            "a road in town"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B2 speaking expects you to…",
-          "options": [
-            "Compare ideas and justify views",
-            "Only greet",
-            "Spell your name only",
-            "Avoid examples"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B2 exam expectations."
+          "explanation": "'left' = the left side."
         }
       ],
       "speakingInterview": [
@@ -8938,125 +8884,123 @@
     },
     {
       "week": 8,
-      "level": "B2 · Band 5.5–6.5",
-      "title": "Formal Register & Passive Voice",
-      "focus": "IELTS Listening Section 3/4 (academic lecture); British Council B2 module",
+      "level": "B1 · Plans and the past",
+      "title": "Plans and the past",
+      "focus": "Talk about a simple plan and something that already happened.",
       "vocabulary": [
         {
-          "word": "conducted",
-          "translation": "carried out (formal, of research)",
-          "example": "The study was conducted in 2020."
+          "word": "yesterday",
+          "translation": "the day before today",
+          "example": "Yesterday I stayed home."
         },
         {
-          "word": "implement",
-          "translation": "to put into effect",
-          "example": "The policy will be implemented next year."
+          "word": "last week",
+          "translation": "the week before this one",
+          "example": "Last week I travelled."
         },
         {
-          "word": "data",
-          "translation": "facts/information for analysis",
-          "example": "The data suggests a clear trend."
+          "word": "plan",
+          "translation": "something you intend to do",
+          "example": "My plan is simple."
         },
         {
-          "word": "hypothesis",
-          "translation": "a proposed explanation",
-          "example": "Researchers tested the hypothesis."
+          "word": "visit",
+          "translation": "to go and see someone",
+          "example": "I will visit my aunt."
         },
         {
-          "word": "subsequent",
-          "translation": "following in time",
-          "example": "Subsequent studies confirmed the result."
+          "word": "because",
+          "translation": "giving a reason",
+          "example": "I stayed home because I was tired."
         },
         {
-          "word": "comprise",
-          "translation": "to consist of",
-          "example": "The survey comprised 200 participants."
+          "word": "weekend",
+          "translation": "Saturday and Sunday",
+          "example": "At the weekend I rest."
+        },
+        {
+          "word": "already",
+          "translation": "before now",
+          "example": "I have already eaten."
+        },
+        {
+          "word": "later",
+          "translation": "after now",
+          "example": "I will call you later."
         }
       ],
       "grammar": {
-        "title": "Passive Voice (academic/formal tone)",
-        "explanation": "Use be + past participle when the action matters more than who performed it - common in academic listening/reading.",
-        "example": "The experiment was conducted over six months. The results were published last year."
+        "title": "Going to and past simple",
+        "explanation": "Use going to for a plan and the past simple for yesterday.",
+        "example": "Yesterday I visited a friend. Tomorrow I am going to rest."
       },
       "dialogue": [
         {
-          "speaker": "Lecturer",
-          "line": "Today's lecture will focus on how urban data is collected and analysed by city planners.",
-          "translation": "Today's lecture focuses on urban data collection."
+          "speaker": "A",
+          "line": "What did you do yesterday?",
+          "translation": "What did you do yesterday?"
         },
         {
-          "speaker": "Lecturer",
-          "line": "Several surveys were conducted, and the results were compared across five cities.",
-          "translation": "Several surveys were conducted and compared."
+          "speaker": "B",
+          "line": "I visited a friend.",
+          "translation": "I visited a friend."
+        },
+        {
+          "speaker": "A",
+          "line": "And tomorrow?",
+          "translation": "And tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "line": "Tomorrow I am going to rest.",
+          "translation": "Tomorrow I am going to rest."
         }
       ],
-      "cultureNote": "IELTS Listening Sections 3-4 feature academic discussions/lectures with passive constructions and topic-specific vocabulary - predict answers from context before listening. End the week with a timed speaking interview at your level.",
+      "cultureNote": "Talk about a simple plan and something that already happened.",
       "quiz": [
         {
-          "question": "What does 'conducted' mean?",
+          "question": "'yesterday' → ?",
           "options": [
-            "carried out (formal, of research)",
-            "to put into effect",
-            "facts/information for analysis",
-            "a proposed explanation"
+            "the day before today",
+            "the week before this one",
+            "something you intend to do",
+            "to go and see someone"
           ],
           "answerIndex": 0,
-          "explanation": "'conducted' = carried out (formal, of research)."
+          "explanation": "'yesterday' = the day before today."
         },
         {
-          "question": "What does 'implement' mean?",
+          "question": "'last week' → ?",
           "options": [
-            "carried out (formal, of research)",
-            "facts/information for analysis",
-            "a proposed explanation",
-            "to put into effect"
-          ],
-          "answerIndex": 3,
-          "explanation": "'implement' = to put into effect."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Passive Voice (academic/formal tone)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "the week before this one",
+            "the day before today",
+            "something you intend to do",
+            "to go and see someone"
           ],
           "answerIndex": 0,
-          "explanation": "Use be + past participle when the action matters more than who performed it - common in academic listening/reading."
+          "explanation": "'last week' = the week before this one."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'plan' → ?",
           "options": [
-            "The experiment was conducted over six months. The results were published last year.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "something you intend to do",
+            "the day before today",
+            "the week before this one",
+            "to go and see someone"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'plan' = something you intend to do."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'visit' → ?",
           "options": [
-            "Today's lecture will focus on how urban data is collected and analysed by city planners.",
-            "Several surveys were conducted, and the results were compared across five cities.",
-            "conducted",
-            "..."
+            "to go and see someone",
+            "the day before today",
+            "the week before this one",
+            "something you intend to do"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B2 speaking expects you to…",
-          "options": [
-            "Compare ideas and justify views",
-            "Only greet",
-            "Spell your name only",
-            "Avoid examples"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B2 exam expectations."
+          "explanation": "'visit' = to go and see someone."
         }
       ],
       "speakingInterview": [
@@ -10208,125 +10152,123 @@
     },
     {
       "week": 9,
-      "level": "C1 · Band 7.0–8.0",
-      "title": "Advanced Argumentation & Abstract Discussion",
-      "focus": "Full skills review & Speaking Part 3; British Council C1 module",
+      "level": "B2 · Opinions and reasons",
+      "title": "Opinions and reasons",
+      "focus": "Give a simple opinion and a reason in a short conversation.",
       "vocabulary": [
         {
-          "word": "nuanced",
-          "translation": "having subtle distinctions",
-          "example": "It's a nuanced argument."
+          "word": "opinion",
+          "translation": "what someone thinks",
+          "example": "In my opinion, this is useful."
         },
         {
-          "word": "substantiate",
-          "translation": "to support with evidence",
-          "example": "You must substantiate your claim."
+          "word": "agree",
+          "translation": "to have the same view",
+          "example": "I agree with you."
         },
         {
-          "word": "paradigm",
-          "translation": "a typical example or pattern",
-          "example": "This represents a new paradigm."
+          "word": "disagree",
+          "translation": "to have a different view",
+          "example": "I disagree a little."
         },
         {
-          "word": "discrepancy",
-          "translation": "a difference between things that should match",
-          "example": "There's a discrepancy in the figures."
+          "word": "reason",
+          "translation": "why something is true",
+          "example": "The reason is simple."
         },
         {
-          "word": "underpin",
-          "translation": "to support/form the basis of",
-          "example": "Data underpins the conclusion."
+          "word": "however",
+          "translation": "showing a contrast",
+          "example": "It is small; however, it is lively."
         },
         {
-          "word": "multifaceted",
-          "translation": "having many aspects",
-          "example": "It's a multifaceted issue."
+          "word": "prefer",
+          "translation": "to like one thing more",
+          "example": "I prefer the morning."
+        },
+        {
+          "word": "useful",
+          "translation": "helpful",
+          "example": "This phrase is useful."
+        },
+        {
+          "word": "although",
+          "translation": "even if",
+          "example": "Although it is cold, I walk."
         }
       ],
       "grammar": {
-        "title": "Complex Sentences & Hedging Language",
-        "explanation": "Combine clauses with relative pronouns and hedge claims (arguably, it could be argued that, to some extent) for nuanced, academic-level speech and writing.",
-        "example": "It could be argued that, to some extent, economic growth underpins social stability, although the relationship is far from straightforward."
+        "title": "I think because",
+        "explanation": "Use I think to give an opinion and because to give a reason.",
+        "example": "I think this city is pleasant because it is quiet."
       },
       "dialogue": [
         {
-          "speaker": "Examiner",
-          "line": "Do you think governments should prioritise economic growth over environmental protection?",
-          "translation": "Do you think governments should prioritise economic growth over environmental protection?"
+          "speaker": "A",
+          "line": "What do you think of this city?",
+          "translation": "What do you think of this city?"
         },
         {
-          "speaker": "Candidate",
-          "line": "It's a multifaceted issue - arguably, short-term growth can undermine long-term sustainability, so a balanced, nuanced policy is preferable.",
-          "translation": "It's a multifaceted issue requiring balanced policy."
+          "speaker": "B",
+          "line": "I think it is pleasant because it is quiet.",
+          "translation": "I think it is pleasant because it is quiet."
+        },
+        {
+          "speaker": "A",
+          "line": "I agree, although the centre is busy.",
+          "translation": "I agree, although the centre is busy."
+        },
+        {
+          "speaker": "B",
+          "line": "Yes. However, I prefer the morning.",
+          "translation": "Yes. However, I prefer the morning."
         }
       ],
-      "cultureNote": "IELTS Speaking Part 3 (C1 level) requires abstract discussion, hedged opinions, and well-substantiated arguments - avoid absolute claims. End the week with a timed speaking interview at your level.",
+      "cultureNote": "Give a simple opinion and a reason in a short conversation.",
       "quiz": [
         {
-          "question": "What does 'nuanced' mean?",
+          "question": "'opinion' → ?",
           "options": [
-            "having subtle distinctions",
-            "to support with evidence",
-            "a typical example or pattern",
-            "a difference between things that should match"
+            "what someone thinks",
+            "to have the same view",
+            "to have a different view",
+            "why something is true"
           ],
           "answerIndex": 0,
-          "explanation": "'nuanced' = having subtle distinctions."
+          "explanation": "'opinion' = what someone thinks."
         },
         {
-          "question": "What does 'substantiate' mean?",
+          "question": "'agree' → ?",
           "options": [
-            "having subtle distinctions",
-            "a typical example or pattern",
-            "a difference between things that should match",
-            "to support with evidence"
-          ],
-          "answerIndex": 3,
-          "explanation": "'substantiate' = to support with evidence."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Complex Sentences & Hedging Language",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "to have the same view",
+            "what someone thinks",
+            "to have a different view",
+            "why something is true"
           ],
           "answerIndex": 0,
-          "explanation": "Combine clauses with relative pronouns and hedge claims (arguably, it could be argued that, to some extent) for nuanced, academic-level speech and writing."
+          "explanation": "'agree' = to have the same view."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'disagree' → ?",
           "options": [
-            "It could be argued that, to some extent, economic growth underpins social stability, although the relationship is far from straightforward.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "to have a different view",
+            "what someone thinks",
+            "to have the same view",
+            "why something is true"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'disagree' = to have a different view."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'reason' → ?",
           "options": [
-            "Do you think governments should prioritise economic growth over environmental protection?",
-            "It's a multifaceted issue - arguably, short-term growth can undermine long-term sustainability, so a balanced, nuanced policy is preferable.",
-            "nuanced",
-            "..."
+            "why something is true",
+            "what someone thinks",
+            "to have the same view",
+            "to have a different view"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "C1 response quality looks like…",
-          "options": [
-            "Nuanced argument with precise language",
-            "Only A1 greetings",
-            "Broken word lists",
-            "No coherence"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to C1 exam expectations."
+          "explanation": "'reason' = why something is true."
         }
       ],
       "speakingInterview": [

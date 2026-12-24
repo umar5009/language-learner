@@ -3,140 +3,128 @@
   "name": "German",
   "flagEmoji": "🇩🇪",
   "institute": "Goethe-Institut",
-  "framework": "Goethe-Zertifikat A1 → C2 (CEFR)",
-  "description": "A Goethe-Institut pathway: weeks 1–2 Start Deutsch 1 (A1), 3–4 A2, 5–6 B1, 7–8 B2, week 9 C1, plus a C2 GDS mock. Each level trains Lesen, Hören, Schreiben and Sprechen in the official paper order.",
+  "framework": "CEFR Pre-A1 → B2",
+  "description": "A stage-by-stage German course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
   "weeks": [
     {
       "week": 1,
-      "level": "A1 · Goethe-Zertifikat A1",
-      "title": "Begrüßung & Vorstellung (Greetings & Introductions)",
-      "focus": "Goethe-Zertifikat A1: Start Deutsch 1",
+      "level": "Pre-A1 · Letters and sounds",
+      "title": "Buchstaben und Laute",
+      "focus": "Hear and match the letters of the language before any sentences.",
       "vocabulary": [
         {
-          "word": "Hallo",
-          "translation": "hello",
-          "example": "Hallo, wie geht's?"
+          "word": "Buchstabe",
+          "translation": "letter",
+          "example": "A ist ein Buchstabe."
         },
         {
-          "word": "heißen",
-          "translation": "to be called",
-          "example": "Ich heiße Anna."
+          "word": "Laut",
+          "translation": "sound",
+          "example": "Hör den Laut."
         },
         {
-          "word": "kommen aus",
-          "translation": "to come from",
-          "example": "Ich komme aus Pakistan."
+          "word": "Name",
+          "translation": "name",
+          "example": "Der Name ist Be."
         },
         {
-          "word": "wohnen",
-          "translation": "to live/reside",
-          "example": "Ich wohne in Berlin."
+          "word": "sag",
+          "translation": "say",
+          "example": "Sag den Buchstaben."
         },
         {
-          "word": "die Sprache",
-          "translation": "the language",
-          "example": "Deutsch ist eine schöne Sprache."
+          "word": "hör",
+          "translation": "listen",
+          "example": "Hör noch einmal."
         },
         {
-          "word": "das Land",
-          "translation": "the country",
-          "example": "Welches Land besuchst du?"
+          "word": "wiederhole",
+          "translation": "repeat",
+          "example": "Wiederhole bitte."
+        },
+        {
+          "word": "erste",
+          "translation": "first",
+          "example": "A ist der erste."
+        },
+        {
+          "word": "letzte",
+          "translation": "last",
+          "example": "Z ist der letzte."
         }
       ],
       "grammar": {
-        "title": "Personalpronomen & Verb 'sein'/'heißen'",
-        "explanation": "German verbs change ending by person: ich heiße, du heißt, er/sie heißt, wir heißen. 'Sein' (to be): ich bin, du bist, er/sie ist.",
-        "example": "Ich bin Student. Du bist nett. Sie ist Lehrerin."
+        "title": "Buchstabennamen",
+        "explanation": "Jeder Buchstabe hat einen Namen und einen Laut. Zuerst der Name, dann der Laut.",
+        "example": "Das Ä gehört zum deutschen Alphabet."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Hallo! Wie heißt du?",
-          "translation": "Hello! What's your name?"
+          "line": "Hör zu. A.",
+          "translation": "Listen. A."
         },
         {
           "speaker": "B",
-          "line": "Ich heiße Omar. Und du?",
-          "translation": "My name is Omar. And you?"
+          "line": "A.",
+          "translation": "A."
         },
         {
           "speaker": "A",
-          "line": "Ich heiße Lena. Woher kommst du?",
-          "translation": "My name is Lena. Where are you from?"
+          "line": "Jetzt Be.",
+          "translation": "Now B."
         },
         {
           "speaker": "B",
-          "line": "Ich komme aus Pakistan und wohne jetzt in München.",
-          "translation": "I come from Pakistan and now live in Munich."
+          "line": "Be.",
+          "translation": "B."
         }
       ],
-      "cultureNote": "Goethe A1 (Start Deutsch 1) tests everyday survival German - greetings, personal details, numbers - in short, simple exchanges. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Hear and match the letters of the language before any sentences.",
       "quiz": [
         {
-          "question": "'Hallo' → ?",
+          "question": "'Buchstabe' → ?",
           "options": [
-            "hello",
-            "to be called",
-            "to come from",
-            "to live/reside"
+            "letter",
+            "sound",
+            "name",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "'Hallo' = hello."
+          "explanation": "'Buchstabe' = letter."
         },
         {
-          "question": "'heißen' → ?",
+          "question": "'Laut' → ?",
           "options": [
-            "hello",
-            "to come from",
-            "to live/reside",
-            "to be called"
-          ],
-          "answerIndex": 3,
-          "explanation": "'heißen' = to be called."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Personalpronomen & Verb 'sein'/'heißen'",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "sound",
+            "letter",
+            "name",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "German verbs change ending by person: ich heiße, du heißt, er/sie heißt, wir heißen. 'Sein' (to be): ich bin, du bist, er/sie ist."
+          "explanation": "'Laut' = sound."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Name' → ?",
           "options": [
-            "Ich bin Student. Du bist nett. Sie ist Lehrerin.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "name",
+            "letter",
+            "sound",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Name' = name."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'sag' → ?",
           "options": [
-            "Hallo! Wie heißt du?",
-            "Ich komme aus Pakistan und wohne jetzt in München.",
-            "Hallo",
-            "..."
+            "say",
+            "letter",
+            "sound",
+            "name"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A1 task: choose the most basic survival response.",
-          "options": [
-            "A short personal introduction",
-            "A formal debate speech",
-            "A research critique",
-            "A legal analysis"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A1 exam expectations."
+          "explanation": "'sag' = say."
         }
       ],
       "speakingInterview": [
@@ -1257,135 +1245,123 @@
     },
     {
       "week": 2,
-      "level": "A1 · Goethe-Zertifikat A1",
-      "title": "Zahlen, Familie & Alltag (Numbers, Family, Daily Life)",
-      "focus": "Goethe-Zertifikat A1 module",
+      "level": "Pre-A1 · First words",
+      "title": "Erste Wörter",
+      "focus": "Learn the first useful words: hello, yes, no, please, and numbers.",
       "vocabulary": [
         {
-          "word": "die Familie",
-          "translation": "the family",
-          "example": "Meine Familie ist groß."
+          "word": "Hallo",
+          "translation": "hello",
+          "example": "Hallo!"
         },
         {
-          "word": "der Bruder",
-          "translation": "brother",
-          "example": "Mein Bruder heißt Ali."
+          "word": "Ja",
+          "translation": "yes",
+          "example": "Ja, bitte."
         },
         {
-          "word": "die Schwester",
-          "translation": "sister",
-          "example": "Ich habe eine Schwester."
+          "word": "Nein",
+          "translation": "no",
+          "example": "Nein, danke."
         },
         {
-          "word": "arbeiten",
-          "translation": "to work",
-          "example": "Ich arbeite jeden Tag."
+          "word": "Danke",
+          "translation": "thank you",
+          "example": "Danke schön."
         },
         {
-          "word": "das Kind, die Kinder",
-          "translation": "child, children",
-          "example": "Sie hat zwei Kinder."
+          "word": "Bitte",
+          "translation": "please",
+          "example": "Wasser, bitte."
         },
         {
-          "word": "der Beruf",
-          "translation": "profession/job",
-          "example": "Was ist dein Beruf?"
+          "word": "Wasser",
+          "translation": "water",
+          "example": "Wasser, bitte."
+        },
+        {
+          "word": "Eins",
+          "translation": "one",
+          "example": "Eins, bitte."
+        },
+        {
+          "word": "Zwei",
+          "translation": "two",
+          "example": "Zwei, bitte."
         }
       ],
       "grammar": {
-        "title": "Possessivartikel (mein/dein) & Zahlen 1-20",
-        "explanation": "Possessive articles agree with the noun's gender: mein Bruder, meine Schwester, mein Kind. Numbers 1-20: eins, zwei, drei... zwanzig.",
-        "example": "Das ist mein Bruder. Meine Schwester ist Ärztin."
+        "title": "Ein Wort nach dem anderen",
+        "explanation": "Ein erstes Wort kann allein stehen: hallo, ja, nein, danke.",
+        "example": "Hallo. Ja. Danke."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Hast du Geschwister?",
-          "translation": "Do you have siblings?"
+          "line": "Hallo.",
+          "translation": "Hello."
         },
         {
           "speaker": "B",
-          "line": "Ja, ich habe einen Bruder und eine Schwester.",
-          "translation": "Yes, I have a brother and a sister."
+          "line": "Hallo.",
+          "translation": "Hello."
         },
         {
           "speaker": "A",
-          "line": "Was machen sie beruflich?",
-          "translation": "What do they do for work?"
+          "line": "Wasser, bitte.",
+          "translation": "Water, please."
         },
         {
           "speaker": "B",
-          "line": "Mein Bruder arbeitet als Ingenieur, meine Schwester ist Lehrerin.",
-          "translation": "My brother works as an engineer, my sister is a teacher."
+          "line": "Ja. Danke.",
+          "translation": "Yes. Thank you."
         }
       ],
-      "cultureNote": "In German culture, first meetings often stay fairly formal (Sie-form) until invited to use 'du' - important for the A1 speaking module. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
       "quiz": [
         {
-          "question": "'die Familie' → ?",
+          "question": "'Hallo' → ?",
           "options": [
-            "the family",
-            "brother",
-            "sister",
-            "to work"
+            "hello",
+            "yes",
+            "no",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "'die Familie' = the family."
+          "explanation": "'Hallo' = hello."
         },
         {
-          "question": "'der Bruder' → ?",
+          "question": "'Ja' → ?",
           "options": [
-            "the family",
-            "sister",
-            "to work",
-            "brother"
-          ],
-          "answerIndex": 3,
-          "explanation": "'der Bruder' = brother."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Possessivartikel (mein/dein) & Zahlen 1-20",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "yes",
+            "hello",
+            "no",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "Possessive articles agree with the noun's gender: mein Bruder, meine Schwester, mein Kind. Numbers 1-20: eins, zwei, drei... zwanzig."
+          "explanation": "'Ja' = yes."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Nein' → ?",
           "options": [
-            "Das ist mein Bruder. Meine Schwester ist Ärztin.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "no",
+            "hello",
+            "yes",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Nein' = no."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Danke' → ?",
           "options": [
-            "Hast du Geschwister?",
-            "Mein Bruder arbeitet als Ingenieur, meine Schwester ist Lehrerin.",
-            "die Familie",
-            "..."
+            "thank you",
+            "hello",
+            "yes",
+            "no"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A1 task: choose the most basic survival response.",
-          "options": [
-            "A short personal introduction",
-            "A formal debate speech",
-            "A research critique",
-            "A legal analysis"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A1 exam expectations."
+          "explanation": "'Danke' = thank you."
         }
       ],
       "speakingInterview": [
@@ -2506,135 +2482,123 @@
     },
     {
       "week": 3,
-      "level": "A2 · Goethe-Zertifikat A2",
-      "title": "Einkaufen & Alltagssituationen (Shopping & Daily Situations)",
-      "focus": "Goethe-Zertifikat A2: Start Deutsch 2",
+      "level": "A1 · Greet people",
+      "title": "Begrüßen",
+      "focus": "Greet someone, say your name, and ask a simple question.",
       "vocabulary": [
         {
-          "word": "einkaufen",
-          "translation": "to shop",
-          "example": "Ich gehe einkaufen."
+          "word": "Guten Morgen",
+          "translation": "good morning",
+          "example": "Guten Morgen!"
         },
         {
-          "word": "der Preis",
-          "translation": "the price",
-          "example": "Der Preis ist hoch."
+          "word": "Tschüss",
+          "translation": "goodbye",
+          "example": "Tschüss!"
         },
         {
-          "word": "billig / teuer",
-          "translation": "cheap / expensive",
-          "example": "Das ist zu teuer für mich."
+          "word": "Ich heiße",
+          "translation": "my name is",
+          "example": "Ich heiße Ana."
         },
         {
-          "word": "brauchen",
-          "translation": "to need",
-          "example": "Ich brauche Brot und Milch."
+          "word": "Und du?",
+          "translation": "and you?",
+          "example": "Und du?"
         },
         {
-          "word": "das Geschäft",
-          "translation": "the shop/store",
-          "example": "Das Geschäft schließt um 20 Uhr."
+          "word": "Freund",
+          "translation": "friend",
+          "example": "Das ist mein Freund."
         },
         {
-          "word": "bezahlen",
-          "translation": "to pay",
-          "example": "Wie möchten Sie bezahlen?"
+          "word": "Willkommen",
+          "translation": "welcome",
+          "example": "Willkommen!"
+        },
+        {
+          "word": "Bis bald",
+          "translation": "see you soon",
+          "example": "Bis bald."
+        },
+        {
+          "word": "Wie geht's?",
+          "translation": "how are you?",
+          "example": "Wie geht's?"
         }
       ],
       "grammar": {
-        "title": "Modalverb 'können'/'müssen' + Akkusativ",
-        "explanation": "Modal verbs (können, müssen) send the main verb to the end: Ich kann einen Rock kaufen. Akkusativ marks the direct object: den, einen, einen.",
-        "example": "Ich muss Brot kaufen. Kannst du mir helfen?"
+        "title": "Ich heiße",
+        "explanation": "Use Ich heiße to say your name.",
+        "example": "Hallo. Ich heiße Ana."
       },
       "dialogue": [
         {
-          "speaker": "Verkäufer",
-          "line": "Guten Tag! Kann ich Ihnen helfen?",
-          "translation": "Good day! Can I help you?"
+          "speaker": "A",
+          "line": "Hallo. Ich heiße Ana.",
+          "translation": "Hello. My name is Ana."
         },
         {
-          "speaker": "Kunde",
-          "line": "Ja, ich brauche einen Pullover. Wie viel kostet der?",
-          "translation": "Yes, I need a sweater. How much does it cost?"
+          "speaker": "B",
+          "line": "Hallo Ana. Ich bin Sam.",
+          "translation": "Hi Ana. I am Sam."
         },
         {
-          "speaker": "Verkäufer",
-          "line": "Der kostet 30 Euro.",
-          "translation": "It costs 30 euros."
+          "speaker": "A",
+          "line": "Wie geht's?",
+          "translation": "How are you?"
         },
         {
-          "speaker": "Kunde",
-          "line": "Gut, ich nehme ihn. Kann ich mit Karte bezahlen?",
-          "translation": "Good, I'll take it. Can I pay by card?"
+          "speaker": "B",
+          "line": "Gut, danke. Und du?",
+          "translation": "Good, thanks. And you?"
         }
       ],
-      "cultureNote": "Goethe A2 introduces short transactional dialogues (shops, post office, doctor) - practical, everyday German. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Greet someone, say your name, and ask a simple question.",
       "quiz": [
         {
-          "question": "'einkaufen' → ?",
+          "question": "'Guten Morgen' → ?",
           "options": [
-            "to shop",
-            "the price",
-            "cheap / expensive",
-            "to need"
+            "good morning",
+            "goodbye",
+            "my name is",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "'einkaufen' = to shop."
+          "explanation": "'Guten Morgen' = good morning."
         },
         {
-          "question": "'der Preis' → ?",
+          "question": "'Tschüss' → ?",
           "options": [
-            "to shop",
-            "cheap / expensive",
-            "to need",
-            "the price"
-          ],
-          "answerIndex": 3,
-          "explanation": "'der Preis' = the price."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Modalverb 'können'/'müssen' + Akkusativ",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "goodbye",
+            "good morning",
+            "my name is",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "Modal verbs (können, müssen) send the main verb to the end: Ich kann einen Rock kaufen. Akkusativ marks the direct object: den, einen, einen."
+          "explanation": "'Tschüss' = goodbye."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Ich heiße' → ?",
           "options": [
-            "Ich muss Brot kaufen. Kannst du mir helfen?",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "my name is",
+            "good morning",
+            "goodbye",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Ich heiße' = my name is."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Und du?' → ?",
           "options": [
-            "Guten Tag! Kann ich Ihnen helfen?",
-            "Gut, ich nehme ihn. Kann ich mit Karte bezahlen?",
-            "einkaufen",
-            "..."
+            "and you?",
+            "good morning",
+            "goodbye",
+            "my name is"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A2 task: choose the everyday description skill.",
-          "options": [
-            "Describe a past weekend simply",
-            "Write a dissertation abstract",
-            "Chair a board meeting",
-            "Analyse poetry metre"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A2 exam expectations."
+          "explanation": "'Und du?' = and you?."
         }
       ],
       "speakingInterview": [
@@ -3755,135 +3719,123 @@
     },
     {
       "week": 4,
-      "level": "A2 · Goethe-Zertifikat A2",
-      "title": "Wegbeschreibung & Vergangenheit (Directions & Past Tense)",
-      "focus": "Goethe-Zertifikat A2 module",
+      "level": "A1 · Food and drink",
+      "title": "Essen und Trinken",
+      "focus": "Ask for food and drink with please and thank you.",
       "vocabulary": [
         {
-          "word": "links / rechts",
-          "translation": "left / right",
-          "example": "Gehen Sie links."
+          "word": "Kaffee",
+          "translation": "coffee",
+          "example": "Einen Kaffee, bitte."
         },
         {
-          "word": "geradeaus",
-          "translation": "straight ahead",
-          "example": "Gehen Sie geradeaus."
+          "word": "Tee",
+          "translation": "tea",
+          "example": "Einen Tee, bitte."
         },
         {
-          "word": "die Straße",
-          "translation": "the street",
-          "example": "Die Straße ist lang."
+          "word": "Brot",
+          "translation": "bread",
+          "example": "Brot, bitte."
         },
         {
-          "word": "gestern",
-          "translation": "yesterday",
-          "example": "Gestern war ich zu Hause."
+          "word": "Milch",
+          "translation": "milk",
+          "example": "Milch, bitte."
         },
         {
-          "word": "besuchen",
-          "translation": "to visit",
-          "example": "Ich habe meine Oma besucht."
+          "word": "Apfel",
+          "translation": "apple",
+          "example": "Einen Apfel, bitte."
         },
         {
-          "word": "die Reise",
-          "translation": "the trip/journey",
-          "example": "Die Reise war schön."
+          "word": "Rechnung",
+          "translation": "bill",
+          "example": "Die Rechnung, bitte."
+        },
+        {
+          "word": "Hunger",
+          "translation": "hunger",
+          "example": "Ich habe Hunger."
+        },
+        {
+          "word": "Durst",
+          "translation": "thirst",
+          "example": "Ich habe Durst."
         }
       ],
       "grammar": {
-        "title": "Perfekt (haben/sein + Partizip II)",
-        "explanation": "Spoken past uses Perfekt: haben/sein + past participle (ge-...-t/-en) at the end of the sentence.",
-        "example": "Ich habe meine Familie besucht. Ich bin nach Berlin gefahren."
+        "title": "Ich möchte",
+        "explanation": "Use Ich möchte to ask for food politely.",
+        "example": "Einen Kaffee, bitte."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Was hast du gestern gemacht?",
-          "translation": "What did you do yesterday?"
+          "line": "Einen Kaffee, bitte.",
+          "translation": "A coffee, please."
         },
         {
           "speaker": "B",
-          "line": "Ich habe meine Oma besucht und wir haben zusammen gekocht.",
-          "translation": "I visited my grandma and we cooked together."
+          "line": "Mit Milch?",
+          "translation": "With milk?"
         },
         {
           "speaker": "A",
-          "line": "Wie bist du dorthin gekommen?",
-          "translation": "How did you get there?"
+          "line": "Ja, bitte.",
+          "translation": "Yes, please."
         },
         {
           "speaker": "B",
-          "line": "Ich bin mit dem Zug gefahren.",
-          "translation": "I went by train."
+          "line": "Bitte schön.",
+          "translation": "Here you are."
         }
       ],
-      "cultureNote": "Movement verbs (fahren, gehen, kommen) use 'sein' as the Perfekt auxiliary, not 'haben' - a common A2 exam point. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Ask for food and drink with please and thank you.",
       "quiz": [
         {
-          "question": "'links / rechts' → ?",
+          "question": "'Kaffee' → ?",
           "options": [
-            "left / right",
-            "straight ahead",
-            "the street",
-            "yesterday"
+            "coffee",
+            "tea",
+            "bread",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "'links / rechts' = left / right."
+          "explanation": "'Kaffee' = coffee."
         },
         {
-          "question": "'geradeaus' → ?",
+          "question": "'Tee' → ?",
           "options": [
-            "left / right",
-            "the street",
-            "yesterday",
-            "straight ahead"
-          ],
-          "answerIndex": 3,
-          "explanation": "'geradeaus' = straight ahead."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Perfekt (haben/sein + Partizip II)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "tea",
+            "coffee",
+            "bread",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "Spoken past uses Perfekt: haben/sein + past participle (ge-...-t/-en) at the end of the sentence."
+          "explanation": "'Tee' = tea."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Brot' → ?",
           "options": [
-            "Ich habe meine Familie besucht. Ich bin nach Berlin gefahren.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "bread",
+            "coffee",
+            "tea",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Brot' = bread."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Milch' → ?",
           "options": [
-            "Was hast du gestern gemacht?",
-            "Ich bin mit dem Zug gefahren.",
-            "links / rechts",
-            "..."
+            "milk",
+            "coffee",
+            "tea",
+            "bread"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A2 task: choose the everyday description skill.",
-          "options": [
-            "Describe a past weekend simply",
-            "Write a dissertation abstract",
-            "Chair a board meeting",
-            "Analyse poetry metre"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A2 exam expectations."
+          "explanation": "'Milch' = milk."
         }
       ],
       "speakingInterview": [
@@ -5004,125 +4956,123 @@
     },
     {
       "week": 5,
-      "level": "B1 · Goethe-Zertifikat B1",
-      "title": "Meinungen äußern (Expressing Opinions)",
-      "focus": "Goethe-Zertifikat B1 module",
+      "level": "A1 · Family and people",
+      "title": "Familie und Menschen",
+      "focus": "Name family members and say who someone is.",
       "vocabulary": [
         {
-          "word": "meiner Meinung nach",
-          "translation": "in my opinion",
-          "example": "Meiner Meinung nach ist das wichtig."
+          "word": "Mutter",
+          "translation": "mother",
+          "example": "Das ist meine Mutter."
         },
         {
-          "word": "der Vorteil / der Nachteil",
-          "translation": "advantage / disadvantage",
-          "example": "Das hat viele Vorteile."
+          "word": "Vater",
+          "translation": "father",
+          "example": "Das ist mein Vater."
         },
         {
-          "word": "sich entscheiden",
-          "translation": "to decide",
-          "example": "Ich muss mich entscheiden."
+          "word": "Schwester",
+          "translation": "sister",
+          "example": "Meine Schwester ist hier."
         },
         {
-          "word": "die Umwelt",
-          "translation": "the environment",
-          "example": "Wir müssen die Umwelt schützen."
+          "word": "Bruder",
+          "translation": "brother",
+          "example": "Mein Bruder ist hier."
         },
         {
-          "word": "bezweifeln",
-          "translation": "to doubt",
-          "example": "Ich bezweifle das."
+          "word": "Kind",
+          "translation": "child",
+          "example": "Das Kind ist froh."
         },
         {
-          "word": "überzeugen",
-          "translation": "to convince",
-          "example": "Er hat mich überzeugt."
+          "word": "Familie",
+          "translation": "family",
+          "example": "Meine Familie ist klein."
+        },
+        {
+          "word": "Frau",
+          "translation": "woman",
+          "example": "Die Frau ist meine Tante."
+        },
+        {
+          "word": "Mann",
+          "translation": "man",
+          "example": "Der Mann ist mein Onkel."
         }
       ],
       "grammar": {
-        "title": "Nebensätze mit 'weil' und 'dass'",
-        "explanation": "Subordinate clauses with weil/dass send the conjugated verb to the end: ..., weil das Auto teuer ist.",
-        "example": "Ich finde, dass Homeoffice praktisch ist, weil man Zeit spart."
+        "title": "Das ist",
+        "explanation": "Use Das ist to introduce a person.",
+        "example": "Das ist meine Mutter."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Was denkst du über Homeoffice?",
-          "translation": "What do you think about working from home?"
+          "line": "Das ist meine Mutter.",
+          "translation": "This is my mother."
         },
         {
           "speaker": "B",
-          "line": "Meiner Meinung nach ist es praktisch, weil man Zeit und Geld spart.",
-          "translation": "In my opinion it's practical, because you save time and money."
+          "line": "Hallo. Willkommen.",
+          "translation": "Hello. Welcome."
+        },
+        {
+          "speaker": "A",
+          "line": "Und das ist mein Bruder.",
+          "translation": "And this is my brother."
+        },
+        {
+          "speaker": "B",
+          "line": "Freut mich.",
+          "translation": "Nice to meet you."
         }
       ],
-      "cultureNote": "Goethe B1 is the level required for many German residence/citizenship applications - a key practical milestone. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Name family members and say who someone is.",
       "quiz": [
         {
-          "question": "'meiner Meinung nach' → ?",
+          "question": "'Mutter' → ?",
           "options": [
-            "in my opinion",
-            "advantage / disadvantage",
-            "to decide",
-            "the environment"
+            "mother",
+            "father",
+            "sister",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "'meiner Meinung nach' = in my opinion."
+          "explanation": "'Mutter' = mother."
         },
         {
-          "question": "'der Vorteil / der Nachteil' → ?",
+          "question": "'Vater' → ?",
           "options": [
-            "in my opinion",
-            "to decide",
-            "the environment",
-            "advantage / disadvantage"
-          ],
-          "answerIndex": 3,
-          "explanation": "'der Vorteil / der Nachteil' = advantage / disadvantage."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Nebensätze mit 'weil' und 'dass'",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "father",
+            "mother",
+            "sister",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "Subordinate clauses with weil/dass send the conjugated verb to the end: ..., weil das Auto teuer ist."
+          "explanation": "'Vater' = father."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Schwester' → ?",
           "options": [
-            "Ich finde, dass Homeoffice praktisch ist, weil man Zeit spart.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "sister",
+            "mother",
+            "father",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Schwester' = sister."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Bruder' → ?",
           "options": [
-            "Was denkst du über Homeoffice?",
-            "Meiner Meinung nach ist es praktisch, weil man Zeit und Geld spart.",
-            "meiner Meinung nach",
-            "..."
+            "brother",
+            "mother",
+            "father",
+            "sister"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B1 task: best answer style?",
-          "options": [
-            "Give reasons and examples",
-            "One-word replies",
-            "Ignore the question",
-            "Read a dictionary aloud"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B1 exam expectations."
+          "explanation": "'Bruder' = brother."
         }
       ],
       "speakingInterview": [
@@ -6243,125 +6193,123 @@
     },
     {
       "week": 6,
-      "level": "B1 · Goethe-Zertifikat B1",
-      "title": "Zukunftspläne & Konjunktiv II (Future Plans & Would/Could)",
-      "focus": "Goethe-Zertifikat B1 module",
+      "level": "A2 · Daily routine",
+      "title": "Tagesablauf",
+      "focus": "Say what you do in a normal day and at what time.",
       "vocabulary": [
         {
-          "word": "vorhaben",
-          "translation": "to plan/intend",
-          "example": "Was hast du am Wochenende vor?"
+          "word": "Ich stehe auf",
+          "translation": "I get up",
+          "example": "Ich stehe um sieben auf."
         },
         {
-          "word": "das Ziel",
-          "translation": "the goal",
-          "example": "Mein Ziel ist es, fließend zu sprechen."
+          "word": "Frühstück",
+          "translation": "breakfast",
+          "example": "Ich esse Frühstück."
         },
         {
-          "word": "erreichen",
-          "translation": "to achieve/reach",
-          "example": "Ich möchte mein Ziel erreichen."
+          "word": "Ich arbeite",
+          "translation": "I work",
+          "example": "Ich arbeite am Morgen."
         },
         {
-          "word": "falls",
-          "translation": "in case/if",
-          "example": "Falls es regnet, bleiben wir zu Hause."
+          "word": "Mittagessen",
+          "translation": "lunch",
+          "example": "Ich esse um eins."
         },
         {
-          "word": "würde",
-          "translation": "would (Konjunktiv II)",
-          "example": "Ich würde gerne reisen."
+          "word": "Ich lerne",
+          "translation": "I study",
+          "example": "Ich lerne am Abend."
         },
         {
-          "word": "die Möglichkeit",
-          "translation": "the possibility",
-          "example": "Es gibt viele Möglichkeiten."
+          "word": "Am Abend",
+          "translation": "in the evening",
+          "example": "Am Abend ruhe ich mich aus."
+        },
+        {
+          "word": "Heute",
+          "translation": "today",
+          "example": "Heute bin ich beschäftigt."
+        },
+        {
+          "word": "Morgen",
+          "translation": "tomorrow",
+          "example": "Bis morgen."
         }
       ],
       "grammar": {
-        "title": "Konjunktiv II (würde + Infinitiv) für Wünsche",
-        "explanation": "Use würde + infinitive to express wishes/hypotheticals politely: Ich würde gerne ... machen.",
-        "example": "Wenn ich Zeit hätte, würde ich mehr reisen."
+        "title": "Präsens für Gewohnheiten",
+        "explanation": "Use the present tense for daily habits.",
+        "example": "Ich stehe um sieben Uhr auf."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Was würdest du machen, wenn du frei wärst?",
-          "translation": "What would you do if you were free?"
+          "line": "Wann stehst du auf?",
+          "translation": "What time do you get up?"
         },
         {
           "speaker": "B",
-          "line": "Ich würde gerne eine Sprache lernen und reisen.",
-          "translation": "I would like to learn a language and travel."
+          "line": "Ich stehe um sieben auf.",
+          "translation": "I get up at seven."
+        },
+        {
+          "speaker": "A",
+          "line": "Und dann?",
+          "translation": "And then?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ich frühstücke und arbeite.",
+          "translation": "I have breakfast and I work."
         }
       ],
-      "cultureNote": "Konjunktiv II softens requests and expresses politeness - essential for natural-sounding B1 German. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Say what you do in a normal day and at what time.",
       "quiz": [
         {
-          "question": "'vorhaben' → ?",
+          "question": "'Ich stehe auf' → ?",
           "options": [
-            "to plan/intend",
-            "the goal",
-            "to achieve/reach",
-            "in case/if"
+            "I get up",
+            "breakfast",
+            "I work",
+            "lunch"
           ],
           "answerIndex": 0,
-          "explanation": "'vorhaben' = to plan/intend."
+          "explanation": "'Ich stehe auf' = I get up."
         },
         {
-          "question": "'das Ziel' → ?",
+          "question": "'Frühstück' → ?",
           "options": [
-            "to plan/intend",
-            "to achieve/reach",
-            "in case/if",
-            "the goal"
-          ],
-          "answerIndex": 3,
-          "explanation": "'das Ziel' = the goal."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Konjunktiv II (würde + Infinitiv) für Wünsche",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "breakfast",
+            "I get up",
+            "I work",
+            "lunch"
           ],
           "answerIndex": 0,
-          "explanation": "Use würde + infinitive to express wishes/hypotheticals politely: Ich würde gerne ... machen."
+          "explanation": "'Frühstück' = breakfast."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Ich arbeite' → ?",
           "options": [
-            "Wenn ich Zeit hätte, würde ich mehr reisen.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "I work",
+            "I get up",
+            "breakfast",
+            "lunch"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Ich arbeite' = I work."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Mittagessen' → ?",
           "options": [
-            "Was würdest du machen, wenn du frei wärst?",
-            "Ich würde gerne eine Sprache lernen und reisen.",
-            "vorhaben",
-            "..."
+            "lunch",
+            "I get up",
+            "breakfast",
+            "I work"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B1 task: best answer style?",
-          "options": [
-            "Give reasons and examples",
-            "One-word replies",
-            "Ignore the question",
-            "Read a dictionary aloud"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B1 exam expectations."
+          "explanation": "'Mittagessen' = lunch."
         }
       ],
       "speakingInterview": [
@@ -7482,125 +7430,123 @@
     },
     {
       "week": 7,
-      "level": "B2 · Goethe-Zertifikat B2",
-      "title": "Debatten & Argumentation (Debates & Argumentation)",
-      "focus": "Goethe-Zertifikat B2 module",
+      "level": "A2 · Places in town",
+      "title": "Orte in der Stadt",
+      "focus": "Ask where a place is and say where you are going.",
       "vocabulary": [
         {
-          "word": "die Behauptung",
-          "translation": "the claim/assertion",
-          "example": "Seine Behauptung ist falsch."
+          "word": "Bahnhof",
+          "translation": "station",
+          "example": "Der Bahnhof ist nah."
         },
         {
-          "word": "widersprechen",
-          "translation": "to contradict",
-          "example": "Ich widerspreche dir."
+          "word": "Geschäft",
+          "translation": "shop",
+          "example": "Das Geschäft ist offen."
         },
         {
-          "word": "einerseits...andererseits",
-          "translation": "on one hand...on the other",
-          "example": "Einerseits ist es teuer, andererseits nützlich."
+          "word": "Straße",
+          "translation": "street",
+          "example": "Diese Straße ist ruhig."
         },
         {
-          "word": "die Auswirkung",
-          "translation": "the effect/impact",
-          "example": "Das hat große Auswirkungen."
+          "word": "Links",
+          "translation": "left",
+          "example": "Biegen Sie links ab."
         },
         {
-          "word": "berücksichtigen",
-          "translation": "to take into account",
-          "example": "Man muss alle Faktoren berücksichtigen."
+          "word": "Rechts",
+          "translation": "right",
+          "example": "Biegen Sie rechts ab."
         },
         {
-          "word": "die Konsequenz",
-          "translation": "the consequence",
-          "example": "Das hat ernste Konsequenzen."
+          "word": "Nah",
+          "translation": "near",
+          "example": "Das Café ist nah."
+        },
+        {
+          "word": "Weit",
+          "translation": "far",
+          "example": "Der Park ist weit."
+        },
+        {
+          "word": "Hier",
+          "translation": "here",
+          "example": "Ich bin hier."
         }
       ],
       "grammar": {
-        "title": "Passiv (Präsens & Präteritum)",
-        "explanation": "Passive voice: werden + Partizip II, used often in formal/academic contexts to emphasize the action, not the doer.",
-        "example": "Der Bericht wird morgen veröffentlicht. Das Gesetz wurde letztes Jahr verabschiedet."
+        "title": "Wo ist",
+        "explanation": "Use Wo ist to ask for a place.",
+        "example": "Wo ist der Bahnhof?"
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Sollte Homeoffice gesetzlich geregelt werden?",
-          "translation": "Should working from home be regulated by law?"
+          "line": "Wo ist der Bahnhof?",
+          "translation": "Where is the station?"
         },
         {
           "speaker": "B",
-          "line": "Einerseits schützt es Arbeitnehmer, andererseits schränkt es Flexibilität ein.",
-          "translation": "On one hand it protects employees, on the other it limits flexibility."
+          "line": "Geradeaus, dann links.",
+          "translation": "Straight ahead, then left."
+        },
+        {
+          "speaker": "A",
+          "line": "Ist es weit?",
+          "translation": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "line": "Nein, es ist nah.",
+          "translation": "No, it is near."
         }
       ],
-      "cultureNote": "Goethe B2 exams require structured argumentative essays and debate-style speaking tasks with formal connectors. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Ask where a place is and say where you are going.",
       "quiz": [
         {
-          "question": "'die Behauptung' → ?",
+          "question": "'Bahnhof' → ?",
           "options": [
-            "the claim/assertion",
-            "to contradict",
-            "on one hand...on the other",
-            "the effect/impact"
+            "station",
+            "shop",
+            "street",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "'die Behauptung' = the claim/assertion."
+          "explanation": "'Bahnhof' = station."
         },
         {
-          "question": "'widersprechen' → ?",
+          "question": "'Geschäft' → ?",
           "options": [
-            "the claim/assertion",
-            "on one hand...on the other",
-            "the effect/impact",
-            "to contradict"
-          ],
-          "answerIndex": 3,
-          "explanation": "'widersprechen' = to contradict."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Passiv (Präsens & Präteritum)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "shop",
+            "station",
+            "street",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "Passive voice: werden + Partizip II, used often in formal/academic contexts to emphasize the action, not the doer."
+          "explanation": "'Geschäft' = shop."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Straße' → ?",
           "options": [
-            "Der Bericht wird morgen veröffentlicht. Das Gesetz wurde letztes Jahr verabschiedet.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "street",
+            "station",
+            "shop",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Straße' = street."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Links' → ?",
           "options": [
-            "Sollte Homeoffice gesetzlich geregelt werden?",
-            "Einerseits schützt es Arbeitnehmer, andererseits schränkt es Flexibilität ein.",
-            "die Behauptung",
-            "..."
+            "left",
+            "station",
+            "shop",
+            "street"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B2 task: strongest response?",
-          "options": [
-            "Compare advantages and disadvantages",
-            "Say only hello",
-            "Refuse to answer",
-            "Repeat one noun"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B2 exam expectations."
+          "explanation": "'Links' = left."
         }
       ],
       "speakingInterview": [
@@ -8721,125 +8667,123 @@
     },
     {
       "week": 8,
-      "level": "B2 · Goethe-Zertifikat B2",
-      "title": "Beruf & Karriere (Work & Career)",
-      "focus": "Goethe-Zertifikat B2 module",
+      "level": "B1 · Plans and the past",
+      "title": "Pläne und Vergangenheit",
+      "focus": "Talk about a simple plan and something that already happened.",
       "vocabulary": [
         {
-          "word": "die Bewerbung",
-          "translation": "the job application",
-          "example": "Ich habe meine Bewerbung geschickt."
+          "word": "Gestern",
+          "translation": "yesterday",
+          "example": "Gestern bin ich zu Hause geblieben."
         },
         {
-          "word": "die Qualifikation",
-          "translation": "the qualification",
-          "example": "Er hat gute Qualifikationen."
+          "word": "Letzte Woche",
+          "translation": "last week",
+          "example": "Letzte Woche bin ich gereist."
         },
         {
-          "word": "verhandeln",
-          "translation": "to negotiate",
-          "example": "Wir müssen das Gehalt verhandeln."
+          "word": "Plan",
+          "translation": "plan",
+          "example": "Mein Plan ist einfach."
         },
         {
-          "word": "die Herausforderung",
-          "translation": "the challenge",
-          "example": "Das ist eine große Herausforderung."
+          "word": "Besuchen",
+          "translation": "to visit",
+          "example": "Ich werde meine Tante besuchen."
         },
         {
-          "word": "zuständig sein für",
-          "translation": "to be responsible for",
-          "example": "Ich bin für das Projekt zuständig."
+          "word": "Weil",
+          "translation": "because",
+          "example": "Ich bin geblieben, weil ich müde war."
         },
         {
-          "word": "die Beförderung",
-          "translation": "the promotion",
-          "example": "Sie hat eine Beförderung bekommen."
+          "word": "Wochenende",
+          "translation": "weekend",
+          "example": "Am Wochenende ruhe ich mich aus."
+        },
+        {
+          "word": "Schon",
+          "translation": "already",
+          "example": "Ich habe schon gegessen."
+        },
+        {
+          "word": "Später",
+          "translation": "later",
+          "example": "Ich rufe dich später an."
         }
       ],
       "grammar": {
-        "title": "Relativsätze",
-        "explanation": "Relative clauses use der/die/das (matching gender/case) to add detail about a noun, verb goes to the end.",
-        "example": "Das ist die Firma, die mir das Angebot gemacht hat."
+        "title": "Werden und Perfekt",
+        "explanation": "Use werden or a time word for a plan, and the perfect for yesterday.",
+        "example": "Gestern habe ich einen Freund besucht. Morgen werde ich mich ausruhen."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Erzähl mir von deiner neuen Stelle.",
-          "translation": "Tell me about your new position."
+          "line": "Was hast du gestern gemacht?",
+          "translation": "What did you do yesterday?"
         },
         {
           "speaker": "B",
-          "line": "Es ist eine Stelle, die viel Verantwortung mit sich bringt, aber auch spannende Herausforderungen.",
-          "translation": "It's a position that brings a lot of responsibility but also exciting challenges."
+          "line": "Ich habe einen Freund besucht.",
+          "translation": "I visited a friend."
+        },
+        {
+          "speaker": "A",
+          "line": "Und morgen?",
+          "translation": "And tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "line": "Morgen werde ich mich ausruhen.",
+          "translation": "Tomorrow I am going to rest."
         }
       ],
-      "cultureNote": "German CVs (Lebenslauf) and cover letters (Anschreiben) follow a formal, structured convention distinct from English-language norms. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Talk about a simple plan and something that already happened.",
       "quiz": [
         {
-          "question": "'die Bewerbung' → ?",
+          "question": "'Gestern' → ?",
           "options": [
-            "the job application",
-            "the qualification",
-            "to negotiate",
-            "the challenge"
+            "yesterday",
+            "last week",
+            "plan",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "'die Bewerbung' = the job application."
+          "explanation": "'Gestern' = yesterday."
         },
         {
-          "question": "'die Qualifikation' → ?",
+          "question": "'Letzte Woche' → ?",
           "options": [
-            "the job application",
-            "to negotiate",
-            "the challenge",
-            "the qualification"
-          ],
-          "answerIndex": 3,
-          "explanation": "'die Qualifikation' = the qualification."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Relativsätze",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "last week",
+            "yesterday",
+            "plan",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "Relative clauses use der/die/das (matching gender/case) to add detail about a noun, verb goes to the end."
+          "explanation": "'Letzte Woche' = last week."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Plan' → ?",
           "options": [
-            "Das ist die Firma, die mir das Angebot gemacht hat.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "plan",
+            "yesterday",
+            "last week",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Plan' = plan."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Besuchen' → ?",
           "options": [
-            "Erzähl mir von deiner neuen Stelle.",
-            "Es ist eine Stelle, die viel Verantwortung mit sich bringt, aber auch spannende Herausforderungen.",
-            "die Bewerbung",
-            "..."
+            "to visit",
+            "yesterday",
+            "last week",
+            "plan"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B2 task: strongest response?",
-          "options": [
-            "Compare advantages and disadvantages",
-            "Say only hello",
-            "Refuse to answer",
-            "Repeat one noun"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B2 exam expectations."
+          "explanation": "'Besuchen' = to visit."
         }
       ],
       "speakingInterview": [
@@ -9960,125 +9904,123 @@
     },
     {
       "week": 9,
-      "level": "C1 · Goethe-Zertifikat C1",
-      "title": "Abstrakte Themen & Stilmittel (Abstract Topics & Style)",
-      "focus": "Goethe-Zertifikat C1 module",
+      "level": "B2 · Opinions and reasons",
+      "title": "Meinungen und Gründe",
+      "focus": "Give a simple opinion and a reason in a short conversation.",
       "vocabulary": [
         {
-          "word": "die Nuance",
-          "translation": "the nuance",
-          "example": "Er versteht die feinen Nuancen."
+          "word": "Meinung",
+          "translation": "opinion",
+          "example": "Meiner Meinung nach ist das nützlich."
         },
         {
-          "word": "kontrovers",
-          "translation": "controversial",
-          "example": "Das Thema ist kontrovers."
+          "word": "Einverstanden",
+          "translation": "agree",
+          "example": "Ich bin einverstanden."
         },
         {
-          "word": "das Paradoxon",
-          "translation": "the paradox",
-          "example": "Das klingt wie ein Paradoxon."
+          "word": "Nicht einverstanden",
+          "translation": "disagree",
+          "example": "Ich bin nicht ganz einverstanden."
         },
         {
-          "word": "differenziert",
-          "translation": "nuanced/differentiated",
-          "example": "Sie argumentiert sehr differenziert."
+          "word": "Grund",
+          "translation": "reason",
+          "example": "Der Grund ist einfach."
         },
         {
-          "word": "dennoch",
-          "translation": "nevertheless",
-          "example": "Es war schwierig; dennoch haben wir es geschafft."
+          "word": "Allerdings",
+          "translation": "however",
+          "example": "Sie ist klein, allerdings lebendig."
         },
         {
-          "word": "die Tragweite",
-          "translation": "the significance/scope",
-          "example": "Man unterschätzt die Tragweite der Entscheidung."
+          "word": "Ich bevorzuge",
+          "translation": "I prefer",
+          "example": "Ich bevorzuge den Morgen."
+        },
+        {
+          "word": "Nützlich",
+          "translation": "useful",
+          "example": "Dieser Satz ist nützlich."
+        },
+        {
+          "word": "Obwohl",
+          "translation": "although",
+          "example": "Obwohl es kalt ist, gehe ich zu Fuß."
         }
       ],
       "grammar": {
-        "title": "Nominalisierung & gehobener Stil",
-        "explanation": "Advanced/formal German often nominalizes verbs (die Entscheidung, die Betrachtung) for a more academic, written register.",
-        "example": "Die Betrachtung dieser Frage erfordert eine differenzierte Analyse."
+        "title": "Ich denke weil",
+        "explanation": "Use Ich denke for an opinion and weil for a reason.",
+        "example": "Ich denke, diese Stadt ist angenehm, weil sie ruhig ist."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Wie beurteilen Sie die langfristige Tragweite dieser Politik?",
-          "translation": "How do you assess the long-term significance of this policy?"
+          "line": "Was denkst du über diese Stadt?",
+          "translation": "What do you think of this city?"
         },
         {
           "speaker": "B",
-          "line": "Es ist ein kontroverses Thema; dennoch lässt sich sagen, dass eine differenzierte Betrachtung nötig ist.",
-          "translation": "It's a controversial topic; nevertheless, a nuanced view is needed."
+          "line": "Ich denke, sie ist angenehm, weil sie ruhig ist.",
+          "translation": "I think it is pleasant because it is quiet."
+        },
+        {
+          "speaker": "A",
+          "line": "Ich stimme zu, obwohl das Zentrum voll ist.",
+          "translation": "I agree, although the centre is busy."
+        },
+        {
+          "speaker": "B",
+          "line": "Ja. Allerdings bevorzuge ich den Morgen.",
+          "translation": "Yes. However, I prefer the morning."
         }
       ],
-      "cultureNote": "Goethe C1 (Großes Deutsches Sprachdiplom-adjacent level) demands academic register, nominal style, and precise, nuanced argumentation. Schließen Sie die Woche mit einem Niveau-Sprechinterview ab.",
+      "cultureNote": "Give a simple opinion and a reason in a short conversation.",
       "quiz": [
         {
-          "question": "'die Nuance' → ?",
+          "question": "'Meinung' → ?",
           "options": [
-            "the nuance",
-            "controversial",
-            "the paradox",
-            "nuanced/differentiated"
+            "opinion",
+            "agree",
+            "disagree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "'die Nuance' = the nuance."
+          "explanation": "'Meinung' = opinion."
         },
         {
-          "question": "'kontrovers' → ?",
+          "question": "'Einverstanden' → ?",
           "options": [
-            "the nuance",
-            "the paradox",
-            "nuanced/differentiated",
-            "controversial"
-          ],
-          "answerIndex": 3,
-          "explanation": "'kontrovers' = controversial."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Nominalisierung & gehobener Stil",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "agree",
+            "opinion",
+            "disagree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "Advanced/formal German often nominalizes verbs (die Entscheidung, die Betrachtung) for a more academic, written register."
+          "explanation": "'Einverstanden' = agree."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Nicht einverstanden' → ?",
           "options": [
-            "Die Betrachtung dieser Frage erfordert eine differenzierte Analyse.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "disagree",
+            "opinion",
+            "agree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Nicht einverstanden' = disagree."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Grund' → ?",
           "options": [
-            "Wie beurteilen Sie die langfristige Tragweite dieser Politik?",
-            "Es ist ein kontroverses Thema; dennoch lässt sich sagen, dass eine differenzierte Betrachtung nötig ist.",
-            "die Nuance",
-            "..."
+            "reason",
+            "opinion",
+            "agree",
+            "disagree"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "C1 task: choose the advanced skill.",
-          "options": [
-            "Develop a nuanced argument",
-            "Only introduce your name",
-            "Point at pictures silently",
-            "Use only present simple forever"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to C1 exam expectations."
+          "explanation": "'Grund' = reason."
         }
       ],
       "speakingInterview": [

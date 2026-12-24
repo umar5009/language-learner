@@ -13,6 +13,22 @@ enum GameTheme {
     static let locked = Color(red: 0.28, green: 0.33, blue: 0.42)
     static let text = Color.white
     static let muted = Color.white.opacity(0.62)
+
+    static func display(_ size: CGFloat = 34) -> Font {
+        .system(size: size, weight: .bold, design: .rounded)
+    }
+
+    static func title(_ size: CGFloat = 20) -> Font {
+        .system(size: size, weight: .bold, design: .rounded)
+    }
+
+    static func body(_ size: CGFloat = 16) -> Font {
+        .system(size: size, weight: .medium, design: .rounded)
+    }
+
+    static func button(_ size: CGFloat = 17) -> Font {
+        .system(size: size, weight: .bold, design: .rounded)
+    }
 }
 
 struct GameStatChip: View {
@@ -52,7 +68,7 @@ struct GamePrimaryButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.headline)
+                .font(GameTheme.button())
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
                 .background(enabled ? fill : GameTheme.locked)
@@ -73,7 +89,7 @@ struct PuzzleCheckButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.headline.weight(.semibold))
+                .font(GameTheme.button())
                 .tracking(0.2)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)

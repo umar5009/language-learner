@@ -3,140 +3,128 @@
   "name": "French",
   "flagEmoji": "🇫🇷",
   "institute": "France Éducation international / Alliance Française centres",
-  "framework": "DELF A1–B2 / DALF C1–C2",
-  "description": "An Alliance Française / DELF-DALF pathway: A1–B2 (DELF), C1 (DALF), plus a DALF C2 mock. Each diploma trains compréhension orale, compréhension des écrits, production écrite and production orale.",
+  "framework": "CEFR Pre-A1 → B2",
+  "description": "A stage-by-stage French course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
   "weeks": [
     {
       "week": 1,
-      "level": "A1 · DELF A1",
-      "title": "Salutations et présentations (Greetings & Introductions)",
-      "focus": "Alliance Française / DELF A1 module",
+      "level": "Pre-A1 · Letters and sounds",
+      "title": "Lettres et sons",
+      "focus": "Hear and match the letters of the language before any sentences.",
       "vocabulary": [
         {
-          "word": "Bonjour",
-          "translation": "hello",
-          "example": "Bonjour, comment ça va ?"
+          "word": "lettre",
+          "translation": "letter",
+          "example": "A est une lettre."
         },
         {
-          "word": "s'appeler",
-          "translation": "to be named",
-          "example": "Je m'appelle Camille."
+          "word": "son",
+          "translation": "sound",
+          "example": "Écoute le son."
         },
         {
-          "word": "venir de",
-          "translation": "to come from",
-          "example": "Je viens du Pakistan."
+          "word": "nom",
+          "translation": "name",
+          "example": "Le nom est bé."
         },
         {
-          "word": "habiter",
-          "translation": "to live/reside",
-          "example": "J'habite à Paris."
+          "word": "dis",
+          "translation": "say",
+          "example": "Dis la lettre."
         },
         {
-          "word": "merci",
-          "translation": "thank you",
-          "example": "Merci beaucoup."
+          "word": "écoute",
+          "translation": "listen",
+          "example": "Écoute encore."
         },
         {
-          "word": "s'il vous plaît",
-          "translation": "please",
-          "example": "Un café, s'il vous plaît."
+          "word": "répète",
+          "translation": "repeat",
+          "example": "Répète avec moi."
+        },
+        {
+          "word": "première",
+          "translation": "first",
+          "example": "A est la première."
+        },
+        {
+          "word": "dernière",
+          "translation": "last",
+          "example": "Z est la dernière."
         }
       ],
       "grammar": {
-        "title": "Verbe 'être' et pronoms personnels",
-        "explanation": "'Être' (to be): je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont - used for identity and description.",
-        "example": "Je suis étudiant. Elle est infirmière. Ils sont sympathiques."
+        "title": "Noms des lettres",
+        "explanation": "Chaque lettre a un nom et un son. Apprenez le nom, puis le son.",
+        "example": "La lettre A se dit a."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Bonjour ! Comment tu t'appelles ?",
-          "translation": "Hello! What's your name?"
+          "line": "Écoute. A.",
+          "translation": "Listen. A."
         },
         {
           "speaker": "B",
-          "line": "Je m'appelle Sara. Et toi ?",
-          "translation": "My name is Sara. And you?"
+          "line": "A.",
+          "translation": "A."
         },
         {
           "speaker": "A",
-          "line": "Je suis Léo. Tu viens d'où ?",
-          "translation": "I'm Léo. Where are you from?"
+          "line": "Maintenant bé.",
+          "translation": "Now B."
         },
         {
           "speaker": "B",
-          "line": "Je viens du Pakistan, j'habite maintenant à Paris.",
-          "translation": "I come from Pakistan, I now live in Paris."
+          "line": "Bé.",
+          "translation": "B."
         }
       ],
-      "cultureNote": "DELF A1 (Alliance Française) tests everyday survival French - greetings, personal details, and simple exchanges. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Hear and match the letters of the language before any sentences.",
       "quiz": [
         {
-          "question": "'Bonjour' → ?",
+          "question": "'lettre' → ?",
           "options": [
-            "hello",
-            "to be named",
-            "to come from",
-            "to live/reside"
+            "letter",
+            "sound",
+            "name",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "'Bonjour' = hello."
+          "explanation": "'lettre' = letter."
         },
         {
-          "question": "'s'appeler' → ?",
+          "question": "'son' → ?",
           "options": [
-            "hello",
-            "to come from",
-            "to live/reside",
-            "to be named"
-          ],
-          "answerIndex": 3,
-          "explanation": "'s'appeler' = to be named."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Verbe 'être' et pronoms personnels",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "sound",
+            "letter",
+            "name",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "'Être' (to be): je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont - used for identity and description."
+          "explanation": "'son' = sound."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'nom' → ?",
           "options": [
-            "Je suis étudiant. Elle est infirmière. Ils sont sympathiques.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "name",
+            "letter",
+            "sound",
+            "say"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'nom' = name."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'dis' → ?",
           "options": [
-            "Bonjour ! Comment tu t'appelles ?",
-            "Je viens du Pakistan, j'habite maintenant à Paris.",
-            "Bonjour",
-            "..."
+            "say",
+            "letter",
+            "sound",
+            "name"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A1 task: choose the most basic survival response.",
-          "options": [
-            "A short personal introduction",
-            "A formal debate speech",
-            "A research critique",
-            "A legal analysis"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A1 exam expectations."
+          "explanation": "'dis' = say."
         }
       ],
       "speakingInterview": [
@@ -1257,135 +1245,123 @@
     },
     {
       "week": 2,
-      "level": "A1 · DELF A1",
-      "title": "Famille et nombres (Family & Numbers)",
-      "focus": "Alliance Française A1 module",
+      "level": "Pre-A1 · First words",
+      "title": "Premiers mots",
+      "focus": "Learn the first useful words: hello, yes, no, please, and numbers.",
       "vocabulary": [
         {
-          "word": "la famille",
-          "translation": "family",
-          "example": "Ma famille est grande."
+          "word": "Bonjour",
+          "translation": "hello",
+          "example": "Bonjour !"
         },
         {
-          "word": "le frère / la sœur",
-          "translation": "brother / sister",
-          "example": "J'ai un frère et une sœur."
+          "word": "Oui",
+          "translation": "yes",
+          "example": "Oui, merci."
         },
         {
-          "word": "travailler",
-          "translation": "to work",
-          "example": "Je travaille tous les jours."
+          "word": "Non",
+          "translation": "no",
+          "example": "Non, merci."
         },
         {
-          "word": "l'enfant, les enfants",
-          "translation": "child, children",
-          "example": "Elle a deux enfants."
+          "word": "Merci",
+          "translation": "thank you",
+          "example": "Merci beaucoup."
         },
         {
-          "word": "le métier",
-          "translation": "profession/job",
-          "example": "Quel est ton métier ?"
+          "word": "S'il vous plaît",
+          "translation": "please",
+          "example": "De l'eau, s'il vous plaît."
         },
         {
-          "word": "avoir",
-          "translation": "to have",
-          "example": "J'ai vingt ans."
+          "word": "Eau",
+          "translation": "water",
+          "example": "De l'eau, s'il vous plaît."
+        },
+        {
+          "word": "Un",
+          "translation": "one",
+          "example": "Un, s'il vous plaît."
+        },
+        {
+          "word": "Deux",
+          "translation": "two",
+          "example": "Deux, s'il vous plaît."
         }
       ],
       "grammar": {
-        "title": "Adjectifs possessifs et nombres 1-20",
-        "explanation": "Possessive adjectives (mon/ma/mes) agree with the noun's gender/number: mon frère, ma sœur, mes parents. Numbers 1-20: un, deux, trois... vingt.",
-        "example": "C'est mon frère. Ma sœur est médecin."
+        "title": "Un mot à la fois",
+        "explanation": "Un premier mot peut être seul : bonjour, oui, non, merci.",
+        "example": "Bonjour. Oui. Merci."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Tu as des frères et sœurs ?",
-          "translation": "Do you have siblings?"
+          "line": "Bonjour.",
+          "translation": "Hello."
         },
         {
           "speaker": "B",
-          "line": "Oui, j'ai un frère et une sœur.",
-          "translation": "Yes, I have a brother and a sister."
+          "line": "Bonjour.",
+          "translation": "Hello."
         },
         {
           "speaker": "A",
-          "line": "Qu'est-ce qu'ils font ?",
-          "translation": "What do they do?"
+          "line": "De l'eau, s'il vous plaît.",
+          "translation": "Water, please."
         },
         {
           "speaker": "B",
-          "line": "Mon frère est ingénieur, ma sœur est professeure.",
-          "translation": "My brother is an engineer, my sister is a teacher."
+          "line": "Oui. Merci.",
+          "translation": "Yes. Thank you."
         }
       ],
-      "cultureNote": "French nouns have grammatical gender (masculine/feminine), affecting articles and possessives - a foundational A1 concept. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
       "quiz": [
         {
-          "question": "'la famille' → ?",
+          "question": "'Bonjour' → ?",
           "options": [
-            "family",
-            "brother / sister",
-            "to work",
-            "child, children"
+            "hello",
+            "yes",
+            "no",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "'la famille' = family."
+          "explanation": "'Bonjour' = hello."
         },
         {
-          "question": "'le frère / la sœur' → ?",
+          "question": "'Oui' → ?",
           "options": [
-            "family",
-            "to work",
-            "child, children",
-            "brother / sister"
-          ],
-          "answerIndex": 3,
-          "explanation": "'le frère / la sœur' = brother / sister."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Adjectifs possessifs et nombres 1-20",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "yes",
+            "hello",
+            "no",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "Possessive adjectives (mon/ma/mes) agree with the noun's gender/number: mon frère, ma sœur, mes parents. Numbers 1-20: un, deux, trois... vingt."
+          "explanation": "'Oui' = yes."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Non' → ?",
           "options": [
-            "C'est mon frère. Ma sœur est médecin.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "no",
+            "hello",
+            "yes",
+            "thank you"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Non' = no."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Merci' → ?",
           "options": [
-            "Tu as des frères et sœurs ?",
-            "Mon frère est ingénieur, ma sœur est professeure.",
-            "la famille",
-            "..."
+            "thank you",
+            "hello",
+            "yes",
+            "no"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A1 task: choose the most basic survival response.",
-          "options": [
-            "A short personal introduction",
-            "A formal debate speech",
-            "A research critique",
-            "A legal analysis"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A1 exam expectations."
+          "explanation": "'Merci' = thank you."
         }
       ],
       "speakingInterview": [
@@ -2506,135 +2482,123 @@
     },
     {
       "week": 3,
-      "level": "A2 · DELF A2",
-      "title": "Faire les courses (Shopping)",
-      "focus": "Alliance Française / DELF A2 module",
+      "level": "A1 · Greet people",
+      "title": "Saluer",
+      "focus": "Greet someone, say your name, and ask a simple question.",
       "vocabulary": [
         {
-          "word": "acheter",
-          "translation": "to buy",
-          "example": "Je vais acheter du pain."
+          "word": "Bonsoir",
+          "translation": "good evening",
+          "example": "Bonsoir !"
         },
         {
-          "word": "le prix",
-          "translation": "the price",
-          "example": "Quel est le prix ?"
+          "word": "Au revoir",
+          "translation": "goodbye",
+          "example": "Au revoir !"
         },
         {
-          "word": "bon marché / cher",
-          "translation": "cheap / expensive",
-          "example": "C'est trop cher."
+          "word": "Je m'appelle",
+          "translation": "my name is",
+          "example": "Je m'appelle Ana."
         },
         {
-          "word": "avoir besoin de",
-          "translation": "to need",
-          "example": "J'ai besoin de lait."
+          "word": "Et toi ?",
+          "translation": "and you?",
+          "example": "Et toi ?"
         },
         {
-          "word": "le magasin",
-          "translation": "the shop/store",
-          "example": "Le magasin ferme à vingt heures."
+          "word": "Ami",
+          "translation": "friend",
+          "example": "C'est mon ami."
         },
         {
-          "word": "payer",
-          "translation": "to pay",
-          "example": "Comment voulez-vous payer ?"
+          "word": "Bienvenue",
+          "translation": "welcome",
+          "example": "Bienvenue !"
+        },
+        {
+          "word": "À bientôt",
+          "translation": "see you soon",
+          "example": "À bientôt."
+        },
+        {
+          "word": "Ça va ?",
+          "translation": "how are you?",
+          "example": "Ça va ?"
         }
       ],
       "grammar": {
-        "title": "Passé composé (verbes réguliers)",
-        "explanation": "Passé composé = avoir/être (conjugated) + past participle, for completed past actions: j'ai acheté, elle est allée.",
-        "example": "J'ai acheté un livre hier. Elle a payé par carte."
+        "title": "Je m'appelle",
+        "explanation": "Use Je m'appelle to say your name.",
+        "example": "Bonjour. Je m'appelle Ana."
       },
       "dialogue": [
         {
-          "speaker": "Vendeur",
-          "line": "Bonjour, je peux vous aider ?",
-          "translation": "Hello, can I help you?"
+          "speaker": "A",
+          "line": "Bonjour. Je m'appelle Ana.",
+          "translation": "Hello. My name is Ana."
         },
         {
-          "speaker": "Client",
-          "line": "Oui, j'ai besoin d'un pull. Combien ça coûte ?",
-          "translation": "Yes, I need a sweater. How much does it cost?"
+          "speaker": "B",
+          "line": "Bonjour Ana. Je suis Sam.",
+          "translation": "Hi Ana. I am Sam."
         },
         {
-          "speaker": "Vendeur",
-          "line": "Ça coûte trente euros.",
-          "translation": "It costs thirty euros."
+          "speaker": "A",
+          "line": "Ça va ?",
+          "translation": "How are you?"
         },
         {
-          "speaker": "Client",
-          "line": "D'accord, je le prends. Je peux payer par carte ?",
-          "translation": "OK, I'll take it. Can I pay by card?"
+          "speaker": "B",
+          "line": "Ça va, merci. Et toi ?",
+          "translation": "Good, thanks. And you?"
         }
       ],
-      "cultureNote": "DELF A2 includes short transactional dialogues (shops, restaurants, post office) testing practical everyday French. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Greet someone, say your name, and ask a simple question.",
       "quiz": [
         {
-          "question": "'acheter' → ?",
+          "question": "'Bonsoir' → ?",
           "options": [
-            "to buy",
-            "the price",
-            "cheap / expensive",
-            "to need"
+            "good evening",
+            "goodbye",
+            "my name is",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "'acheter' = to buy."
+          "explanation": "'Bonsoir' = good evening."
         },
         {
-          "question": "'le prix' → ?",
+          "question": "'Au revoir' → ?",
           "options": [
-            "to buy",
-            "cheap / expensive",
-            "to need",
-            "the price"
-          ],
-          "answerIndex": 3,
-          "explanation": "'le prix' = the price."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Passé composé (verbes réguliers)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "goodbye",
+            "good evening",
+            "my name is",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "Passé composé = avoir/être (conjugated) + past participle, for completed past actions: j'ai acheté, elle est allée."
+          "explanation": "'Au revoir' = goodbye."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Je m'appelle' → ?",
           "options": [
-            "J'ai acheté un livre hier. Elle a payé par carte.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "my name is",
+            "good evening",
+            "goodbye",
+            "and you?"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Je m'appelle' = my name is."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Et toi ?' → ?",
           "options": [
-            "Bonjour, je peux vous aider ?",
-            "D'accord, je le prends. Je peux payer par carte ?",
-            "acheter",
-            "..."
+            "and you?",
+            "good evening",
+            "goodbye",
+            "my name is"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A2 task: choose the everyday description skill.",
-          "options": [
-            "Describe a past weekend simply",
-            "Write a dissertation abstract",
-            "Chair a board meeting",
-            "Analyse poetry metre"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A2 exam expectations."
+          "explanation": "'Et toi ?' = and you?."
         }
       ],
       "speakingInterview": [
@@ -3755,135 +3719,123 @@
     },
     {
       "week": 4,
-      "level": "A2 · DELF A2",
-      "title": "Directions et passé (Directions & Past Tense)",
-      "focus": "Alliance Française A2 module",
+      "level": "A1 · Food and drink",
+      "title": "Nourriture et boissons",
+      "focus": "Ask for food and drink with please and thank you.",
       "vocabulary": [
         {
-          "word": "à gauche / à droite",
-          "translation": "left / right",
-          "example": "Tournez à gauche."
+          "word": "Café",
+          "translation": "coffee",
+          "example": "Un café, s'il vous plaît."
         },
         {
-          "word": "tout droit",
-          "translation": "straight ahead",
-          "example": "Allez tout droit."
+          "word": "Thé",
+          "translation": "tea",
+          "example": "Un thé, s'il vous plaît."
         },
         {
-          "word": "la rue",
-          "translation": "the street",
-          "example": "J'habite dans cette rue."
+          "word": "Pain",
+          "translation": "bread",
+          "example": "Du pain, s'il vous plaît."
         },
         {
-          "word": "hier",
-          "translation": "yesterday",
-          "example": "Hier, j'étais à la maison."
+          "word": "Lait",
+          "translation": "milk",
+          "example": "Du lait, s'il vous plaît."
         },
         {
-          "word": "rendre visite à",
-          "translation": "to visit (someone)",
-          "example": "J'ai rendu visite à ma grand-mère."
+          "word": "Pomme",
+          "translation": "apple",
+          "example": "Une pomme, s'il vous plaît."
         },
         {
-          "word": "le voyage",
-          "translation": "the trip/journey",
-          "example": "Le voyage était magnifique."
+          "word": "L'addition",
+          "translation": "the bill",
+          "example": "L'addition, s'il vous plaît."
+        },
+        {
+          "word": "Faim",
+          "translation": "hunger",
+          "example": "J'ai faim."
+        },
+        {
+          "word": "Soif",
+          "translation": "thirst",
+          "example": "J'ai soif."
         }
       ],
       "grammar": {
-        "title": "Passé composé (verbes avec être) et imparfait",
-        "explanation": "Movement/state-change verbs use être in passé composé (je suis allé). The imparfait describes ongoing/habitual past states.",
-        "example": "Je suis allé à Lyon. Quand j'étais enfant, j'habitais à Lahore."
+        "title": "Je voudrais",
+        "explanation": "Use Je voudrais to ask for food politely.",
+        "example": "Un café, s'il vous plaît."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Qu'est-ce que tu as fait hier ?",
-          "translation": "What did you do yesterday?"
+          "line": "Un café, s'il vous plaît.",
+          "translation": "A coffee, please."
         },
         {
           "speaker": "B",
-          "line": "J'ai rendu visite à ma grand-mère et on a cuisiné ensemble.",
-          "translation": "I visited my grandma and we cooked together."
+          "line": "Avec du lait ?",
+          "translation": "With milk?"
         },
         {
           "speaker": "A",
-          "line": "Comment es-tu arrivé là-bas ?",
-          "translation": "How did you get there?"
+          "line": "Oui, merci.",
+          "translation": "Yes, please."
         },
         {
           "speaker": "B",
-          "line": "Je suis allé en train.",
-          "translation": "I went by train."
+          "line": "Voilà.",
+          "translation": "Here you are."
         }
       ],
-      "cultureNote": "Choosing between passé composé (single event) and imparfait (background/habitual) is a classic A2-B1 challenge in French. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Ask for food and drink with please and thank you.",
       "quiz": [
         {
-          "question": "'à gauche / à droite' → ?",
+          "question": "'Café' → ?",
           "options": [
-            "left / right",
-            "straight ahead",
-            "the street",
-            "yesterday"
+            "coffee",
+            "tea",
+            "bread",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "'à gauche / à droite' = left / right."
+          "explanation": "'Café' = coffee."
         },
         {
-          "question": "'tout droit' → ?",
+          "question": "'Thé' → ?",
           "options": [
-            "left / right",
-            "the street",
-            "yesterday",
-            "straight ahead"
-          ],
-          "answerIndex": 3,
-          "explanation": "'tout droit' = straight ahead."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Passé composé (verbes avec être) et imparfait",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "tea",
+            "coffee",
+            "bread",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "Movement/state-change verbs use être in passé composé (je suis allé). The imparfait describes ongoing/habitual past states."
+          "explanation": "'Thé' = tea."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Pain' → ?",
           "options": [
-            "Je suis allé à Lyon. Quand j'étais enfant, j'habitais à Lahore.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "bread",
+            "coffee",
+            "tea",
+            "milk"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Pain' = bread."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Lait' → ?",
           "options": [
-            "Qu'est-ce que tu as fait hier ?",
-            "Je suis allé en train.",
-            "à gauche / à droite",
-            "..."
+            "milk",
+            "coffee",
+            "tea",
+            "bread"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "A2 task: choose the everyday description skill.",
-          "options": [
-            "Describe a past weekend simply",
-            "Write a dissertation abstract",
-            "Chair a board meeting",
-            "Analyse poetry metre"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to A2 exam expectations."
+          "explanation": "'Lait' = milk."
         }
       ],
       "speakingInterview": [
@@ -5004,125 +4956,123 @@
     },
     {
       "week": 5,
-      "level": "B1 · DELF B1",
-      "title": "Exprimer une opinion (Expressing Opinions)",
-      "focus": "Alliance Française / DELF B1 module",
+      "level": "A1 · Family and people",
+      "title": "Famille et personnes",
+      "focus": "Name family members and say who someone is.",
       "vocabulary": [
         {
-          "word": "à mon avis",
-          "translation": "in my opinion",
-          "example": "À mon avis, c'est important."
+          "word": "Mère",
+          "translation": "mother",
+          "example": "Voici ma mère."
         },
         {
-          "word": "l'avantage / l'inconvénient",
-          "translation": "advantage / disadvantage",
-          "example": "Cela a beaucoup d'avantages."
+          "word": "Père",
+          "translation": "father",
+          "example": "Voici mon père."
         },
         {
-          "word": "décider",
-          "translation": "to decide",
-          "example": "Je dois décider."
+          "word": "Sœur",
+          "translation": "sister",
+          "example": "Ma sœur est ici."
         },
         {
-          "word": "l'environnement",
-          "translation": "the environment",
-          "example": "Nous devons protéger l'environnement."
+          "word": "Frère",
+          "translation": "brother",
+          "example": "Mon frère est ici."
         },
         {
-          "word": "douter",
-          "translation": "to doubt",
-          "example": "J'en doute."
+          "word": "Enfant",
+          "translation": "child",
+          "example": "L'enfant est content."
         },
         {
-          "word": "convaincre",
-          "translation": "to convince",
-          "example": "Il m'a convaincu."
+          "word": "Famille",
+          "translation": "family",
+          "example": "Ma famille est petite."
+        },
+        {
+          "word": "Femme",
+          "translation": "woman",
+          "example": "La femme est ma tante."
+        },
+        {
+          "word": "Homme",
+          "translation": "man",
+          "example": "L'homme est mon oncle."
         }
       ],
       "grammar": {
-        "title": "Subjonctif après les expressions de doute/opinion",
-        "explanation": "The subjunctive follows expressions of doubt or necessity: je doute que + subjonctif; je pense que + indicatif (certainty).",
-        "example": "Je doute que ce soit facile. Je pense que le télétravail est pratique."
+        "title": "Voici",
+        "explanation": "Use Voici to introduce a person.",
+        "example": "Voici ma mère."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Que penses-tu du télétravail ?",
-          "translation": "What do you think about remote work?"
+          "line": "Voici ma mère.",
+          "translation": "This is my mother."
         },
         {
           "speaker": "B",
-          "line": "À mon avis c'est pratique, même si je doute que ça marche pour tous les métiers.",
-          "translation": "In my opinion it's practical, although I doubt it works for every job."
+          "line": "Bonjour. Bienvenue.",
+          "translation": "Hello. Welcome."
+        },
+        {
+          "speaker": "A",
+          "line": "Et voici mon frère.",
+          "translation": "And this is my brother."
+        },
+        {
+          "speaker": "B",
+          "line": "Enchanté.",
+          "translation": "Nice to meet you."
         }
       ],
-      "cultureNote": "DELF B1 is often required for French residency/citizenship applications - a practical milestone for many learners. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Name family members and say who someone is.",
       "quiz": [
         {
-          "question": "'à mon avis' → ?",
+          "question": "'Mère' → ?",
           "options": [
-            "in my opinion",
-            "advantage / disadvantage",
-            "to decide",
-            "the environment"
+            "mother",
+            "father",
+            "sister",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "'à mon avis' = in my opinion."
+          "explanation": "'Mère' = mother."
         },
         {
-          "question": "'l'avantage / l'inconvénient' → ?",
+          "question": "'Père' → ?",
           "options": [
-            "in my opinion",
-            "to decide",
-            "the environment",
-            "advantage / disadvantage"
-          ],
-          "answerIndex": 3,
-          "explanation": "'l'avantage / l'inconvénient' = advantage / disadvantage."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Subjonctif après les expressions de doute/opinion",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "father",
+            "mother",
+            "sister",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "The subjunctive follows expressions of doubt or necessity: je doute que + subjonctif; je pense que + indicatif (certainty)."
+          "explanation": "'Père' = father."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Sœur' → ?",
           "options": [
-            "Je doute que ce soit facile. Je pense que le télétravail est pratique.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "sister",
+            "mother",
+            "father",
+            "brother"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Sœur' = sister."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Frère' → ?",
           "options": [
-            "Que penses-tu du télétravail ?",
-            "À mon avis c'est pratique, même si je doute que ça marche pour tous les métiers.",
-            "à mon avis",
-            "..."
+            "brother",
+            "mother",
+            "father",
+            "sister"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B1 task: best answer style?",
-          "options": [
-            "Give reasons and examples",
-            "One-word replies",
-            "Ignore the question",
-            "Read a dictionary aloud"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B1 exam expectations."
+          "explanation": "'Frère' = brother."
         }
       ],
       "speakingInterview": [
@@ -6243,125 +6193,123 @@
     },
     {
       "week": 6,
-      "level": "B1 · DELF B1",
-      "title": "Projets futurs et conditionnel (Future Plans & Conditional)",
-      "focus": "Alliance Française B1 module",
+      "level": "A2 · Daily routine",
+      "title": "Routine quotidienne",
+      "focus": "Say what you do in a normal day and at what time.",
       "vocabulary": [
         {
-          "word": "prévoir",
-          "translation": "to plan",
-          "example": "Je prévois d'étudier à l'étranger."
+          "word": "Je me lève",
+          "translation": "I get up",
+          "example": "Je me lève à sept heures."
         },
         {
-          "word": "le but",
-          "translation": "the goal",
-          "example": "Mon but est de parler couramment."
+          "word": "Petit déjeuner",
+          "translation": "breakfast",
+          "example": "Je prends le petit déjeuner."
         },
         {
-          "word": "atteindre",
-          "translation": "to achieve/reach",
-          "example": "Je veux atteindre mon but."
+          "word": "Je travaille",
+          "translation": "I work",
+          "example": "Je travaille le matin."
         },
         {
-          "word": "si",
-          "translation": "if (conditional)",
-          "example": "S'il pleut, on reste à la maison."
+          "word": "Je déjeune",
+          "translation": "I have lunch",
+          "example": "Je déjeune à midi."
         },
         {
-          "word": "j'aimerais",
-          "translation": "I would like (conditional)",
-          "example": "J'aimerais voyager davantage."
+          "word": "J'étudie",
+          "translation": "I study",
+          "example": "J'étudie le soir."
         },
         {
-          "word": "la possibilité",
-          "translation": "the possibility",
-          "example": "Il y a beaucoup de possibilités."
+          "word": "Le soir",
+          "translation": "in the evening",
+          "example": "Le soir, je me repose."
+        },
+        {
+          "word": "Aujourd'hui",
+          "translation": "today",
+          "example": "Aujourd'hui, je suis occupé."
+        },
+        {
+          "word": "Demain",
+          "translation": "tomorrow",
+          "example": "À demain."
         }
       ],
       "grammar": {
-        "title": "Conditionnel présent",
-        "explanation": "The conditional present (parlerais, ferais, serais) expresses wishes/hypotheticals: infinitive + imperfect endings.",
-        "example": "Si j'avais le temps, je voyagerais plus."
+        "title": "Présent des habitudes",
+        "explanation": "Use the present tense for daily habits.",
+        "example": "Je me lève à sept heures."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Qu'est-ce que tu ferais si tu avais du temps libre ?",
-          "translation": "What would you do if you had free time?"
+          "line": "À quelle heure tu te lèves ?",
+          "translation": "What time do you get up?"
         },
         {
           "speaker": "B",
-          "line": "J'aimerais apprendre une langue et voyager.",
-          "translation": "I would like to learn a language and travel."
+          "line": "Je me lève à sept heures.",
+          "translation": "I get up at seven."
+        },
+        {
+          "speaker": "A",
+          "line": "Et ensuite ?",
+          "translation": "And then?"
+        },
+        {
+          "speaker": "B",
+          "line": "Je prends le petit déjeuner et je travaille.",
+          "translation": "I have breakfast and I work."
         }
       ],
-      "cultureNote": "The conditional softens requests and expresses politeness - essential for natural B1-level French conversation. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Say what you do in a normal day and at what time.",
       "quiz": [
         {
-          "question": "'prévoir' → ?",
+          "question": "'Je me lève' → ?",
           "options": [
-            "to plan",
-            "the goal",
-            "to achieve/reach",
-            "if (conditional)"
+            "I get up",
+            "breakfast",
+            "I work",
+            "I have lunch"
           ],
           "answerIndex": 0,
-          "explanation": "'prévoir' = to plan."
+          "explanation": "'Je me lève' = I get up."
         },
         {
-          "question": "'le but' → ?",
+          "question": "'Petit déjeuner' → ?",
           "options": [
-            "to plan",
-            "to achieve/reach",
-            "if (conditional)",
-            "the goal"
-          ],
-          "answerIndex": 3,
-          "explanation": "'le but' = the goal."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Conditionnel présent",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "breakfast",
+            "I get up",
+            "I work",
+            "I have lunch"
           ],
           "answerIndex": 0,
-          "explanation": "The conditional present (parlerais, ferais, serais) expresses wishes/hypotheticals: infinitive + imperfect endings."
+          "explanation": "'Petit déjeuner' = breakfast."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Je travaille' → ?",
           "options": [
-            "Si j'avais le temps, je voyagerais plus.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "I work",
+            "I get up",
+            "breakfast",
+            "I have lunch"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Je travaille' = I work."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Je déjeune' → ?",
           "options": [
-            "Qu'est-ce que tu ferais si tu avais du temps libre ?",
-            "J'aimerais apprendre une langue et voyager.",
-            "prévoir",
-            "..."
+            "I have lunch",
+            "I get up",
+            "breakfast",
+            "I work"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B1 task: best answer style?",
-          "options": [
-            "Give reasons and examples",
-            "One-word replies",
-            "Ignore the question",
-            "Read a dictionary aloud"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B1 exam expectations."
+          "explanation": "'Je déjeune' = I have lunch."
         }
       ],
       "speakingInterview": [
@@ -7482,125 +7430,123 @@
     },
     {
       "week": 7,
-      "level": "B2 · DELF B2",
-      "title": "Débats et argumentation (Debates & Argumentation)",
-      "focus": "Alliance Française / DALF B2 module",
+      "level": "A2 · Places in town",
+      "title": "Lieux en ville",
+      "focus": "Ask where a place is and say where you are going.",
       "vocabulary": [
         {
-          "word": "l'affirmation",
-          "translation": "the claim/assertion",
-          "example": "Son affirmation est fausse."
+          "word": "Gare",
+          "translation": "station",
+          "example": "La gare est près."
         },
         {
-          "word": "contredire",
-          "translation": "to contradict",
-          "example": "Je te contredis."
+          "word": "Magasin",
+          "translation": "shop",
+          "example": "Le magasin est ouvert."
         },
         {
-          "word": "d'une part...d'autre part",
-          "translation": "on one hand...on the other",
-          "example": "D'une part c'est cher, d'autre part c'est utile."
+          "word": "Rue",
+          "translation": "street",
+          "example": "Cette rue est calme."
         },
         {
-          "word": "l'impact",
-          "translation": "the impact",
-          "example": "Cela a un grand impact."
+          "word": "Gauche",
+          "translation": "left",
+          "example": "Tournez à gauche."
         },
         {
-          "word": "tenir compte de",
-          "translation": "to take into account",
-          "example": "Il faut tenir compte de tous les facteurs."
+          "word": "Droite",
+          "translation": "right",
+          "example": "Tournez à droite."
         },
         {
-          "word": "la conséquence",
-          "translation": "the consequence",
-          "example": "Cela a de graves conséquences."
+          "word": "Près",
+          "translation": "near",
+          "example": "Le café est près."
+        },
+        {
+          "word": "Loin",
+          "translation": "far",
+          "example": "Le parc est loin."
+        },
+        {
+          "word": "Ici",
+          "translation": "here",
+          "example": "Je suis ici."
         }
       ],
       "grammar": {
-        "title": "La voix passive",
-        "explanation": "Passive voice: être + past participle, common in formal writing to emphasize the action over the doer.",
-        "example": "Le rapport sera publié demain. La loi a été adoptée l'année dernière."
+        "title": "Où est",
+        "explanation": "Use Où est to ask for a place.",
+        "example": "Où est la gare ?"
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Le télétravail devrait-il être réglementé par la loi ?",
-          "translation": "Should remote work be regulated by law?"
+          "line": "Où est la gare ?",
+          "translation": "Where is the station?"
         },
         {
           "speaker": "B",
-          "line": "D'une part cela protège les employés, d'autre part cela limite la flexibilité.",
-          "translation": "On one hand it protects employees, on the other it limits flexibility."
+          "line": "Allez tout droit, puis à gauche.",
+          "translation": "Go straight, then left."
+        },
+        {
+          "speaker": "A",
+          "line": "C'est loin ?",
+          "translation": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "line": "Non, c'est près.",
+          "translation": "No, it is near."
         }
       ],
-      "cultureNote": "DALF B2 requires structured argumentative essays and debate-style speaking tasks with formal connectors. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Ask where a place is and say where you are going.",
       "quiz": [
         {
-          "question": "'l'affirmation' → ?",
+          "question": "'Gare' → ?",
           "options": [
-            "the claim/assertion",
-            "to contradict",
-            "on one hand...on the other",
-            "the impact"
+            "station",
+            "shop",
+            "street",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "'l'affirmation' = the claim/assertion."
+          "explanation": "'Gare' = station."
         },
         {
-          "question": "'contredire' → ?",
+          "question": "'Magasin' → ?",
           "options": [
-            "the claim/assertion",
-            "on one hand...on the other",
-            "the impact",
-            "to contradict"
-          ],
-          "answerIndex": 3,
-          "explanation": "'contredire' = to contradict."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "La voix passive",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "shop",
+            "station",
+            "street",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "Passive voice: être + past participle, common in formal writing to emphasize the action over the doer."
+          "explanation": "'Magasin' = shop."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Rue' → ?",
           "options": [
-            "Le rapport sera publié demain. La loi a été adoptée l'année dernière.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "street",
+            "station",
+            "shop",
+            "left"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Rue' = street."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Gauche' → ?",
           "options": [
-            "Le télétravail devrait-il être réglementé par la loi ?",
-            "D'une part cela protège les employés, d'autre part cela limite la flexibilité.",
-            "l'affirmation",
-            "..."
+            "left",
+            "station",
+            "shop",
+            "street"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B2 task: strongest response?",
-          "options": [
-            "Compare advantages and disadvantages",
-            "Say only hello",
-            "Refuse to answer",
-            "Repeat one noun"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B2 exam expectations."
+          "explanation": "'Gauche' = left."
         }
       ],
       "speakingInterview": [
@@ -8721,125 +8667,123 @@
     },
     {
       "week": 8,
-      "level": "B2 · DELF B2",
-      "title": "Travail et carrière (Work & Career)",
-      "focus": "Alliance Française / DALF B2 module",
+      "level": "B1 · Plans and the past",
+      "title": "Projets et passé",
+      "focus": "Talk about a simple plan and something that already happened.",
       "vocabulary": [
         {
-          "word": "la candidature",
-          "translation": "job application",
-          "example": "J'ai envoyé ma candidature."
+          "word": "Hier",
+          "translation": "yesterday",
+          "example": "Hier, je suis resté à la maison."
         },
         {
-          "word": "la qualification",
-          "translation": "qualification",
-          "example": "Il a de bonnes qualifications."
+          "word": "La semaine dernière",
+          "translation": "last week",
+          "example": "La semaine dernière, j'ai voyagé."
         },
         {
-          "word": "négocier",
-          "translation": "to negotiate",
-          "example": "Nous devons négocier le salaire."
+          "word": "Projet",
+          "translation": "plan",
+          "example": "Mon projet est simple."
         },
         {
-          "word": "le défi",
-          "translation": "the challenge",
-          "example": "C'est un grand défi."
+          "word": "Rendre visite",
+          "translation": "to visit",
+          "example": "Je vais rendre visite à ma tante."
         },
         {
-          "word": "être responsable de",
-          "translation": "to be responsible for",
-          "example": "Je suis responsable du projet."
+          "word": "Parce que",
+          "translation": "because",
+          "example": "Je suis resté parce que j'étais fatigué."
         },
         {
-          "word": "la promotion",
-          "translation": "the promotion",
-          "example": "Elle a eu une promotion."
+          "word": "Week-end",
+          "translation": "weekend",
+          "example": "Le week-end, je me repose."
+        },
+        {
+          "word": "Déjà",
+          "translation": "already",
+          "example": "J'ai déjà mangé."
+        },
+        {
+          "word": "Plus tard",
+          "translation": "later",
+          "example": "Je t'appelle plus tard."
         }
       ],
       "grammar": {
-        "title": "Propositions relatives (qui, que, dont)",
-        "explanation": "Relative pronouns (qui = subject, que = object, dont = 'of which/whom') add detail about a noun without repeating it.",
-        "example": "C'est l'entreprise qui m'a offert le poste."
+        "title": "Aller + infinitif et passé composé",
+        "explanation": "Use aller for a plan and the passé composé for yesterday.",
+        "example": "Hier, j'ai vu un ami. Demain, je vais me reposer."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Parle-moi de ton nouveau poste.",
-          "translation": "Tell me about your new position."
+          "line": "Qu'est-ce que tu as fait hier ?",
+          "translation": "What did you do yesterday?"
         },
         {
           "speaker": "B",
-          "line": "C'est un poste qui apporte beaucoup de responsabilités, mais aussi des défis intéressants.",
-          "translation": "It's a position that brings a lot of responsibility but also interesting challenges."
+          "line": "J'ai vu un ami.",
+          "translation": "I saw a friend."
+        },
+        {
+          "speaker": "A",
+          "line": "Et demain ?",
+          "translation": "And tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "line": "Demain, je vais me reposer.",
+          "translation": "Tomorrow I am going to rest."
         }
       ],
-      "cultureNote": "French CVs (CV) and cover letters (lettre de motivation) follow formal conventions distinct from many English-speaking countries. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Talk about a simple plan and something that already happened.",
       "quiz": [
         {
-          "question": "'la candidature' → ?",
+          "question": "'Hier' → ?",
           "options": [
-            "job application",
-            "qualification",
-            "to negotiate",
-            "the challenge"
+            "yesterday",
+            "last week",
+            "plan",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "'la candidature' = job application."
+          "explanation": "'Hier' = yesterday."
         },
         {
-          "question": "'la qualification' → ?",
+          "question": "'La semaine dernière' → ?",
           "options": [
-            "job application",
-            "to negotiate",
-            "the challenge",
-            "qualification"
-          ],
-          "answerIndex": 3,
-          "explanation": "'la qualification' = qualification."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Propositions relatives (qui, que, dont)",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "last week",
+            "yesterday",
+            "plan",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "Relative pronouns (qui = subject, que = object, dont = 'of which/whom') add detail about a noun without repeating it."
+          "explanation": "'La semaine dernière' = last week."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Projet' → ?",
           "options": [
-            "C'est l'entreprise qui m'a offert le poste.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "plan",
+            "yesterday",
+            "last week",
+            "to visit"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Projet' = plan."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Rendre visite' → ?",
           "options": [
-            "Parle-moi de ton nouveau poste.",
-            "C'est un poste qui apporte beaucoup de responsabilités, mais aussi des défis intéressants.",
-            "la candidature",
-            "..."
+            "to visit",
+            "yesterday",
+            "last week",
+            "plan"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "B2 task: strongest response?",
-          "options": [
-            "Compare advantages and disadvantages",
-            "Say only hello",
-            "Refuse to answer",
-            "Repeat one noun"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to B2 exam expectations."
+          "explanation": "'Rendre visite' = to visit."
         }
       ],
       "speakingInterview": [
@@ -9960,125 +9904,123 @@
     },
     {
       "week": 9,
-      "level": "C1 · DALF C1",
-      "title": "Sujets abstraits et style (Abstract Topics & Style)",
-      "focus": "Alliance Française / DALF C1 module",
+      "level": "B2 · Opinions and reasons",
+      "title": "Opinions et raisons",
+      "focus": "Give a simple opinion and a reason in a short conversation.",
       "vocabulary": [
         {
-          "word": "la nuance",
-          "translation": "the nuance",
-          "example": "Il comprend les nuances fines."
+          "word": "Opinion",
+          "translation": "opinion",
+          "example": "À mon avis, c'est utile."
         },
         {
-          "word": "controversé",
-          "translation": "controversial",
-          "example": "C'est un sujet controversé."
+          "word": "D'accord",
+          "translation": "agree",
+          "example": "Je suis d'accord."
         },
         {
-          "word": "le paradoxe",
-          "translation": "the paradox",
-          "example": "Cela ressemble à un paradoxe."
+          "word": "Pas d'accord",
+          "translation": "disagree",
+          "example": "Je ne suis pas tout à fait d'accord."
         },
         {
-          "word": "nuancé",
-          "translation": "nuanced",
-          "example": "Elle argumente de façon très nuancée."
+          "word": "Raison",
+          "translation": "reason",
+          "example": "La raison est simple."
         },
         {
-          "word": "néanmoins",
-          "translation": "nevertheless",
-          "example": "C'était difficile ; néanmoins, nous avons réussi."
+          "word": "Cependant",
+          "translation": "however",
+          "example": "Elle est petite ; cependant, elle est vivante."
         },
         {
-          "word": "la portée",
-          "translation": "the significance/scope",
-          "example": "On sous-estime la portée de cette décision."
+          "word": "Je préfère",
+          "translation": "I prefer",
+          "example": "Je préfère le matin."
+        },
+        {
+          "word": "Utile",
+          "translation": "useful",
+          "example": "Cette phrase est utile."
+        },
+        {
+          "word": "Bien que",
+          "translation": "although",
+          "example": "Bien qu'il fasse froid, je marche."
         }
       ],
       "grammar": {
-        "title": "Style nominal et registre soutenu",
-        "explanation": "Advanced/academic French often nominalizes verbs (la prise en compte, l'analyse) for a formal, written register.",
-        "example": "La prise en compte de cette question exige une analyse nuancée."
+        "title": "Je pense que parce que",
+        "explanation": "Use Je pense que for an opinion and parce que for a reason.",
+        "example": "Je pense que cette ville est agréable parce qu'elle est calme."
       },
       "dialogue": [
         {
           "speaker": "A",
-          "line": "Comment évaluez-vous la portée à long terme de cette politique ?",
-          "translation": "How do you assess the long-term significance of this policy?"
+          "line": "Que penses-tu de cette ville ?",
+          "translation": "What do you think of this city?"
         },
         {
           "speaker": "B",
-          "line": "C'est un sujet controversé ; néanmoins, on peut dire qu'une vision nuancée est nécessaire.",
-          "translation": "It's a controversial topic; nevertheless a nuanced view is needed."
+          "line": "Je pense qu'elle est agréable parce qu'elle est calme.",
+          "translation": "I think it is pleasant because it is quiet."
+        },
+        {
+          "speaker": "A",
+          "line": "Je suis d'accord, bien que le centre soit animé.",
+          "translation": "I agree, although the centre is busy."
+        },
+        {
+          "speaker": "B",
+          "line": "Oui. Cependant, je préfère le matin.",
+          "translation": "Yes. However, I prefer the morning."
         }
       ],
-      "cultureNote": "DALF C1 expects academic register, nominal style, and precise argumentation - the level used for university admission in France. Terminez la semaine par un entretien oral de préparation à votre niveau.",
+      "cultureNote": "Give a simple opinion and a reason in a short conversation.",
       "quiz": [
         {
-          "question": "'la nuance' → ?",
+          "question": "'Opinion' → ?",
           "options": [
-            "the nuance",
-            "controversial",
-            "the paradox",
-            "nuanced"
+            "opinion",
+            "agree",
+            "disagree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "'la nuance' = the nuance."
+          "explanation": "'Opinion' = opinion."
         },
         {
-          "question": "'controversé' → ?",
+          "question": "'D'accord' → ?",
           "options": [
-            "the nuance",
-            "the paradox",
-            "nuanced",
-            "controversial"
-          ],
-          "answerIndex": 3,
-          "explanation": "'controversé' = controversial."
-        },
-        {
-          "question": "This week's grammar focus is best described as:",
-          "options": [
-            "Style nominal et registre soutenu",
-            "Past perfect only",
-            "Conditional type 3 only",
-            "Passive voice only"
+            "agree",
+            "opinion",
+            "disagree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "Advanced/academic French often nominalizes verbs (la prise en compte, l'analyse) for a formal, written register."
+          "explanation": "'D'accord' = agree."
         },
         {
-          "question": "Which example matches this week's grammar?",
+          "question": "'Pas d'accord' → ?",
           "options": [
-            "La prise en compte de cette question exige une analyse nuancée.",
-            "This sentence is unrelated to the week.",
-            "Incorrect word order for this level.",
-            "Wrong tense for the topic."
+            "disagree",
+            "opinion",
+            "agree",
+            "reason"
           ],
           "answerIndex": 0,
-          "explanation": "It demonstrates the week grammar point."
+          "explanation": "'Pas d'accord' = disagree."
         },
         {
-          "question": "In the dialogue, what is said first?",
+          "question": "'Raison' → ?",
           "options": [
-            "Comment évaluez-vous la portée à long terme de cette politique ?",
-            "C'est un sujet controversé ; néanmoins, on peut dire qu'une vision nuancée est nécessaire.",
-            "la nuance",
-            "..."
+            "reason",
+            "opinion",
+            "agree",
+            "disagree"
           ],
           "answerIndex": 0,
-          "explanation": "Listen/read the opening line carefully."
-        },
-        {
-          "question": "C1 task: choose the advanced skill.",
-          "options": [
-            "Develop a nuanced argument",
-            "Only introduce your name",
-            "Point at pictures silently",
-            "Use only present simple forever"
-          ],
-          "answerIndex": 0,
-          "explanation": "Aligned to C1 exam expectations."
+          "explanation": "'Raison' = reason."
         }
       ],
       "speakingInterview": [

@@ -184,15 +184,23 @@ struct LessonSessionView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 18)
 
+            if isAlphabetStage {
+                Text(alphabetPromptLanguage(item))
+                    .font(.caption.bold())
+                    .foregroundStyle(GameTheme.muted)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 16)
+            }
+
             promptHeader(item)
                 .padding(.horizontal, 20)
-                .padding(.top, 18)
+                .padding(.top, isAlphabetStage ? 8 : 18)
 
             dropBoxes
                 .padding(.horizontal, 20)
                 .padding(.top, 22)
 
-            Text(profile.text(.placeWordHint))
+            Text(placeHint)
                 .font(.caption)
                 .foregroundStyle(GameTheme.muted)
                 .frame(maxWidth: .infinity)
@@ -200,6 +208,14 @@ struct LessonSessionView: View {
                 .padding(.top, 10)
 
             Spacer(minLength: 12)
+
+            if isAlphabetStage {
+                Text(alphabetChoiceLanguage(item))
+                    .font(.caption.bold())
+                    .foregroundStyle(GameTheme.muted)
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 8)
+            }
 
             tileBank
                 .padding(.horizontal, 20)
@@ -236,7 +252,7 @@ struct LessonSessionView: View {
             .buttonStyle(.plain)
 
             Text(bubbleText(item))
-                .font(.largeTitle.bold())
+                .font(isAlphabetStage ? GameTheme.display(44) : .largeTitle.bold())
                 .foregroundStyle(.white)
                 .minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -330,7 +346,7 @@ struct LessonSessionView: View {
 
     private func puzzleChip(_ text: String, placeholder: Bool) -> some View {
         Text(text)
-            .font(.body.weight(.semibold))
+            .font(isAlphabetStage ? .title3.weight(.semibold) : .body.weight(.semibold))
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
             .opacity(placeholder ? 0 : 1)
@@ -348,7 +364,7 @@ struct LessonSessionView: View {
 
     private func matchBoard(_ item: DrillItem) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(profile.text(.matchWords))
+            Text(isAlphabetStage ? "Match the letters" : profile.text(.matchWords))
                 .font(.title2.bold())
                 .foregroundStyle(.white)
             Text(profile.text(.drawLinesHint))
@@ -357,8 +373,8 @@ struct LessonSessionView: View {
             MatchLinesBoard(
                 pairs: item.pairs,
                 rightItems: $matchRights,
-                courseName: course.name,
-                englishLabel: profile.text(.englishLabel),
+                courseName: isAlphabetStage ? learningLanguageName : course.name,
+                englishLabel: isAlphabetStage ? nativeLanguageName : profile.text(.englishLabel),
                 checked: checked,
                 connections: $connections
             )
@@ -774,7 +790,55 @@ struct LessonSessionView: View {
         }
     }
 
+    private var isAlphabetStage: Bool {
+        CourseStartCatalog.band(unitIndex: node.unitIndex, ageBand: profile.ageBand) == .alphabet
+    }
+
+    private var nativeLanguageName: String {
+        RegionalLanguage.matching(code: profile.uiLanguageCode).name
+    }
+
+    private var learningLanguageName: String {
+        RegionalLanguage.matching(code: CourseStartCatalog.languageCode(forCourseId: course.id)).name
+    }
+
+    private func alphabetPromptLanguage(_ item: DrillItem) -> String {
+        item.hint == "native-letter" ? nativeLanguageName : learningLanguageName
+    }
+
+    private func alphabetChoiceLanguage(_ item: DrillItem) -> String {
+        switch item.hint {
+        case "native-letter", "learning-only":
+            return learningLanguageName
+        default:
+            return nativeLanguageName
+        }
+    }
+
+    private var placeHint: String {
+        isAlphabetStage
+            ? "Tap a letter to place it. Tap a filled box to remove it."
+            : profile.text(.placeWordHint)
+    }
+
     private func puzzleTitle(_ item: DrillItem) -> String {
+        if isAlphabetStage {
+            switch item.hint {
+            case "native-letter":
+                return "Choose the \(learningLanguageName) letter"
+            case "learning-letter":
+                return "Choose the \(nativeLanguageName) letter"
+            case "learning-only":
+                return "Choose the \(learningLanguageName) letter"
+            default:
+                break
+            }
+            switch item.kind {
+            case .listenSelect, .selectMeaning: return "Choose the matching letter"
+            case .matchPairs: return "Match the letters"
+            default: break
+            }
+        }
         switch item.kind {
         case .selectMeaning, .listenSelect:
             return profile.text(.whatDoesThisMean)
@@ -790,6 +854,7 @@ struct LessonSessionView: View {
     }
 
     private func bubbleText(_ item: DrillItem) -> String {
+        if isAlphabetStage { return item.prompt }
         switch item.kind {
         case .selectMeaning, .listenSelect:
             return item.speakText.isEmpty ? item.prompt : item.speakText
@@ -804,6 +869,11 @@ struct LessonSessionView: View {
 
     private func promptSpeech(_ item: DrillItem) -> (text: String, courseId: String) {
         let text = bubbleText(item)
+        if isAlphabetStage {
+            let speakId = item.hint == "native-letter" ? profile.uiLanguageCode : course.id
+            let spoken = item.speakText.isEmpty ? text : item.speakText
+            return (spoken, speakId)
+        }
         return (text, promptUsesEnglish(item) ? "ielts_english" : course.id)
     }
 
