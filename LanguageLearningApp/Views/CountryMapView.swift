@@ -111,7 +111,9 @@ struct CountryMapView: View {
         .onChange(of: walkCue) { _, _ in
             lightCompletedStops()
             settleMarker(animated: true)
-            claimReachedPrizes()
+            if !isWalking {
+                claimReachedPrizes()
+            }
         }
     }
 
@@ -423,8 +425,8 @@ struct CountryMapView: View {
             walkStep = CGFloat(end)
             isWalking = false
             UserDefaults.standard.set(end, forKey: markerKey)
-            AnswerSoundPlayer.shared.playFlag()
             pulseCurrentStage()
+            claimReachedPrizes()
         }
     }
 
@@ -494,8 +496,11 @@ struct CountryMapView: View {
             let gained = gameStore.claimPrize(prize.id, reward: prize.reward)
             if gained > 0 {
                 prizeBurst = "+\(gained) gems"
-                AnswerSoundPlayer.shared.playGoal()
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
+                let wait = AnswerSoundPlayer.shared.isPlayingMove ? 3.8 : 0
+                DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
+                    AnswerSoundPlayer.shared.playGoal()
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + wait + 1.6) {
                     if prizeBurst == "+\(gained) gems" {
                         prizeBurst = nil
                     }

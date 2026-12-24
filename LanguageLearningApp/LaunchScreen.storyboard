@@ -24,7 +24,7 @@
     </scenes>
     <resources>
         <namedColor name="LaunchBackground">
-            <color red="0.145" green="0.255" blue="0.478" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.055" green="0.200" blue="0.235" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

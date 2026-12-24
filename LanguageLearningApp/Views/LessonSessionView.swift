@@ -169,10 +169,8 @@ struct LessonSessionView: View {
                 }
                 if newValue < oldValue {
                     gemDropText = "-\(oldValue - newValue)"
-                    AnswerSoundPlayer.shared.playHeartLoss()
                 } else if newValue > oldValue {
                     gemDropText = "+\(newValue - oldValue)"
-                    AnswerSoundPlayer.shared.playHeartGain()
                 }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
                     withAnimation(.easeOut(duration: 0.2)) {
@@ -1187,6 +1185,7 @@ struct LessonSessionView: View {
         }
         slots[slot] = tileId
         unlockIfEditing()
+        AnswerSoundPlayer.shared.playSelectClick()
     }
 
     private func returnTile(from index: Int) {

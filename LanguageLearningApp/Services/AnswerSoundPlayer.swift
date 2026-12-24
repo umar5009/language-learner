@@ -7,20 +7,72 @@ final class AnswerSoundPlayer {
     static let shared = AnswerSoundPlayer()
 
     private var player: AVAudioPlayer?
+    private var correctPlayer: AVAudioPlayer?
+    private var clickPlayer: AVAudioPlayer?
+    private var movePlayer: AVAudioPlayer?
     private var generation = 0
+    private var correctGeneration = 0
 
     private init() {}
 
     func playCorrect(then: (() -> Void)? = nil) {
-        play(resource: "correct-answer", ext: "mp3", then: then)
+        correctGeneration += 1
+        let id = correctGeneration
+        player?.stop()
+        player = nil
+        correctPlayer?.stop()
+
+        guard let url = soundURL(resource: "correct-answer", ext: "mp3") else {
+            then?()
+            return
+        }
+
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [.duckOthers])
+            try session.setActive(true)
+            let next = try AVAudioPlayer(contentsOf: url)
+            next.prepareToPlay()
+            next.play()
+            correctPlayer = next
+            guard let then else { return }
+            let delay = max(next.duration, 0.2)
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                guard id == self.correctGeneration else { return }
+                then()
+            }
+        } catch {
+            correctPlayer = nil
+            then?()
+        }
+    }
+
+    func playSelectClick() {
+        clickPlayer?.stop()
+        guard let url = soundURL(resource: "select-click", ext: "wav") else { return }
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [.duckOthers])
+            try session.setActive(true)
+            let next = try AVAudioPlayer(contentsOf: url)
+            next.prepareToPlay()
+            next.play()
+            clickPlayer = next
+        } catch {
+            clickPlayer = nil
+        }
     }
 
     func playWrong() {
+        correctGeneration += 1
+        correctPlayer?.stop()
+        correctPlayer = nil
         play(resource: "wrong-answer", ext: "wav", then: nil)
     }
 
     func playStagePass() {
-        play(resource: "stage-pass", ext: "wav", then: nil)
+        play(resource: "stage-complete", ext: "mp3", then: nil)
     }
 
     func playStreak() {
@@ -28,7 +80,7 @@ final class AnswerSoundPlayer {
     }
 
     func playChestOpen() {
-        play(resource: "chest-open", ext: "wav", then: nil)
+        play(resource: "prize-box-unbox", ext: "mp3", then: nil)
     }
 
     func playHeartGain() {
@@ -44,7 +96,23 @@ final class AnswerSoundPlayer {
     }
 
     func playWalk() {
-        play(resource: "walk", ext: "wav", then: nil)
+        movePlayer?.stop()
+        guard let url = soundURL(resource: "move-to-next-location", ext: "mp3") else { return }
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [.duckOthers])
+            try session.setActive(true)
+            let next = try AVAudioPlayer(contentsOf: url)
+            next.prepareToPlay()
+            next.play()
+            movePlayer = next
+        } catch {
+            movePlayer = nil
+        }
+    }
+
+    var isPlayingMove: Bool {
+        movePlayer?.isPlaying == true
     }
 
     func playFlag() {
@@ -53,8 +121,15 @@ final class AnswerSoundPlayer {
 
     func stop() {
         generation += 1
+        correctGeneration += 1
         player?.stop()
         player = nil
+        correctPlayer?.stop()
+        correctPlayer = nil
+        clickPlayer?.stop()
+        clickPlayer = nil
+        movePlayer?.stop()
+        movePlayer = nil
     }
 
     private func play(resource: String, ext: String, then: (() -> Void)?) {

@@ -8,9 +8,11 @@ struct MatchLinesBoard: View {
     let checked: Bool
     @Binding var connections: [String: String]
 
+    @Namespace private var slide
     @State private var selectedRight: String?
     @State private var draggingRight: String?
     @State private var dragOffset: CGFloat = 0
+    @State private var dragStartIndex: Int?
     @State private var rowFrames: [Int: CGRect] = [:]
 
     var body: some View {
@@ -25,47 +27,61 @@ struct MatchLinesBoard: View {
                     .foregroundStyle(GameTheme.muted)
             }
 
-            VStack(spacing: 12) {
-                ForEach(Array(pairs.enumerated()), id: \.element.id) { index, pair in
-                    HStack(spacing: 14) {
+            HStack(alignment: .top, spacing: 14) {
+                VStack(spacing: 12) {
+                    ForEach(Array(pairs.enumerated()), id: \.element.id) { index, pair in
                         matchBox(
                             text: pair.left,
                             aligned: isAligned(index),
                             selected: false,
                             movable: false
                         )
+                    }
+                }
 
-                        if rightItems.indices.contains(index) {
-                            let right = rightItems[index]
-                            matchBox(
-                                text: right,
-                                aligned: isAligned(index),
-                                selected: selectedRight == right || draggingRight == right,
-                                movable: true
-                            )
-                            .offset(y: draggingRight == right ? dragOffset : 0)
-                            .zIndex(draggingRight == right ? 1 : 0)
-                            .gesture(reorderGesture(for: right, at: index))
-                            .onTapGesture {
-                                swapSelection(with: right)
+                VStack(spacing: 12) {
+                    ForEach(Array(rightItems.enumerated()), id: \.element) { index, right in
+                        matchBox(
+                            text: right,
+                            aligned: isAligned(index),
+                            selected: selectedRight == right || draggingRight == right,
+                            movable: true
+                        )
+                        .matchedGeometryEffect(id: right, in: slide)
+                        .background(
+                            GeometryReader { geo in
+                                Color.clear.preference(
+                                    key: MatchRowFrameKey.self,
+                                    value: [index: geo.frame(in: .named("matchBoard"))]
+                                )
+                            }
+                        )
+                        .offset(y: draggingRight == right ? dragOffset : 0)
+                        .zIndex(draggingRight == right ? 1 : 0)
+                        .transaction { transaction in
+                            if draggingRight == right {
+                                transaction.animation = nil
                             }
                         }
-                    }
-                    .background(
-                        GeometryReader { geo in
-                            Color.clear.preference(key: MatchRowFrameKey.self, value: [index: geo.frame(in: .named("matchBoard"))])
+                        .gesture(reorderGesture(for: right))
+                        .onTapGesture {
+                            swapSelection(with: right)
                         }
-                    )
+                    }
                 }
             }
             .coordinateSpace(name: "matchBoard")
             .onPreferenceChange(MatchRowFrameKey.self) { rowFrames = $0 }
-            .animation(.spring(response: 0.36, dampingFraction: 0.82), value: rightItems)
+            .animation(.spring(response: 0.38, dampingFraction: 0.84), value: rightItems)
             .animation(.easeInOut(duration: 0.2), value: selectedRight)
         }
         .onAppear { syncConnections() }
         .onChange(of: rightItems) { _, _ in
             syncConnections()
+        }
+        .onChange(of: checked) { _, _ in
+            endDrag()
+            selectedRight = nil
         }
     }
 
@@ -115,22 +131,30 @@ struct MatchLinesBoard: View {
         return rightItems[index] == pairs[index].right
     }
 
-    private func reorderGesture(for right: String, at index: Int) -> some Gesture {
+    private func reorderGesture(for right: String) -> some Gesture {
         DragGesture(minimumDistance: 8, coordinateSpace: .named("matchBoard"))
             .onChanged { value in
                 guard !checked else { return }
+                if dragStartIndex == nil {
+                    dragStartIndex = rightItems.firstIndex(of: right)
+                }
                 draggingRight = right
                 selectedRight = right
-                dragOffset = value.translation.height
-            }
-            .onEnded { value in
-                defer {
-                    draggingRight = nil
-                    dragOffset = 0
+
+                guard let current = rightItems.firstIndex(of: right) else { return }
+                let target = rowIndex(at: value.location) ?? current
+                if target != current {
+                    moveRight(from: current, to: target, playSound: true)
                 }
-                guard !checked else { return }
-                let target = rowIndex(at: value.location) ?? index
-                moveRight(from: index, to: target)
+
+                let settled = rightItems.firstIndex(of: right) ?? current
+                let start = dragStartIndex ?? settled
+                dragOffset = value.translation.height - CGFloat(settled - start) * rowPitch
+            }
+            .onEnded { _ in
+                withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) {
+                    endDrag()
+                }
             }
     }
 
@@ -139,7 +163,7 @@ struct MatchLinesBoard: View {
         if let selectedRight, selectedRight != right,
            let from = rightItems.firstIndex(of: selectedRight),
            let to = rightItems.firstIndex(of: right) {
-            moveRight(from: from, to: to)
+            moveRight(from: from, to: to, playSound: true)
             self.selectedRight = nil
         } else if selectedRight == right {
             selectedRight = nil
@@ -148,13 +172,28 @@ struct MatchLinesBoard: View {
         }
     }
 
-    private func moveRight(from: Int, to: Int) {
+    private func moveRight(from: Int, to: Int, playSound: Bool) {
         guard rightItems.indices.contains(from), rightItems.indices.contains(to), from != to else { return }
-        withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
+        withAnimation(.spring(response: 0.34, dampingFraction: 0.86)) {
             let item = rightItems.remove(at: from)
             rightItems.insert(item, at: to)
         }
-        selectedRight = nil
+        if playSound {
+            AnswerSoundPlayer.shared.playSelectClick()
+        }
+    }
+
+    private func endDrag() {
+        draggingRight = nil
+        dragOffset = 0
+        dragStartIndex = nil
+    }
+
+    private var rowPitch: CGFloat {
+        if let first = rowFrames[0], let second = rowFrames[1] {
+            return max(second.midY - first.midY, 1)
+        }
+        return 64
     }
 
     private func rowIndex(at point: CGPoint) -> Int? {

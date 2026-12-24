@@ -44,31 +44,35 @@ struct StageCelebrationView: View {
             if step == .streak {
                 StreakSparkles(active: sparkle)
             }
-            VStack(spacing: 0) {
-                topBar
-                ScrollView(showsIndicators: false) {
-                    VStack(spacing: 16) {
-                        switch step {
-                        case .stage:
-                            stageBlock
-                        case .streak:
-                            streakBlock
-                        case .chest:
-                            chestBlock
-                        case .lives:
-                            livesBlock
+            if step == .stage && !outOfHearts {
+                stageScreen
+            } else {
+                VStack(spacing: 0) {
+                    topBar
+                    ScrollView(showsIndicators: false) {
+                        VStack(spacing: 16) {
+                            switch step {
+                            case .stage:
+                                EmptyView()
+                            case .streak:
+                                streakBlock
+                            case .chest:
+                                chestBlock
+                            case .lives:
+                                livesBlock
+                            }
                         }
+                        .frame(maxWidth: 520)
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 22)
+                        .padding(.top, 8)
+                        .padding(.bottom, 28)
                     }
-                    .frame(maxWidth: 520)
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, 22)
-                    .padding(.top, 8)
-                    .padding(.bottom, 28)
+                    actionButtons
+                        .frame(maxWidth: 520)
+                        .padding(.horizontal, 22)
+                        .padding(.bottom, 18)
                 }
-                actionButtons
-                    .frame(maxWidth: 520)
-                    .padding(.horizontal, 22)
-                    .padding(.bottom, 18)
             }
         }
         .onAppear {
@@ -133,9 +137,9 @@ struct StageCelebrationView: View {
             } else if step == .stage && !outOfHearts {
                 LinearGradient(
                     colors: [
-                        Color(red: 0.99, green: 0.80, blue: 0.30),
-                        Color(red: 0.42, green: 0.82, blue: 0.70),
-                        Color(red: 0.10, green: 0.46, blue: 0.52)
+                        Color(red: 0.98, green: 0.78, blue: 0.28),
+                        Color(red: 0.55, green: 0.86, blue: 0.62),
+                        Color(red: 0.10, green: 0.62, blue: 0.68)
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -198,50 +202,165 @@ struct StageCelebrationView: View {
         "I finished a LinguaPath stage with \(scoreText) and a \(streak)-day streak."
     }
 
-    private var stageBlock: some View {
-        VStack(spacing: 12) {
-            Text("Stage complete")
-                .font(.system(size: 34, weight: .heavy, design: .rounded))
-                .foregroundStyle(Color(red: 0.10, green: 0.28, blue: 0.30))
-                .opacity(titleIn ? 1 : 0)
-                .offset(y: titleIn ? 0 : 16)
-
-            ZStack {
-                Circle()
-                    .fill(Color.white.opacity(0.28))
-                    .frame(width: 196, height: 196)
-                    .scaleEffect(medalScale)
-                Image("BadgeMedal")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 168, height: 168)
-                    .scaleEffect(medalScale)
-                    .rotationEffect(.degrees(medalSpin))
-                    .shadow(color: Color.orange.opacity(0.4), radius: 18, y: 8)
+    private var stageScreen: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .top) {
+                Button(action: onFinished) {
+                    Image(systemName: "xmark")
+                        .font(.headline.bold())
+                        .foregroundStyle(.white)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(Color.white.opacity(0.28)))
+                }
+                .buttonStyle(.plain)
+                Spacer()
+                streakPill
             }
+            .padding(.horizontal, 18)
+            .padding(.top, 8)
 
-            Text("+\(xpShown) XP")
-                .font(.system(size: 44, weight: .heavy, design: .rounded))
-                .foregroundStyle(Color(red: 0.92, green: 0.62, blue: 0.08))
-                .contentTransition(.numericText())
+            Spacer(minLength: 8)
+
+            HStack(spacing: 8) {
+                titleBurst
+                Text("Lesson Complete!")
+                    .font(.system(size: 34, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Color(red: 0.08, green: 0.28, blue: 0.32))
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
+                titleBurst
+            }
+            .opacity(titleIn ? 1 : 0)
+            .offset(y: titleIn ? 0 : 14)
+
+            sparkleRule
+                .padding(.top, 8)
                 .opacity(titleIn ? 1 : 0)
 
-            Text(scoreText)
-                .font(.title3.bold())
-                .foregroundStyle(Color(red: 0.10, green: 0.28, blue: 0.30))
-
-            Text("Great work")
-                .font(.title2.bold())
-                .foregroundStyle(.white)
-
-            Image("TutorMascot")
+            Image("LessonMedal")
                 .resizable()
                 .scaledToFit()
-                .frame(height: 168)
-                .scaleEffect(mascotIn ? 1 : 0.72)
-                .offset(y: mascotIn ? 0 : 28)
+                .frame(width: 210, height: 210)
+                .scaleEffect(medalScale)
+                .rotationEffect(.degrees(medalSpin))
+                .shadow(color: Color.orange.opacity(0.35), radius: 16, y: 8)
+                .padding(.top, 6)
+
+            Text("+\(xpShown) XP")
+                .font(.system(size: 52, weight: .heavy, design: .rounded))
+                .foregroundStyle(Color(red: 0.98, green: 0.78, blue: 0.18))
+                .shadow(color: Color(red: 0.72, green: 0.42, blue: 0.05).opacity(0.35), radius: 0, y: 2)
+                .contentTransition(.numericText())
+                .padding(.top, 4)
+                .opacity(titleIn ? 1 : 0)
+
+            sparkleRule
+                .padding(.top, 2)
+                .opacity(titleIn ? 1 : 0)
+
+            Text("Great job!")
+                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
+                .padding(.top, 6)
+                .opacity(titleIn ? 1 : 0)
+
+            Image("OwlCelebrate")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 210)
+                .scaleEffect(mascotIn ? 1 : 0.78)
+                .offset(y: mascotIn ? 0 : 24)
                 .opacity(mascotIn ? 1 : 0)
+                .padding(.top, 0)
+
+            Spacer(minLength: 6)
+
+            Button(action: advance) {
+                HStack {
+                    Spacer()
+                    Text("Continue")
+                        .font(.system(size: 22, weight: .heavy, design: .rounded))
+                    Spacer()
+                    Image(systemName: "arrow.right")
+                        .font(.headline.bold())
+                        .foregroundStyle(Color(red: 0.12, green: 0.55, blue: 0.52))
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(.white))
+                }
+                .foregroundStyle(.white)
+                .padding(.leading, 22)
+                .padding(.trailing, 10)
+                .padding(.vertical, 10)
+                .background(
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.99, green: 0.78, blue: 0.22),
+                            Color(red: 0.45, green: 0.82, blue: 0.42),
+                            Color(red: 0.18, green: 0.72, blue: 0.68)
+                        ],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .shadow(color: .black.opacity(0.16), radius: 8, y: 4)
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 22)
+
+            ShareLink(item: shareText) {
+                Label("Share your progress", systemImage: "square.and.arrow.up")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.white)
+            }
+            .padding(.top, 14)
+            .padding(.bottom, 18)
         }
+    }
+
+    private var streakPill: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Image("StreakFlame")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 18, height: 18)
+                Text("\(max(streak, 0)) day streak!")
+                    .font(.subheadline.weight(.heavy))
+                    .foregroundStyle(Color(red: 0.10, green: 0.32, blue: 0.34))
+            }
+            HStack(spacing: 3) {
+                ForEach(0..<7, id: \.self) { index in
+                    Image(systemName: "flame.fill")
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(index < min(max(streak, 0), 7) ? Color(red: 0.98, green: 0.48, blue: 0.12) : Color(red: 0.55, green: 0.64, blue: 0.66))
+                }
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(
+            Capsule().fill(Color.white.opacity(0.72))
+        )
+    }
+
+    private var titleBurst: some View {
+        Image(systemName: "sparkle")
+            .font(.system(size: 16, weight: .bold))
+            .foregroundStyle(Color(red: 0.98, green: 0.78, blue: 0.18))
+    }
+
+    private var sparkleRule: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "sparkle")
+                .font(.system(size: 11, weight: .bold))
+            Capsule()
+                .fill(Color(red: 0.98, green: 0.80, blue: 0.22))
+                .frame(width: 156, height: 2.5)
+            Image(systemName: "sparkle")
+                .font(.system(size: 11, weight: .bold))
+        }
+        .foregroundStyle(Color(red: 0.98, green: 0.80, blue: 0.22))
     }
 
     private var streakBlock: some View {
