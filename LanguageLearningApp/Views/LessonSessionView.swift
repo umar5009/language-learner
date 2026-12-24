@@ -38,6 +38,10 @@ struct LessonSessionView: View {
     @State private var showCorrectBurst = false
     @State private var questionPop = false
     @State private var chargedCurrent = false
+    @State private var hintNote: WordHint?
+    @State private var hintShown = false
+    @State private var hintLeaving = false
+    @State private var hintToken = 0
     @Namespace private var wordFlight
 
     private var placedIds: [UUID] {
@@ -96,6 +100,11 @@ struct LessonSessionView: View {
                     if showCorrectBurst {
                         CorrectAnswerBurst()
                             .offset(y: -20)
+                    }
+                    if let hintNote, hintShown {
+                        stickyHint(hintNote)
+                            .padding(.horizontal, 28)
+                            .transition(.scale(scale: 0.72).combined(with: .opacity).combined(with: .offset(y: -18)))
                     }
                 }
             } else {
@@ -256,7 +265,28 @@ struct LessonSessionView: View {
                 .foregroundStyle(.white)
                 .minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .onTapGesture {
+                    if hintNote != nil, !hintShown {
+                        replayHint()
+                    }
+                }
+
+            if hintNote != nil, !hintShown {
+                Button(action: replayHint) {
+                    Image(systemName: "note.text")
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(Color(red: 0.24, green: 0.18, blue: 0.06))
+                        .frame(width: 44, height: 44)
+                        .background(Color(red: 1.0, green: 0.93, blue: 0.52))
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .shadow(color: .black.opacity(0.22), radius: 4, y: 2)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Show word hint")
+                .transition(.scale.combined(with: .opacity))
+            }
         }
+        .animation(.spring(response: 0.42, dampingFraction: 0.78), value: hintShown)
     }
 
     private var dropBoxes: some View {
@@ -947,9 +977,114 @@ struct LessonSessionView: View {
             withAnimation(.spring(response: 0.42, dampingFraction: 0.78)) {
                 questionPop = true
             }
+            presentHint(for: current)
         } else {
             puzzleTiles = []
+            hintShown = false
+            hintNote = nil
         }
+    }
+
+    private func presentHint(for item: DrillItem) {
+        hintToken += 1
+        let token = hintToken
+        hintShown = false
+        hintLeaving = false
+        guard !isAlphabetStage, let hint = wordHint(for: item) else {
+            hintNote = nil
+            return
+        }
+        hintNote = hint
+        withAnimation(.spring(response: 0.48, dampingFraction: 0.72)) {
+            hintShown = true
+        }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 3_400_000_000)
+            guard token == hintToken else { return }
+            dismissHint()
+        }
+    }
+
+    private func dismissHint() {
+        guard hintShown, !hintLeaving else { return }
+        withAnimation(.easeIn(duration: 0.42)) {
+            hintLeaving = true
+        }
+        let token = hintToken
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 420_000_000)
+            guard token == hintToken else { return }
+            hintShown = false
+            hintLeaving = false
+        }
+    }
+
+    private func replayHint() {
+        guard hintNote != nil, !hintShown else { return }
+        hintToken += 1
+        let token = hintToken
+        hintLeaving = false
+        withAnimation(.spring(response: 0.48, dampingFraction: 0.72)) {
+            hintShown = true
+        }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 3_400_000_000)
+            guard token == hintToken else { return }
+            dismissHint()
+        }
+    }
+
+    private func wordHint(for item: DrillItem) -> WordHint? {
+        let learning: String
+        let meaning: String
+        switch item.kind {
+        case .selectMeaning, .listenSelect:
+            learning = item.speakText.isEmpty ? item.prompt : item.speakText
+            meaning = item.answer
+        case .selectWord, .wordBank, .fillBlank, .typeListen, .speak:
+            learning = item.answer
+            meaning = item.prompt
+        case .matchPairs, .compare:
+            return nil
+        }
+        return WordHintCatalog.hint(
+            learningText: learning,
+            englishMeaning: meaning,
+            week: week,
+            nativeLanguage: profile.uiLanguageCode,
+            learningCourseId: course.id
+        )
+    }
+
+    private func stickyHint(_ hint: WordHint) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(hint.word)
+                .font(.headline.bold())
+            Text("\(WordHintCatalog.meansLabel(language: hint.language)): \(hint.synonym)")
+                .font(.title3.bold())
+            Text(hint.sentence)
+                .font(.subheadline.weight(.semibold))
+        }
+        .foregroundStyle(Color(red: 0.24, green: 0.18, blue: 0.06))
+        .padding(16)
+        .frame(maxWidth: 280, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                .fill(Color(red: 1.0, green: 0.93, blue: 0.52))
+                .shadow(color: .black.opacity(0.28), radius: 10, y: 6)
+        )
+        .overlay(alignment: .top) {
+            Capsule()
+                .fill(Color.white.opacity(0.55))
+                .frame(width: 54, height: 10)
+                .offset(y: -5)
+        }
+        .rotationEffect(.degrees(hintLeaving ? 16 : -4))
+        .scaleEffect(hintLeaving ? 0.72 : 1)
+        .offset(x: hintLeaving ? 90 : 0, y: hintLeaving ? -70 : 0)
+        .opacity(hintLeaving ? 0 : 1)
+        .onTapGesture { dismissHint() }
+        .accessibilityAddTraits(.isButton)
     }
 
     private func check(_ item: DrillItem) {
