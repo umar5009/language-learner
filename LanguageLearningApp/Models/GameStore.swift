@@ -6,7 +6,7 @@ final class GameStore: ObservableObject {
     static let shared = GameStore()
 
     static let maxHearts = 5
-    static let startingGems = 48
+    static let startingGems = 30
     static let questionGemCost = 2
     static let wrongGemCost = 3
     static let lessonGemReward = 2

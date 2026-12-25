@@ -10,6 +10,8 @@ struct PracticeArcadeView: View {
     @State private var session: PracticeLaunch?
     @State private var chestOpen = false
     @State private var chestBounce = false
+    @State private var jewelBoxOpening = false
+    @State private var jewelRewardText = ""
 
     private var practicedWeeks: [CourseWeek] {
         course.weeks.filter { week in
@@ -82,8 +84,14 @@ struct PracticeArcadeView: View {
                     }
                     .padding(20)
                 }
+
             }
             .navigationBarHidden(true)
+            .fullScreenCover(isPresented: $jewelBoxOpening) {
+                JewelBoxOpenOverlay(rewardText: jewelRewardText) {
+                    jewelBoxOpening = false
+                }
+            }
             .fullScreenCover(item: $session) { launch in
                 LessonSessionView(
                     course: course,
@@ -144,11 +152,12 @@ struct PracticeArcadeView: View {
 
     private func claimChest() {
         guard gameStore.dailyQuestComplete, !gameStore.questClaimed else { return }
-        AnswerSoundPlayer.shared.playChestOpen()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.7)) {
             chestOpen = true
         }
         _ = gameStore.claimDailyQuest()
+        jewelRewardText = "+8 gems"
+        jewelBoxOpening = true
     }
 
     private func questFlag(_ title: String, done: Bool) -> some View {

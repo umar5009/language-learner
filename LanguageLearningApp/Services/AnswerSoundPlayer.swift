@@ -10,6 +10,7 @@ final class AnswerSoundPlayer {
     private var correctPlayer: AVAudioPlayer?
     private var clickPlayer: AVAudioPlayer?
     private var movePlayer: AVAudioPlayer?
+    private var chestPlayer: AVAudioPlayer?
     private var generation = 0
     private var correctGeneration = 0
 
@@ -80,7 +81,19 @@ final class AnswerSoundPlayer {
     }
 
     func playChestOpen() {
-        play(resource: "prize-box-unbox", ext: "mp3", then: nil)
+        chestPlayer?.stop()
+        guard let url = soundURL(resource: "chest-gem-sound", ext: "wav") else { return }
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [.duckOthers])
+            try session.setActive(true)
+            let next = try AVAudioPlayer(contentsOf: url)
+            next.prepareToPlay()
+            next.play()
+            chestPlayer = next
+        } catch {
+            chestPlayer = nil
+        }
     }
 
     func playHeartGain() {
@@ -130,6 +143,8 @@ final class AnswerSoundPlayer {
         clickPlayer = nil
         movePlayer?.stop()
         movePlayer = nil
+        chestPlayer?.stop()
+        chestPlayer = nil
     }
 
     private func play(resource: String, ext: String, then: (() -> Void)?) {

@@ -15,6 +15,8 @@ struct CountryMapView: View {
     @State private var litStops = 0
     @State private var calloutIn = false
     @State private var prizeBurst: String?
+    @State private var jewelBoxOpening = false
+    @State private var mapAppearedAt = Date()
     @State private var gemBob = false
     @State private var markerStep = 0
     @State private var isWalking = false
@@ -69,26 +71,18 @@ struct CountryMapView: View {
 
                 driftingClouds(in: geo.size)
 
-                if let prizeBurst {
-                    HStack(spacing: 8) {
-                        Image(PathPrizeCatalog.nextPrize(for: course, claimed: gameStore.claimedPrizes)?.imageName ?? "PrizeGemRuby")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 26, height: 26)
-                        Text(prizeBurst)
-                            .font(.headline.bold())
-                            .foregroundStyle(Color(red: 0.12, green: 0.28, blue: 0.24))
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(Color.white.opacity(0.94))
-                    .clipShape(Capsule())
-                    .position(x: geo.size.width / 2, y: 28)
-                }
             }
             .clipped()
+
+        }
+        .fullScreenCover(isPresented: $jewelBoxOpening) {
+            JewelBoxOpenOverlay(rewardText: prizeBurst ?? "") {
+                jewelBoxOpening = false
+                prizeBurst = nil
+            }
         }
         .onAppear {
+            mapAppearedAt = Date()
             gameStore.reconcileCityStages(
                 courseId: course.id,
                 units: units.map { ($0.id, $0.nodes.map(\.id)) }
@@ -183,7 +177,7 @@ struct CountryMapView: View {
                             bob: gemBob && current,
                             compact: true
                         )
-                        .offset(x: current ? 26 : 20, y: current ? 18 : 14)
+                        .offset(prizeOffset(for: stop))
                         .scaleEffect(stagePulse && current ? 1.12 : 1)
                     }
                 }
@@ -208,6 +202,14 @@ struct CountryMapView: View {
         .position(x: point.x, y: point.y)
         .scaleEffect(lit || current ? 1 : 0.96)
         .animation(.spring(response: 0.45, dampingFraction: 0.62), value: litStops)
+    }
+
+    private func prizeOffset(for stop: MapCityStop) -> CGSize {
+        if stop.y >= 0.66 {
+            // Lower stages sit above the city name so nearby labels stay readable.
+            return CGSize(width: stop.x >= 0.5 ? 18 : -18, height: -62)
+        }
+        return CGSize(width: stop.x >= 0.5 ? 46 : -46, height: -16)
     }
 
     private func currentCallout(stop: MapCityStop, rect: CGRect, canvas: CGSize) -> some View {
@@ -496,14 +498,10 @@ struct CountryMapView: View {
             let gained = gameStore.claimPrize(prize.id, reward: prize.reward)
             if gained > 0 {
                 prizeBurst = "+\(gained) gems"
-                let wait = AnswerSoundPlayer.shared.isPlayingMove ? 3.8 : 0
+                let launchWait = max(0, 2.9 - Date().timeIntervalSince(mapAppearedAt))
+                let wait = (AnswerSoundPlayer.shared.isPlayingMove ? 3.8 : 0) + launchWait
                 DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
-                    AnswerSoundPlayer.shared.playGoal()
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + wait + 1.6) {
-                    if prizeBurst == "+\(gained) gems" {
-                        prizeBurst = nil
-                    }
+                    jewelBoxOpening = true
                 }
             }
         }

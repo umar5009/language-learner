@@ -151,7 +151,6 @@ struct LessonSessionView: View {
             .frame(height: 14)
             ZStack(alignment: .topTrailing) {
                 GemLifeChip(
-                    imageName: PathPrizeCatalog.nextPrize(for: course, claimed: gameStore.claimedPrizes)?.imageName ?? "PrizeGemRuby",
                     count: gameStore.gems,
                     pulse: gemPulse,
                     compact: true

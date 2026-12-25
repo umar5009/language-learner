@@ -9,7 +9,7 @@ enum GameTheme {
     static let pathDark = Color(red: 0.16, green: 0.52, blue: 0.28)
     static let gold = Color(red: 0.98, green: 0.76, blue: 0.22)
     static let heart = Color(red: 0.95, green: 0.32, blue: 0.42)
-    static let gem = Color(red: 0.45, green: 0.78, blue: 0.98)
+    static let gem = Color(red: 0.86, green: 0.18, blue: 0.40)
     static let locked = Color(red: 0.28, green: 0.33, blue: 0.42)
     static let text = Color.white
     static let muted = Color.white.opacity(0.62)

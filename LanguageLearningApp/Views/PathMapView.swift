@@ -277,7 +277,7 @@ struct PathMapView: View {
         Group {
             if let prizeBurstId, prizeBurstAmount > 0 {
                 HStack(spacing: 8) {
-                    Image(prizes.first { $0.id == prizeBurstId }?.imageName ?? "PrizeGemRuby")
+                    Image("GemIcon")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 28, height: 28)
@@ -304,7 +304,7 @@ struct PathMapView: View {
             if gained > 0 {
                 prizeBurstId = prize.id
                 prizeBurstAmount = gained
-                AnswerSoundPlayer.shared.playGoal()
+                AnswerSoundPlayer.shared.playChestOpen()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
                     withAnimation(.easeOut(duration: 0.25)) {
                         if prizeBurstId == prize.id {

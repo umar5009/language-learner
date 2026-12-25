@@ -12,7 +12,7 @@ struct RewardChestIcon: View {
                     .frame(width: 188, height: 188)
                     .blur(radius: 10)
             }
-            Image(open ? "ChestOpen" : "ChestClosed")
+            Image(open ? "JewelBoxOpen" : "JewelBoxClosed")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 176, height: 176)
@@ -45,14 +45,13 @@ struct StreakFlameIcon: View {
 }
 
 struct GemLifeChip: View {
-    let imageName: String
     let count: Int
     var pulse: Bool = false
     var compact: Bool = false
 
     var body: some View {
         HStack(spacing: compact ? 4 : 6) {
-            Image(imageName)
+            Image("GemIcon")
                 .resizable()
                 .scaledToFit()
                 .frame(width: compact ? 18 : 22, height: compact ? 18 : 22)
@@ -80,49 +79,29 @@ struct PathPrizeBadge: View {
 
     var body: some View {
         VStack(spacing: compact ? 1 : 2) {
-            ZStack {
-                if !claimed {
-                    Circle()
-                        .fill(Color.white.opacity(0.28))
-                        .frame(width: compact ? 24 : 46, height: compact ? 24 : 46)
-                        .scaleEffect(bob ? 1.12 : 0.94)
-                }
-                Image(prize.imageName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: gemSize, height: gemSize)
-                    .opacity(claimed ? 0.55 : 1)
-                    .offset(y: bob && !claimed ? -2 : 1)
-                    .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
-            }
-            if claimed {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: compact ? 8 : 11, weight: .bold))
-                    .foregroundStyle(Color(red: 0.18, green: 0.52, blue: 0.32))
-            } else if showLives {
-                Text("\(livesRemaining)")
+            Image(claimed ? "JewelBoxOpen" : "JewelBoxClosed")
+                .resizable()
+                .scaledToFit()
+                .frame(width: boxSize, height: boxSize)
+                .opacity(claimed ? 0.88 : 1)
+                .offset(y: bob && !claimed ? -3 : 0)
+                .shadow(color: .black.opacity(0.22), radius: 2, y: 1)
+            if !claimed {
+                Text(showLives ? "\(livesRemaining)" : "+\(prize.reward)")
                     .font(.system(size: compact ? 8 : 11, weight: .bold).monospacedDigit())
                     .foregroundStyle(Color(red: 0.12, green: 0.22, blue: 0.18))
                     .padding(.horizontal, compact ? 4 : 6)
                     .padding(.vertical, 1)
                     .background(Color.white.opacity(0.9))
                     .clipShape(Capsule())
-            } else {
-                Text("+\(prize.reward)")
-                    .font(.system(size: compact ? 8 : 11, weight: .bold))
-                    .foregroundStyle(Color(red: 0.12, green: 0.22, blue: 0.18))
-                    .padding(.horizontal, compact ? 4 : 6)
-                    .padding(.vertical, 1)
-                    .background(Color.white.opacity(0.86))
-                    .clipShape(Capsule())
             }
         }
-        .frame(width: compact ? 32 : 56)
+        .frame(width: compact ? 42 : 64)
     }
 
-    private var gemSize: CGFloat {
-        if compact { return claimed ? 16 : 20 }
-        return claimed ? 28 : 38
+    private var boxSize: CGFloat {
+        if compact { return claimed ? 32 : 38 }
+        return claimed ? 44 : 52
     }
 }
 

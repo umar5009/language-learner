@@ -448,15 +448,20 @@ struct StageCelebrationView: View {
 
     private var chestBlock: some View {
         VStack(spacing: 16) {
-            RewardChestIcon(open: chestOpen, glow: true)
-                .scaleEffect(chestOpen ? 1.04 : 1)
-                .onTapGesture { openChest() }
+            if chestOpen {
+                AnimatedGIFView(resource: "chest_gem_reward")
+                    .frame(height: 280)
+                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            } else {
+                RewardChestIcon(open: false, glow: true)
+                    .onTapGesture { openChest() }
+            }
             Text(chestOpen ? "Chest opened" : "A reward chest is waiting")
                 .font(.title.bold())
                 .foregroundStyle(GameTheme.text)
             if chestOpen {
                 HStack(spacing: 8) {
-                    Image("PrizeGemRuby")
+                    Image("GemIcon")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 28, height: 28)
@@ -473,14 +478,11 @@ struct StageCelebrationView: View {
             }
         }
         .padding(.top, 40)
-        .onAppear {
-            AnswerSoundPlayer.shared.playGoal()
-        }
     }
 
     private var livesBlock: some View {
         VStack(spacing: 16) {
-            Image("PrizeGemRuby")
+            Image("GemIcon")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 108, height: 108)
@@ -493,7 +495,7 @@ struct StageCelebrationView: View {
                 .font(.subheadline)
                 .foregroundStyle(GameTheme.muted)
                 .multilineTextAlignment(.center)
-            GemLifeChip(imageName: "PrizeGemRuby", count: 0, compact: true)
+            GemLifeChip(count: 0, compact: true)
         }
         .padding(.top, 48)
     }

@@ -138,10 +138,7 @@ struct LearnPathView: View {
             .padding(.vertical, 6)
             .background(Color.white.opacity(0.92))
             .clipShape(Capsule())
-            GemLifeChip(
-                imageName: PathPrizeCatalog.nextPrize(for: course, claimed: gameStore.claimedPrizes)?.imageName ?? "PrizeGemRuby",
-                count: gameStore.gems
-            )
+            GemLifeChip(count: gameStore.gems)
         }
         .padding(.horizontal, 12)
         .padding(.top, 8)
