@@ -11,26 +11,36 @@ enum CourseBand: String {
 struct ScriptGlyph: Hashable {
     let glyph: String
     let name: String
+    let spokenName: String
     let lower: String
 
     var form: String {
-        lower == glyph ? glyph : "\(glyph) \(lower)"
+        let base = lower == glyph ? glyph : "\(glyph) \(lower)"
+        return spokenName.isEmpty ? base : "\(base) (\(spokenName))"
     }
 }
 
 struct LetterPair: Hashable {
     let nativeUpper: String
     let nativeLower: String
+    let nativeSpoken: String
     let learnUpper: String
     let learnLower: String
+    let learnSpoken: String
+    let pairKey: String
     let hasNative: Bool
 
     var nativeForm: String {
-        nativeLower == nativeUpper ? nativeUpper : "\(nativeUpper) \(nativeLower)"
+        Self.form(upper: nativeUpper, lower: nativeLower, spoken: nativeSpoken)
     }
 
     var learnForm: String {
-        learnLower == learnUpper ? learnUpper : "\(learnUpper) \(learnLower)"
+        Self.form(upper: learnUpper, lower: learnLower, spoken: learnSpoken)
+    }
+
+    private static func form(upper: String, lower: String, spoken: String) -> String {
+        let base = lower == upper ? upper : "\(upper) \(lower)"
+        return spoken.isEmpty ? base : "\(base) (\(spoken))"
     }
 }
 
@@ -61,21 +71,21 @@ enum CourseStartCatalog {
     static func glyphs(forLanguage code: String) -> [ScriptGlyph] {
         switch String(code.prefix(2)).lowercased() {
         case "de":
-            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Ä Ö Ü ß")
+            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Ä Ö Ü ß", language: "de")
         case "es":
-            return letters("A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z")
+            return letters("A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z", language: "es")
         case "fr":
-            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z É È Ç")
+            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z É È Ç", language: "fr")
         case "sv":
-            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Å Ä Ö")
+            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Å Ä Ö", language: "sv")
         case "cs":
-            return letters("A Á B C Č D Ď E É Ě F G H I Í J K L M N Ň O Ó P R Ř S Š T Ť U Ú Ů V Y Ý Z Ž")
+            return letters("A Á B C Č D Ď E É Ě F G H I Í J K L M N Ň O Ó P R Ř S Š T Ť U Ú Ů V Y Ý Z Ž", language: "cs")
         case "fi":
-            return letters("A B C D E F G H I J K L M N O P R S T U V Y Ä Ö")
+            return letters("A B C D E F G H I J K L M N O P R S T U V Y Ä Ö", language: "fi")
         case "pt":
-            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Ã Õ Ç")
+            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Ã Õ Ç", language: "pt")
         case "it":
-            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z")
+            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z", language: "it")
         case "ja":
             return kana([
                 ("あ", "a"), ("い", "i"), ("う", "u"), ("え", "e"), ("お", "o"),
@@ -109,23 +119,46 @@ enum CourseStartCatalog {
                 ("क", "ka"), ("ख", "kha"), ("ग", "ga"), ("च", "cha"), ("म", "ma"), ("न", "na")
             ])
         default:
-            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z")
+            return letters("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z", language: "en")
         }
     }
 
     static func letterPairs(learningCourseId: String, nativeLanguage: String) -> [LetterPair] {
         let learning = glyphs(for: learningCourseId)
         let native = glyphs(forLanguage: nativeLanguage)
+        let nativeCode = String(nativeLanguage.prefix(2)).lowercased()
         return learning.map { learn in
-            let match = native.first { $0.name.localizedCaseInsensitiveCompare(learn.name) == .orderedSame }
+            let exact = native.first { $0.name.localizedCaseInsensitiveCompare(learn.name) == .orderedSame }
+            let base = baseLetter(learn.glyph)
+            let fallback = native.first { $0.name.localizedCaseInsensitiveCompare(base) == .orderedSame }
+            let match = exact ?? fallback
             return LetterPair(
                 nativeUpper: match?.glyph ?? "",
                 nativeLower: match?.lower ?? "",
+                nativeSpoken: match?.spokenName ?? "",
                 learnUpper: learn.glyph,
                 learnLower: learn.lower,
+                learnSpoken: learn.spokenName,
+                pairKey: learn.name,
                 hasNative: match != nil
             )
         }
+    }
+
+    static func baseLetter(_ glyph: String) -> String {
+        if glyph == "ß" || glyph == "ẞ" { return "s" }
+        let folded = glyph.folding(options: .diacriticInsensitive, locale: Locale(identifier: "en_US_POSIX"))
+        let letter = folded.lowercased().filter(\.isLetter)
+        return letter.isEmpty ? glyph.lowercased() : letter
+    }
+
+    static func letterName(_ glyph: String, language: String) -> String {
+        let key = glyph.uppercased()
+        let code = String(language.prefix(2)).lowercased()
+        if let named = letterNames[code]?[key] ?? letterNames[code]?[glyph] {
+            return named
+        }
+        return glyph == "ß" ? "ß" : glyph.lowercased()
     }
 
     static func languageCode(forCourseId id: String) -> String {
@@ -165,16 +198,59 @@ enum CourseStartCatalog {
         }
     }
 
-    private static func letters(_ raw: String) -> [ScriptGlyph] {
+    private static func letters(_ raw: String, language: String) -> [ScriptGlyph] {
         raw.split(separator: " ").map { part in
             let glyph = String(part)
-            return ScriptGlyph(glyph: glyph, name: glyph.lowercased(), lower: lowered(glyph))
+            return ScriptGlyph(
+                glyph: glyph,
+                name: glyph.lowercased(),
+                spokenName: letterName(glyph, language: language),
+                lower: lowered(glyph)
+            )
         }
     }
 
     private static func kana(_ rows: [(String, String)]) -> [ScriptGlyph] {
-        rows.map { ScriptGlyph(glyph: $0.0, name: $0.1, lower: $0.0) }
+        rows.map { ScriptGlyph(glyph: $0.0, name: $0.1, spokenName: $0.1, lower: $0.0) }
     }
+
+    private static let letterNames: [String: [String: String]] = [
+        "en": [
+            "A": "ay", "B": "bee", "C": "see", "D": "dee", "E": "ee", "F": "ef", "G": "jee",
+            "H": "aitch", "I": "eye", "J": "jay", "K": "kay", "L": "el", "M": "em", "N": "en",
+            "O": "oh", "P": "pee", "Q": "cue", "R": "ar", "S": "ess", "T": "tee", "U": "you",
+            "V": "vee", "W": "double-u", "X": "ex", "Y": "why", "Z": "zee",
+            "Å": "å", "Ä": "ä", "Ö": "ö", "Ñ": "enye", "ß": "sharp s", "Ü": "u umlaut",
+            "É": "e acute", "È": "e grave", "Ç": "c cedilla"
+        ],
+        "sv": [
+            "A": "a", "B": "be", "C": "se", "D": "de", "E": "e", "F": "eff", "G": "ge",
+            "H": "hå", "I": "i", "J": "ji", "K": "kå", "L": "ell", "M": "em", "N": "en",
+            "O": "o", "P": "pe", "Q": "ku", "R": "ärr", "S": "ess", "T": "te", "U": "u",
+            "V": "ve", "W": "dubbel-ve", "X": "eks", "Y": "y", "Z": "säta",
+            "Å": "å", "Ä": "ä", "Ö": "ö"
+        ],
+        "de": [
+            "A": "a", "B": "be", "C": "tse", "D": "de", "E": "e", "F": "ef", "G": "ge",
+            "H": "ha", "I": "i", "J": "jot", "K": "ka", "L": "el", "M": "em", "N": "en",
+            "O": "o", "P": "pe", "Q": "ku", "R": "er", "S": "es", "T": "te", "U": "u",
+            "V": "vau", "W": "ve", "X": "iks", "Y": "üpsilon", "Z": "zet",
+            "Ä": "ä", "Ö": "ö", "Ü": "ü", "ß": "eszett"
+        ],
+        "es": [
+            "A": "a", "B": "be", "C": "ce", "D": "de", "E": "e", "F": "efe", "G": "ge",
+            "H": "hache", "I": "i", "J": "jota", "K": "ka", "L": "ele", "M": "eme", "N": "ene",
+            "Ñ": "eñe", "O": "o", "P": "pe", "Q": "cu", "R": "erre", "S": "ese", "T": "te",
+            "U": "u", "V": "uve", "W": "uve doble", "X": "equis", "Y": "ye", "Z": "zeta"
+        ],
+        "fr": [
+            "A": "a", "B": "bé", "C": "cé", "D": "dé", "E": "e", "F": "effe", "G": "gé",
+            "H": "ache", "I": "i", "J": "ji", "K": "ka", "L": "elle", "M": "emme", "N": "enne",
+            "O": "o", "P": "pé", "Q": "ku", "R": "erre", "S": "esse", "T": "té", "U": "u",
+            "V": "vé", "W": "double vé", "X": "iks", "Y": "i grec", "Z": "zède",
+            "É": "é", "È": "è", "Ç": "cé cédille"
+        ]
+    ]
 
     private static func lowered(_ glyph: String) -> String {
         glyph == "ß" ? "ß" : glyph.lowercased()

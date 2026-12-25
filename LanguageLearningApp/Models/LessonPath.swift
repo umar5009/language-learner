@@ -188,32 +188,22 @@ enum LessonPathBuilder {
         let nativeLanguage = UserProfileStore.shared.uiLanguageCode
         let pairs = CourseStartCatalog.letterPairs(learningCourseId: course.id, nativeLanguage: nativeLanguage)
         let learnPool = pairs.map(\.learnForm)
-        let nativePool = pairs.filter(\.hasNative).map(\.nativeForm)
-        var unique = pairs.filter { !$0.hasNative }
-        var shared = pairs.filter(\.hasNative)
+        let nativePool = CourseStartCatalog.glyphs(forLanguage: nativeLanguage).map(\.form)
+        var unique = pairs.filter { $0.hasNative && $0.nativeUpper.lowercased() != $0.pairKey }
+        var shared = pairs.filter { $0.hasNative && $0.nativeUpper.lowercased() == $0.pairKey }
         unique.shuffle()
         shared.shuffle()
         let sample = Array(unique.prefix(1)) + Array(shared.prefix(4)) + Array(unique.dropFirst().prefix(1))
         var items: [DrillItem] = []
         for (idx, pair) in sample.enumerated() {
-            if !pair.hasNative {
-                items.append(letterDrill(
-                    id: "\(node.id)-letter-only-\(idx)",
-                    kind: .listenSelect,
-                    prompt: pair.learnForm,
-                    hint: "learning-only",
-                    speakText: pair.learnUpper,
-                    answer: pair.learnForm,
-                    pool: learnPool,
-                    explanation: "\(pair.learnForm) is a letter in the language you are learning."
-                ))
-            } else if idx % 2 == 0 {
+            let exactNative = pair.nativeUpper.lowercased() == pair.pairKey
+            if !exactNative || idx % 2 == 0 {
                 items.append(letterDrill(
                     id: "\(node.id)-letter-learn-\(idx)",
                     kind: .listenSelect,
                     prompt: pair.learnForm,
                     hint: "learning-letter",
-                    speakText: pair.learnUpper,
+                    speakText: pair.learnSpoken,
                     answer: pair.nativeForm,
                     pool: nativePool,
                     explanation: "\(pair.learnForm) matches \(pair.nativeForm)."
@@ -224,14 +214,15 @@ enum LessonPathBuilder {
                     kind: .selectMeaning,
                     prompt: pair.nativeForm,
                     hint: "native-letter",
-                    speakText: pair.nativeUpper,
+                    speakText: pair.nativeSpoken,
                     answer: pair.learnForm,
                     pool: learnPool,
                     explanation: "\(pair.nativeForm) matches \(pair.learnForm)."
                 ))
             }
         }
-        let matchPairs = shared.prefix(4).map { pair in
+        let matchSource = (shared + unique).prefix(4)
+        let matchPairs = matchSource.map { pair in
             MatchPair(left: pair.learnForm, right: pair.nativeForm)
         }
         if matchPairs.count >= 2 {

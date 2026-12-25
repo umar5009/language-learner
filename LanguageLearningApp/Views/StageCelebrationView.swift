@@ -3,6 +3,7 @@ import SwiftUI
 struct StageCelebrationView: View {
     let scoreText: String
     let xpText: String
+    var gemText: String? = nil
     let streak: Int
     let streakIncreased: Bool
     let showChest: Bool
@@ -254,6 +255,14 @@ struct StageCelebrationView: View {
                 .padding(.top, 4)
                 .opacity(titleIn ? 1 : 0)
 
+            if let gemText {
+                Text(gemText)
+                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color(red: 0.08, green: 0.28, blue: 0.32))
+                    .padding(.top, 2)
+                    .opacity(titleIn ? 1 : 0)
+            }
+
             sparkleRule
                 .padding(.top, 2)
                 .opacity(titleIn ? 1 : 0)
@@ -480,7 +489,7 @@ struct StageCelebrationView: View {
             Text("Out of gem lives")
                 .font(.largeTitle.bold())
                 .foregroundStyle(GameTheme.text)
-            Text("Each question uses 2 gems. Practise to earn gem lives back, then try this stage again.")
+            Text("A correct word uses 2 gems. A wrong word uses 3 gems. Practise to earn gem lives back, then try this stage again.")
                 .font(.subheadline)
                 .foregroundStyle(GameTheme.muted)
                 .multilineTextAlignment(.center)

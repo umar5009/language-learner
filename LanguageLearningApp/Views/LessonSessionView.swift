@@ -37,7 +37,8 @@ struct LessonSessionView: View {
     @State private var chestAwarded = false
     @State private var showCorrectBurst = false
     @State private var questionPop = false
-    @State private var chargedCurrent = false
+    @State private var lessonGemReward = 0
+    @State private var stageChestDue = false
     @State private var hintNote: WordHint?
     @State private var hintShown = false
     @State private var hintLeaving = false
@@ -259,7 +260,7 @@ struct LessonSessionView: View {
             .buttonStyle(.plain)
 
             Text(bubbleText(item))
-                .font(isAlphabetStage ? GameTheme.display(44) : .largeTitle.bold())
+                .font(isAlphabetStage ? GameTheme.display(32) : .largeTitle.bold())
                 .foregroundStyle(.white)
                 .minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -374,7 +375,9 @@ struct LessonSessionView: View {
 
     private func puzzleChip(_ text: String, placeholder: Bool) -> some View {
         Text(text)
-            .font(isAlphabetStage ? .title3.weight(.semibold) : .body.weight(.semibold))
+            .font(isAlphabetStage ? .subheadline.weight(.semibold) : .body.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
             .opacity(placeholder ? 0 : 1)
@@ -783,9 +786,10 @@ struct LessonSessionView: View {
         return StageCelebrationView(
             scoreText: "\(correctCount)/\(drills.count)",
             xpText: "+\(gainedXP) XP",
+            gemText: lessonGemReward > 0 ? "+\(lessonGemReward) gems" : nil,
             streak: gameStore.streak,
             streakIncreased: gameStore.streak > streakBefore || (streakBefore == 0 && gameStore.streak > 0),
-            showChest: awardsLessonCredit && !drills.isEmpty && Double(correctCount) / Double(drills.count) >= 0.9,
+            showChest: stageChestDue,
             outOfHearts: awardsLessonCredit && !gameStore.canAffordQuestion && correctCount < drills.count,
             onChestOpened: {
                 guard !chestAwarded else { return }
@@ -836,7 +840,7 @@ struct LessonSessionView: View {
 
     private func alphabetChoiceLanguage(_ item: DrillItem) -> String {
         switch item.hint {
-        case "native-letter", "learning-only":
+        case "native-letter":
             return learningLanguageName
         default:
             return nativeLanguageName
@@ -856,8 +860,6 @@ struct LessonSessionView: View {
                 return "Choose the \(learningLanguageName) letter"
             case "learning-letter":
                 return "Choose the \(nativeLanguageName) letter"
-            case "learning-only":
-                return "Choose the \(learningLanguageName) letter"
             default:
                 break
             }
@@ -946,7 +948,6 @@ struct LessonSessionView: View {
         connections = [:]
         checked = false
         wasCorrect = false
-        chargedCurrent = false
         speakScore = nil
         speech.transcript = ""
         matchRights = shuffledRights(current?.pairs ?? [])
@@ -1110,9 +1111,8 @@ struct LessonSessionView: View {
         wasCorrect = correct
         checked = true
         voice.stop()
-        if awardsLessonCredit && !chargedCurrent {
-            gameStore.spendQuestionGems()
-            chargedCurrent = true
+        if awardsLessonCredit {
+            gameStore.spendQuestionGems(correct: correct)
         }
         if correct {
             correctCount += 1
@@ -1143,6 +1143,11 @@ struct LessonSessionView: View {
         questionPop = false
         if index + 1 >= drills.count {
             if awardsLessonCredit {
+                let alreadyCleared = cityNodeIds.isEmpty
+                    ? gameStore.isLessonCompleted(courseId: course.id, nodeId: node.id)
+                    : cityNodeIds.allSatisfy { gameStore.isLessonCompleted(courseId: course.id, nodeId: $0) }
+                lessonGemReward = alreadyCleared ? 0 : GameStore.lessonGemReward
+                stageChestDue = !alreadyCleared && node.unitIndex % 3 == 0
                 if cityNodeIds.isEmpty {
                     gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
                 } else {

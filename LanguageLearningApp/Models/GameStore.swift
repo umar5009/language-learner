@@ -8,9 +8,11 @@ final class GameStore: ObservableObject {
     static let maxHearts = 5
     static let startingGems = 48
     static let questionGemCost = 2
+    static let wrongGemCost = 3
+    static let lessonGemReward = 2
     static let practiceGemRestore = 8
-    static let lessonXP = 15
-    static let perfectBonus = 5
+    static let lessonXP = 5
+    static let perfectBonus = 0
     static let talkXP = 10
 
     @Published private(set) var xp: Int = 0
@@ -89,8 +91,9 @@ final class GameStore: ObservableObject {
         gems >= Self.questionGemCost
     }
 
-    func spendQuestionGems() {
-        gems = max(0, gems - Self.questionGemCost)
+    func spendQuestionGems(correct: Bool) {
+        let cost = correct ? Self.questionGemCost : Self.wrongGemCost
+        gems = max(0, gems - cost)
         persist()
     }
 
@@ -239,7 +242,7 @@ final class GameStore: ObservableObject {
         completedLessons.insert(key)
         var gained = Self.lessonXP
         if percent == 100 { gained += Self.perfectBonus }
-        if firstClear { gems += 2 }
+        if firstClear { gems += Self.lessonGemReward }
         addXP(gained)
         dailyLessonDone = true
         markPracticedToday()

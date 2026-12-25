@@ -1784,7 +1784,7 @@ enum L10n {
         ],
         .heartsEmpty: ["en": "No gem lives left"],
         .refillHearts: ["en": "Practise to earn gems"],
-        .heartsEmptyHint: ["en": "Each question uses 2 gems. Practise to earn gem lives back, then keep going toward the next prize."],
+        .heartsEmptyHint: ["en": "A correct word uses 2 gems. A wrong word uses 3 gems. Practise to earn gem lives back, then keep going toward the next prize."],
         .gamePathSubtitle: ["en": "Short levels, speaking, and instant practice"],
         .unit: ["en": "Unit"],
         .startLesson: ["en": "Start"],
