@@ -56,7 +56,7 @@ struct GemLifeChip: View {
                 .scaledToFit()
                 .frame(width: compact ? 18 : 22, height: compact ? 18 : 22)
                 .scaleEffect(pulse ? 1.18 : 1)
-            Text("\(count)")
+            Text(GameStore.unlimitedGems ? "∞" : "\(count)")
                 .font((compact ? Font.subheadline : Font.headline).bold().monospacedDigit())
                 .foregroundStyle(compact ? Color.white : Color(red: 0.12, green: 0.22, blue: 0.18))
                 .contentTransition(.numericText())
@@ -65,7 +65,7 @@ struct GemLifeChip: View {
         .padding(.vertical, compact ? 5 : 6)
         .background(compact ? Color.white.opacity(0.12) : Color.white.opacity(0.88))
         .clipShape(Capsule())
-        .accessibilityLabel("\(count) gem lives remaining")
+        .accessibilityLabel(GameStore.unlimitedGems ? "Unlimited gem lives" : "\(count) gem lives remaining")
     }
 }
 
@@ -87,7 +87,7 @@ struct PathPrizeBadge: View {
                 .offset(y: bob && !claimed ? -3 : 0)
                 .shadow(color: .black.opacity(0.22), radius: 2, y: 1)
             if !claimed {
-                Text(showLives ? "\(livesRemaining)" : "+\(prize.reward)")
+                Text(showLives ? (GameStore.unlimitedGems ? "∞" : "\(livesRemaining)") : "+\(prize.reward)")
                     .font(.system(size: compact ? 8 : 11, weight: .bold).monospacedDigit())
                     .foregroundStyle(Color(red: 0.12, green: 0.22, blue: 0.18))
                     .padding(.horizontal, compact ? 4 : 6)

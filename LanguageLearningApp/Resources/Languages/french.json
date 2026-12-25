@@ -3,8 +3,8 @@
   "name": "French",
   "flagEmoji": "🇫🇷",
   "institute": "France Éducation international / Alliance Française centres",
-  "framework": "CEFR Pre-A1 → B2",
-  "description": "A stage-by-stage French course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
+  "framework": "CEFR Pre-A1 → C2",
+  "description": "A module course in French: letters to opinions, then work, study, and debate. Each city is one module with a final test.",
   "weeks": [
     {
       "week": 1,
@@ -11138,6 +11138,250 @@
           }
         ]
       }
+    },
+    {
+      "week": 10,
+      "level": "C1 · Work and study",
+      "title": "Travail et études",
+      "focus": "Talk about work, study, and experience with a reason.",
+      "vocabulary": [
+        {
+          "word": "travail",
+          "translation": "work",
+          "example": "J'ai un nouveau travail."
+        },
+        {
+          "word": "études",
+          "translation": "studies",
+          "example": "Mes études prennent du temps."
+        },
+        {
+          "word": "expérience",
+          "translation": "experience",
+          "example": "J'ai de l'expérience dans ce domaine."
+        },
+        {
+          "word": "postuler",
+          "translation": "apply",
+          "example": "Je veux postuler pour le poste."
+        },
+        {
+          "word": "emploi du temps",
+          "translation": "schedule",
+          "example": "Mon emploi du temps est plein."
+        },
+        {
+          "word": "réunion",
+          "translation": "meeting",
+          "example": "Nous avons une réunion à neuf heures."
+        },
+        {
+          "word": "date limite",
+          "translation": "deadline",
+          "example": "La date limite est vendredi."
+        },
+        {
+          "word": "améliorer",
+          "translation": "improve",
+          "example": "Je veux améliorer mon français."
+        }
+      ],
+      "grammar": {
+        "title": "J'ai travaillé",
+        "explanation": "Use the passé composé for experience, then parce que for the reason.",
+        "example": "J'ai travaillé ici deux ans parce que je veux apprendre davantage."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Que fais-tu maintenant ?",
+          "translation": "What are you doing now?"
+        },
+        {
+          "speaker": "B",
+          "line": "J'ai travaillé ici deux ans parce que je veux apprendre davantage.",
+          "translation": "I have worked here for two years because I want to learn more."
+        },
+        {
+          "speaker": "A",
+          "line": "Comment vont les études ?",
+          "translation": "How are the studies going?"
+        },
+        {
+          "speaker": "B",
+          "line": "Bien. Je veux améliorer mon emploi du temps avant la réunion.",
+          "translation": "Good. I want to improve my schedule before the meeting."
+        }
+      ],
+      "cultureNote": "Talk about work, study, and experience with a reason.",
+      "quiz": [
+        {
+          "question": "'travail' → ?",
+          "options": [
+            "work",
+            "studies",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'travail' = work."
+        },
+        {
+          "question": "'études' → ?",
+          "options": [
+            "studies",
+            "work",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'études' = studies."
+        },
+        {
+          "question": "'expérience' → ?",
+          "options": [
+            "experience",
+            "work",
+            "studies",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'expérience' = experience."
+        },
+        {
+          "question": "'postuler' → ?",
+          "options": [
+            "apply",
+            "work",
+            "studies",
+            "experience"
+          ],
+          "answerIndex": 0,
+          "explanation": "'postuler' = apply."
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "level": "C2 · Nuance and debate",
+      "title": "Nuances et débat",
+      "focus": "Balance two sides of an idea and close with a clear conclusion.",
+      "vocabulary": [
+        {
+          "word": "d'un côté",
+          "translation": "on the one hand",
+          "example": "D'un côté, c'est cher."
+        },
+        {
+          "word": "de l'autre",
+          "translation": "on the other hand",
+          "example": "De l'autre, c'est utile."
+        },
+        {
+          "word": "ça dépend de",
+          "translation": "it depends on",
+          "example": "Ça dépend de la situation."
+        },
+        {
+          "word": "en fait",
+          "translation": "in fact",
+          "example": "En fait, c'est simple."
+        },
+        {
+          "word": "remettre en question",
+          "translation": "question",
+          "example": "Nous devons remettre l'idée en question."
+        },
+        {
+          "word": "conclusion",
+          "translation": "conclusion",
+          "example": "Ma conclusion est claire."
+        },
+        {
+          "word": "nuance",
+          "translation": "nuance",
+          "example": "Il y a une nuance importante."
+        },
+        {
+          "word": "convaincant",
+          "translation": "convincing",
+          "example": "L'argument est convaincant."
+        }
+      ],
+      "grammar": {
+        "title": "D'un côté",
+        "explanation": "Balance both sides, then close with a clear conclusion.",
+        "example": "D'un côté, le plan est cher. De l'autre, il est utile, donc ma conclusion est que nous devons attendre."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Que penses-tu de la proposition ?",
+          "translation": "What do you think of the proposal?"
+        },
+        {
+          "speaker": "B",
+          "line": "D'un côté, c'est cher. De l'autre, c'est utile.",
+          "translation": "On the one hand it is expensive. On the other hand it is useful."
+        },
+        {
+          "speaker": "A",
+          "line": "Quelle est ta conclusion ?",
+          "translation": "What is your conclusion?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ça dépend du coût, mais l'argument est convaincant.",
+          "translation": "It depends on the cost, but the argument is convincing."
+        }
+      ],
+      "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",
+      "quiz": [
+        {
+          "question": "'d'un côté' → ?",
+          "options": [
+            "on the one hand",
+            "on the other hand",
+            "it depends on",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'d'un côté' = on the one hand."
+        },
+        {
+          "question": "'de l'autre' → ?",
+          "options": [
+            "on the other hand",
+            "on the one hand",
+            "it depends on",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'de l'autre' = on the other hand."
+        },
+        {
+          "question": "'ça dépend de' → ?",
+          "options": [
+            "it depends on",
+            "on the one hand",
+            "on the other hand",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ça dépend de' = it depends on."
+        },
+        {
+          "question": "'en fait' → ?",
+          "options": [
+            "in fact",
+            "on the one hand",
+            "on the other hand",
+            "it depends on"
+          ],
+          "answerIndex": 0,
+          "explanation": "'en fait' = in fact."
+        }
+      ]
     }
   ],
   "levelExams": [

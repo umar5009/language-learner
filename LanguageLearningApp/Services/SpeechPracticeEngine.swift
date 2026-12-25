@@ -35,10 +35,22 @@ final class SpeechPracticeEngine: ObservableObject {
     private let audioEngine = AVAudioEngine()
     private var pendingSample: SpeechSample = .empty
     private var captureGeneration = 0
+    private var courseId = "ielts_english"
 
     func configure(courseId: String) {
+        self.courseId = courseId
         let locale = VoiceCoach.shared.speechLocale(forCourseId: courseId)
         recognizer = SFSpeechRecognizer(locale: locale) ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+    }
+
+    /// Stops the current capture and clears every heard word so the next sentence starts empty.
+    func reset() {
+        stop()
+        transcript = ""
+        pendingSample = .empty
+        lastSample = .empty
+        accuracyPercent = nil
+        configure(courseId: courseId)
     }
 
     func requestPermissions() async -> Bool {
@@ -65,6 +77,10 @@ final class SpeechPracticeEngine: ObservableObject {
 
     func start(autoStopOnFinal: Bool = true) throws {
         stop()
+        transcript = ""
+        pendingSample = .empty
+        lastSample = .empty
+        configure(courseId: courseId)
         guard let recognizer, recognizer.isAvailable else {
             throw NSError(domain: "SpeechPractice", code: 1, userInfo: [NSLocalizedDescriptionKey: "Recognizer unavailable"])
         }

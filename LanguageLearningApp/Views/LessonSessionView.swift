@@ -7,6 +7,7 @@ struct LessonSessionView: View {
     var customDrills: [DrillItem]? = nil
     var awardsLessonCredit: Bool = true
     var cityNodeIds: [String] = []
+    var onSessionFinished: ((Int, Int) -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var profile: UserProfileStore
@@ -43,6 +44,9 @@ struct LessonSessionView: View {
     @State private var hintShown = false
     @State private var hintLeaving = false
     @State private var hintToken = 0
+    @State private var showingSentenceRule = false
+    @State private var speakArmed = false
+    @State private var speakSettleToken = 0
     @Namespace private var wordFlight
 
     private var placedIds: [UUID] {
@@ -76,7 +80,9 @@ struct LessonSessionView: View {
                             .padding(.horizontal, 18)
                             .padding(.top, 8)
                         Group {
-                            if usesPuzzleBoard {
+                            if current.kind == .compare && showingSentenceRule {
+                                sentenceRuleBoard(current)
+                            } else if usesPuzzleBoard {
                                 puzzleBoard(current)
                             } else if current.kind == .matchPairs {
                                 matchBoard(current)
@@ -119,6 +125,14 @@ struct LessonSessionView: View {
         }
         .preferredColorScheme(.dark)
         .task { await start() }
+        .onChange(of: speech.isRecording) { wasRecording, isRecording in
+            if wasRecording, !isRecording {
+                autoCheckSpeaking()
+            }
+        }
+        .onChange(of: speech.transcript) { _, newValue in
+            scheduleSpeakSettle(newValue)
+        }
         .onDisappear {
             voice.stop()
             speech.stop()
@@ -269,20 +283,7 @@ struct LessonSessionView: View {
                     }
                 }
 
-            if hintNote != nil, !hintShown {
-                Button(action: replayHint) {
-                    Image(systemName: "note.text")
-                        .font(.title3.weight(.bold))
-                        .foregroundStyle(Color(red: 0.24, green: 0.18, blue: 0.06))
-                        .frame(width: 44, height: 44)
-                        .background(Color(red: 1.0, green: 0.93, blue: 0.52))
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .shadow(color: .black.opacity(0.22), radius: 4, y: 2)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Show word hint")
-                .transition(.scale.combined(with: .opacity))
-            }
+            hintNoteButton
         }
         .animation(.spring(response: 0.42, dampingFraction: 0.78), value: hintShown)
     }
@@ -394,9 +395,13 @@ struct LessonSessionView: View {
 
     private func matchBoard(_ item: DrillItem) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(isAlphabetStage ? "Match the letters" : profile.text(.matchWords))
-                .font(.title2.bold())
-                .foregroundStyle(.white)
+            HStack(alignment: .center, spacing: 12) {
+                Text(isAlphabetStage ? "Match the letters" : profile.text(.matchWords))
+                    .font(.title2.bold())
+                    .foregroundStyle(.white)
+                Spacer(minLength: 8)
+                hintNoteButton
+            }
             Text(profile.text(.drawLinesHint))
                 .font(.subheadline)
                 .foregroundStyle(GameTheme.muted)
@@ -420,6 +425,9 @@ struct LessonSessionView: View {
     private func legacyBoard(_ item: DrillItem) -> some View {
         VStack(spacing: 16) {
             promptBlock(item)
+            if item.kind == .compare {
+                hintRecallRow
+            }
             exerciseBody(item)
             Spacer(minLength: 8)
             if checked {
@@ -430,6 +438,114 @@ struct LessonSessionView: View {
         .padding(20)
     }
 
+    private func sentenceRuleBoard(_ item: DrillItem) -> some View {
+        let rule = SentenceRuleCatalog.rule(
+            courseId: course.id,
+            week: week,
+            sentence: item.speakText.isEmpty ? item.answer : item.speakText,
+            uiLanguage: profile.uiLanguageCode
+        )
+        return VStack(alignment: .leading, spacing: 16) {
+            Text(rule.title)
+                .font(.caption.bold())
+                .foregroundStyle(GameTheme.muted)
+            Text("How to make the sentence")
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            hintRecallRow
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Rule")
+                    .font(.caption.bold())
+                    .foregroundStyle(GameTheme.gold)
+                Text(rule.rule)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(GameTheme.card)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+            HStack(spacing: 8) {
+                ForEach(rule.pattern, id: \.self) { part in
+                    Text(part)
+                        .font(.caption.bold())
+                        .foregroundStyle(Color(red: 0.07, green: 0.09, blue: 0.12))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(GameTheme.path)
+                        .clipShape(Capsule())
+                }
+            }
+
+            Button {
+                voice.speak(rule.example, courseId: course.id)
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "speaker.wave.2.fill")
+                        .font(.title3)
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .background(GameTheme.path)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(rule.example)
+                            .font(.title3.bold())
+                            .foregroundStyle(.white)
+                            .minimumScaleFactor(0.7)
+                        Text(rule.english)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(GameTheme.muted)
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+            .buttonStyle(.plain)
+
+            Spacer(minLength: 8)
+            PuzzleCheckButton(
+                title: profile.text(.continueButton),
+                enabled: true,
+                fill: GameTheme.path
+            ) {
+                showingSentenceRule = false
+                questionPop = false
+                withAnimation(.spring(response: 0.42, dampingFraction: 0.78)) {
+                    questionPop = true
+                }
+                presentHint(for: item)
+            }
+        }
+        .padding(20)
+    }
+
+    private var hintRecallRow: some View {
+        HStack {
+            hintNoteButton
+            Spacer(minLength: 0)
+        }
+    }
+
+    @ViewBuilder
+    private var hintNoteButton: some View {
+        if hintNote != nil, !hintShown {
+            Button(action: replayHint) {
+                Image(systemName: "note.text")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Color(red: 0.24, green: 0.18, blue: 0.06))
+                    .frame(width: 44, height: 44)
+                    .background(Color(red: 1.0, green: 0.93, blue: 0.52))
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .shadow(color: .black.opacity(0.22), radius: 4, y: 2)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Show sticky note")
+            .transition(.scale.combined(with: .opacity))
+        }
+    }
+
     private func speakBoard(_ item: DrillItem) -> some View {
         VStack(spacing: 18) {
             Text(profile.text(.sayTheseWords))
@@ -437,7 +553,12 @@ struct LessonSessionView: View {
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button {
+                if speech.isRecording {
+                    speakArmed = false
+                    speech.stop()
+                }
                 voice.speak(item.speakText.isEmpty ? item.prompt : item.speakText, courseId: course.id)
+                Task { await beginSpeakingCapture() }
             } label: {
                 HStack(spacing: 14) {
                     Image(systemName: "speaker.wave.2.fill")
@@ -454,25 +575,34 @@ struct LessonSessionView: View {
                 }
             }
             .buttonStyle(.plain)
-            Text(item.hint)
-                .font(.subheadline)
-                .foregroundStyle(GameTheme.muted)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(alignment: .center, spacing: 12) {
+                Text(item.hint)
+                    .font(.subheadline)
+                    .foregroundStyle(GameTheme.muted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                hintNoteButton
+            }
             speakBody(item)
             Spacer(minLength: 8)
             if checked {
                 feedbackBanner
             }
-            puzzleActions(item)
+            if checked {
+                puzzleActions(item)
+            }
         }
         .padding(20)
     }
 
     private func writeBoard(_ item: DrillItem) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(profile.text(.writeTheAnswer))
-                .font(.title2.bold())
-                .foregroundStyle(.white)
+            HStack(alignment: .center, spacing: 12) {
+                Text(profile.text(.writeTheAnswer))
+                    .font(.title2.bold())
+                    .foregroundStyle(.white)
+                Spacer(minLength: 8)
+                hintNoteButton
+            }
             promptBlock(item)
             TextField(profile.text(.writeHere), text: $typed, axis: .vertical)
                 .textInputAutocapitalization(.sentences)
@@ -497,6 +627,12 @@ struct LessonSessionView: View {
                     checked = false
                     wasCorrect = false
                     shakeWrong = false
+                    if item.kind == .speak {
+                        speech.reset()
+                        speakScore = nil
+                        speakArmed = false
+                        Task { await beginSpeakingCapture() }
+                    }
                 }
                 .font(.headline.weight(.semibold))
                 .frame(maxWidth: .infinity)
@@ -582,18 +718,20 @@ struct LessonSessionView: View {
                 .padding()
                 .background(GameTheme.card)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            Button {
-                Task { await toggleSpeak() }
-            } label: {
-                Label(speech.isRecording ? profile.text(.tapToStop) : profile.text(.tapToSpeak), systemImage: speech.isRecording ? "stop.circle.fill" : "mic.fill")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(speech.isRecording ? GameTheme.heart : GameTheme.path)
-                    .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            if !checked {
+                Button {
+                    Task { await toggleSpeak() }
+                } label: {
+                    Label(speech.isRecording ? profile.text(.tapToStop) : profile.text(.tapToSpeak), systemImage: speech.isRecording ? "stop.circle.fill" : "mic.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(speech.isRecording ? GameTheme.heart : GameTheme.path)
+                        .foregroundStyle(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
             }
-            if let speakScore {
+            if let speakScore, checked {
                 Text("\(profile.text(.accuracy)): \(speakScore)%")
                     .foregroundStyle(GameTheme.gold)
             }
@@ -789,18 +927,33 @@ struct LessonSessionView: View {
             streak: gameStore.streak,
             streakIncreased: gameStore.streak > streakBefore || (streakBefore == 0 && gameStore.streak > 0),
             showChest: stageChestDue,
+            chestReward: stagePrize?.reward ?? 5,
+            playsCompanionVideo: stagePrize?.playsCompanionVideo ?? false,
             outOfHearts: awardsLessonCredit && !gameStore.canAffordQuestion && correctCount < drills.count,
             onChestOpened: {
                 guard !chestAwarded else { return }
                 chestAwarded = true
-                gameStore.openLessonChest()
+                if let prize = stagePrize {
+                    if !gameStore.isPrizeClaimed(prize.id) {
+                        _ = gameStore.claimPrize(prize.id, reward: prize.reward)
+                    }
+                } else {
+                    gameStore.openLessonChest()
+                }
             },
-            onFinished: { dismiss() }
+            onFinished: {
+                onSessionFinished?(correctCount, drills.count)
+                dismiss()
+            }
         )
     }
 
     private var placedTiles: [PuzzleTile] {
         placedIds.compactMap { id in puzzleTiles.first { $0.id == id } }
+    }
+
+    private var stagePrize: PathPrize? {
+        PathPrizeCatalog.prize(for: course, unitIndex: node.unitIndex)
     }
 
     private var canCheck: Bool {
@@ -948,8 +1101,11 @@ struct LessonSessionView: View {
         checked = false
         wasCorrect = false
         speakScore = nil
-        speech.transcript = ""
+        speakArmed = false
+        speakSettleToken += 1
+        speech.reset()
         matchRights = shuffledRights(current?.pairs ?? [])
+        showingSentenceRule = current?.kind == .compare
         if let current {
             switch current.kind {
             case .wordBank:
@@ -968,14 +1124,24 @@ struct LessonSessionView: View {
                 puzzleTiles = []
                 slots = [nil]
             }
-            let spoken = promptSpeech(current)
-            if !spoken.text.isEmpty, current.kind != .matchPairs {
-                voice.speak(spoken.text, courseId: spoken.courseId)
+            if current.kind == .compare {
+                let sentence = current.speakText.isEmpty ? current.answer : current.speakText
+                if !sentence.isEmpty {
+                    voice.speak(sentence, courseId: course.id)
+                }
+            } else {
+                let spoken = promptSpeech(current)
+                if !spoken.text.isEmpty, current.kind != .matchPairs {
+                    voice.speak(spoken.text, courseId: spoken.courseId)
+                }
             }
             withAnimation(.spring(response: 0.42, dampingFraction: 0.78)) {
                 questionPop = true
             }
             presentHint(for: current)
+            if current.kind == .speak {
+                Task { await beginSpeakingCapture() }
+            }
         } else {
             puzzleTiles = []
             hintShown = false
@@ -985,22 +1151,14 @@ struct LessonSessionView: View {
 
     private func presentHint(for item: DrillItem) {
         hintToken += 1
-        let token = hintToken
         hintShown = false
         hintLeaving = false
-        guard !isAlphabetStage, let hint = wordHint(for: item) else {
+        guard let hint = wordHint(for: item) else {
             hintNote = nil
             return
         }
         hintNote = hint
-        withAnimation(.spring(response: 0.48, dampingFraction: 0.72)) {
-            hintShown = true
-        }
-        Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 3_400_000_000)
-            guard token == hintToken else { return }
-            dismissHint()
-        }
+        hintShown = false
     }
 
     private func dismissHint() {
@@ -1033,6 +1191,31 @@ struct LessonSessionView: View {
     }
 
     private func wordHint(for item: DrillItem) -> WordHint? {
+        let language = WordHintCatalog.explanationLanguage(
+            nativeLanguage: profile.uiLanguageCode,
+            learningCourseId: course.id
+        )
+        if isAlphabetStage {
+            if item.kind == .matchPairs {
+                let pairs = item.pairs.map { "\($0.left) = \($0.right)" }.joined(separator: "\n")
+                return WordHint(
+                    word: learningLanguageName,
+                    synonym: pairs,
+                    sentence: "",
+                    sentenceMeaning: pairs,
+                    language: language,
+                    isRule: true
+                )
+            }
+            return WordHint(
+                word: item.prompt,
+                synonym: item.answer,
+                sentence: item.explanation,
+                sentenceMeaning: item.explanation,
+                language: language,
+                isRule: false
+            )
+        }
         let learning: String
         let meaning: String
         switch item.kind {
@@ -1042,8 +1225,32 @@ struct LessonSessionView: View {
         case .selectWord, .wordBank, .fillBlank, .typeListen, .speak:
             learning = item.answer
             meaning = item.prompt
-        case .matchPairs, .compare:
-            return nil
+        case .matchPairs:
+            let pairs = item.pairs.map { pair in
+                let gloss = WordHintCatalog.hint(
+                    learningText: pair.left,
+                    englishMeaning: pair.right,
+                    week: week,
+                    nativeLanguage: profile.uiLanguageCode,
+                    learningCourseId: course.id
+                )?.synonym ?? pair.right
+                return "\(pair.left) = \(gloss)"
+            }.joined(separator: "\n")
+            return WordHint(
+                word: course.name,
+                synonym: pairs,
+                sentence: "",
+                sentenceMeaning: pairs,
+                language: language,
+                isRule: true
+            )
+        case .compare:
+            return SentenceRuleCatalog.hint(
+                courseId: course.id,
+                week: week,
+                sentence: item.speakText.isEmpty ? item.answer : item.speakText,
+                uiLanguage: profile.uiLanguageCode
+            )
         }
         return WordHintCatalog.hint(
             learningText: learning,
@@ -1058,14 +1265,25 @@ struct LessonSessionView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(hint.word)
                 .font(.headline.bold())
-            Text("\(WordHintCatalog.meansLabel(language: hint.language)): \(hint.synonym)")
-                .font(.title3.bold())
-            Text(hint.sentence)
-                .font(.subheadline.weight(.semibold))
+            if hint.isRule {
+                Text(hint.synonym)
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                if !hint.sentence.isEmpty, hint.sentence != hint.synonym {
+                    Text(hint.sentence)
+                        .font(.title3.bold())
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                Text("\(WordHintCatalog.meansLabel(language: hint.language)): \(hint.synonym)")
+                    .font(.title3.bold())
+                Text(hint.sentence)
+                    .font(.subheadline.weight(.semibold))
+            }
         }
         .foregroundStyle(Color(red: 0.24, green: 0.18, blue: 0.06))
         .padding(16)
-        .frame(maxWidth: 280, alignment: .leading)
+        .frame(maxWidth: hint.isRule ? 320 : 280, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 6, style: .continuous)
                 .fill(Color(red: 1.0, green: 0.93, blue: 0.52))
@@ -1142,26 +1360,19 @@ struct LessonSessionView: View {
         questionPop = false
         if index + 1 >= drills.count {
             if awardsLessonCredit {
-                let alreadyCleared = cityNodeIds.isEmpty
-                    ? gameStore.isLessonCompleted(courseId: course.id, nodeId: node.id)
-                    : cityNodeIds.allSatisfy { gameStore.isLessonCompleted(courseId: course.id, nodeId: $0) }
+                let alreadyCleared = gameStore.isLessonCompleted(courseId: course.id, nodeId: node.id)
                 lessonGemReward = alreadyCleared ? 0 : GameStore.lessonGemReward
-                stageChestDue = !alreadyCleared && node.unitIndex % 3 == 0
-                if cityNodeIds.isEmpty {
-                    gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
-                } else {
-                    gameStore.completeCityStage(
-                        courseId: course.id,
-                        nodeIds: cityNodeIds,
-                        primaryNodeId: node.id,
-                        correct: correctCount,
-                        total: drills.count
-                    )
-                }
+                stageChestDue = !alreadyCleared && node.kind == .checkpoint && node.unitIndex % 3 == 0
+                gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
                 let percent = drills.isEmpty ? 0 : Int((Double(correctCount) / Double(drills.count) * 100).rounded())
                 progressStore.recordSkillScore(languageId: course.id, week: week.week, skill: .quiz, percent: percent, course: course)
             } else {
                 gameStore.restorePracticeGems()
+                if onSessionFinished != nil {
+                    onSessionFinished?(correctCount, drills.count)
+                    dismiss()
+                    return
+                }
             }
             finished = true
         } else {
@@ -1215,19 +1426,60 @@ struct LessonSessionView: View {
     private func toggleSpeak() async {
         if speech.isRecording {
             speech.stop()
-            speakScore = speech.score(against: current?.answer ?? "")
+            autoCheckSpeaking()
             return
         }
+        await beginSpeakingCapture(waitForPrompt: false)
+    }
+
+    private func beginSpeakingCapture(waitForPrompt: Bool = true) async {
+        guard current?.kind == .speak, !checked else { return }
+        if waitForPrompt {
+            let deadline = Date().addingTimeInterval(4)
+            while voice.isSpeaking, Date() < deadline {
+                try? await Task.sleep(nanoseconds: 120_000_000)
+            }
+            try? await Task.sleep(nanoseconds: 250_000_000)
+        }
+        guard current?.kind == .speak, !checked, !speech.isRecording else { return }
         let ok = await speech.requestPermissions()
         guard ok else {
             permissionDenied = true
             return
         }
         do {
+            voice.stop()
             try speech.start(autoStopOnFinal: true)
+            speakArmed = true
         } catch {
             permissionDenied = true
         }
+    }
+
+    private func scheduleSpeakSettle(_ transcript: String) {
+        guard speakArmed, current?.kind == .speak, !checked, speech.isRecording else { return }
+        let heard = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !heard.isEmpty else { return }
+        speakSettleToken += 1
+        let token = speakSettleToken
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_400_000_000)
+            guard token == speakSettleToken, speakArmed, !checked, speech.isRecording else { return }
+            let latest = speech.transcript.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !latest.isEmpty else { return }
+            speech.stop()
+            autoCheckSpeaking()
+        }
+    }
+
+    private func autoCheckSpeaking() {
+        guard speakArmed, let current, current.kind == .speak, !checked else { return }
+        let heard = speech.transcript.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !heard.isEmpty else { return }
+        speakArmed = false
+        speakSettleToken += 1
+        speakScore = speech.score(against: current.answer)
+        check(current)
     }
 }
 

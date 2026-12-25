@@ -6,6 +6,7 @@ struct WordHint: Equatable {
     let sentence: String
     let sentenceMeaning: String
     let language: String
+    var isRule: Bool = false
 }
 
 enum WordHintCatalog {
@@ -87,11 +88,15 @@ enum WordHintCatalog {
             synonym: synonym,
             sentence: sentence,
             sentenceMeaning: sentence,
-            language: language
+            language: language,
+            isRule: false
         )
     }
 
     private static let table: [String: [String: String]] = [
+        "Rule": ["es": "Regla", "fr": "Règle", "de": "Regel", "pt": "Regra", "it": "Regola", "cs": "Pravidlo", "fi": "Sääntö", "ja": "ルール", "ko": "규칙", "ar": "قاعدة", "ur": "قاعدہ", "zh": "规则", "hi": "नियम", "sv": "Regel"],
+        "Put the person first, then the verb, then the rest. If a time word comes first, the verb stays second.": ["es": "Pon primero a la persona, luego el verbo y después el resto. Si una palabra de tiempo va primero, el verbo sigue en segundo lugar.", "fr": "Mettez d'abord la personne, puis le verbe, puis le reste. Si un mot de temps vient en premier, le verbe reste en deuxième position.", "de": "Zuerst die Person, dann das Verb, dann der Rest. Steht ein Zeitwort zuerst, bleibt das Verb an zweiter Stelle.", "sv": "Sätt personen först, sedan verbet, sedan resten. Om ett tidsord kommer först står verbet kvar på andra plats."],
+        "If a time word comes first, keep the verb second and put the person after it.": ["es": "Si una palabra de tiempo va primero, deja el verbo en segundo lugar y pon a la persona después.", "fr": "Si un mot de temps vient en premier, gardez le verbe en deuxième position et placez la personne après.", "de": "Steht ein Zeitwort zuerst, bleibt das Verb an zweiter Stelle und die Person folgt danach.", "sv": "Om ett tidsord kommer först, behåll verbet på andra plats och sätt personen efter."],
         "a basic food": ["es": "un alimento básico", "fr": "un aliment de base", "de": "ein Grundnahrungsmittel", "pt": "um alimento básico", "it": "un cibo di base", "cs": "základní potravina", "fi": "perusruoka", "ja": "基本的な食べ物", "ko": "기본 음식", "ar": "طعام أساسي", "ur": "بنیادی خوراک", "zh": "基本食物", "hi": "मूल भोजन", "sv": "en basmat"],
         "A coffee, please.": ["es": "Un café, por favor.", "fr": "Un café, s'il vous plaît.", "de": "Einen Kaffee, bitte.", "pt": "Um café, por favor.", "it": "Un caffè, per favore.", "cs": "Kávu, prosím.", "fi": "Kahvi, kiitos.", "ja": "コーヒーをください。", "ko": "커피 주세요.", "ar": "قهوة من فضلك.", "ur": "ایک کافی، براہ کرم۔", "zh": "请给我一杯咖啡。", "hi": "एक कॉफ़ी, कृपया।", "sv": "En kaffe, tack."],
         "a coffee, please.": ["es": "Un café, por favor.", "fr": "Un café, s'il vous plaît.", "de": "Einen Kaffee, bitte.", "pt": "Um café, por favor.", "it": "Un caffè, per favore.", "cs": "Kávu, prosím.", "fi": "Kahvi, kiitos.", "ja": "コーヒーをください。", "ko": "커피 주세요.", "ar": "قهوة من فضلك.", "ur": "ایک کافی، براہ کرم۔", "zh": "请给我一杯咖啡。", "hi": "एक कॉफ़ी, कृपया।", "sv": "En kaffe, tack."],

@@ -359,10 +359,10 @@ enum L10n {
             "en": "We'll keep the first lessons comfortable for your age."
         ],
         .chooseLevelTitle: [
-            "en": "Where do you want to start?"
+            "en": "Which level are you?"
         ],
         .chooseLevelSubtitle: [
-            "en": "New learners begin with letters and first words. Sentences come later."
+            "en": "Choose A1 to C2, or let the app find your level with a short test."
         ],
         .welcomeTitle: [
             "en": "Learn a language your way"

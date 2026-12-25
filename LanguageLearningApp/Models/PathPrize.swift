@@ -5,6 +5,7 @@ struct PathPrize: Identifiable, Hashable {
     let afterNodeId: String
     let imageName: String
     let reward: Int
+    let playsCompanionVideo: Bool
 }
 
 enum PathPrizeCatalog {
@@ -21,7 +22,7 @@ enum PathPrizeCatalog {
         "PrizeGemPurple"
     ]
 
-    static let rewards = [5, 6, 7, 8, 10, 12, 8, 10, 15, 12]
+    static let rewards = [5, 10, 7, 8, 10, 12, 8, 10, 15, 12]
 
     static func prizes(for course: LanguageCourse) -> [PathPrize] {
         var prizes: [PathPrize] = []
@@ -33,7 +34,8 @@ enum PathPrizeCatalog {
                     id: "\(course.id)#prize-\(node.id)",
                     afterNodeId: node.id,
                     imageName: images[index % images.count],
-                    reward: rewards[index % rewards.count]
+                    reward: rewards[index % rewards.count],
+                    playsCompanionVideo: index == 1
                 )
             )
             index += 1
@@ -43,5 +45,11 @@ enum PathPrizeCatalog {
 
     static func nextPrize(for course: LanguageCourse, claimed: Set<String>) -> PathPrize? {
         prizes(for: course).first { !claimed.contains($0.id) }
+    }
+
+    static func prize(for course: LanguageCourse, unitIndex: Int) -> PathPrize? {
+        prizes(for: course).first { prize in
+            LessonPathBuilder.units(for: course).first { $0.nodes.last?.id == prize.afterNodeId }?.index == unitIndex
+        }
     }
 }

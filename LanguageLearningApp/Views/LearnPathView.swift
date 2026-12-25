@@ -6,7 +6,7 @@ struct LearnPathView: View {
     @EnvironmentObject var profile: UserProfileStore
     @EnvironmentObject var gameStore: GameStore
 
-    @State private var activeNode: LessonNode?
+    @State private var activeUnit: LessonUnit?
     @State private var showLivesAlert = false
     @State private var showStreak = false
     @State private var walkCue = 0
@@ -40,19 +40,15 @@ struct LearnPathView: View {
                     .padding(.bottom, 10)
             }
             .navigationBarHidden(true)
-            .fullScreenCover(item: $activeNode, onDismiss: {
+            .fullScreenCover(item: $activeUnit, onDismiss: {
                 walkCue += 1
-            }) { node in
-                if let week = LessonPathBuilder.week(for: node, in: course) {
-                    LessonSessionView(
-                        course: course,
-                        week: week,
-                        node: node,
-                        cityNodeIds: LessonPathBuilder.units(for: course)
-                            .first(where: { $0.nodes.contains(where: { $0.id == node.id }) })?
-                            .nodes.map(\.id) ?? [node.id]
-                    )
-                }
+            }) { unit in
+                CityModuleView(
+                    course: course,
+                    unit: unit,
+                    cityName: cityName(for: unit),
+                    onClose: { activeUnit = nil }
+                )
             }
             .sheet(isPresented: $showStreak) {
                 StreakCalendarView()
@@ -63,10 +59,6 @@ struct LearnPathView: View {
                 Text(profile.text(.heartsEmptyHint))
             }
             .onAppear {
-                gameStore.reconcileCityStages(
-                    courseId: course.id,
-                    units: LessonPathBuilder.units(for: course).map { ($0.id, $0.nodes.map(\.id)) }
-                )
                 progressFill = 0
                 withAnimation(.easeInOut(duration: 1.1).delay(0.25)) {
                     progressFill = Double(progressPercent) / 100
@@ -165,7 +157,7 @@ struct LearnPathView: View {
                 Text("Your progress in \(course.name)")
                     .font(.subheadline.bold())
                     .foregroundStyle(Color(red: 0.12, green: 0.20, blue: 0.22))
-                Text(progressPercent >= 100 ? "Course complete" : "You're on a good path")
+                Text(progressPercent >= 100 ? "Course complete" : currentModuleLabel)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 GeometryReader { geo in
@@ -184,7 +176,7 @@ struct LearnPathView: View {
                     .foregroundStyle(GameTheme.gold)
                 Text("\(completedLessons)")
                     .font(.headline.bold())
-                Text("LESSONS")
+                Text("POINTS")
                     .font(.system(size: 8, weight: .bold))
                     .foregroundStyle(.secondary)
             }
@@ -196,20 +188,26 @@ struct LearnPathView: View {
         .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
     }
 
+    private var currentModuleLabel: String {
+        let units = LessonPathBuilder.units(for: course)
+        if let unit = units.first(where: { !gameStore.isUnitCleared(courseId: course.id, nodeIds: $0.nodes.map(\.id)) }) {
+            return "Module \(unit.index) · \(cityName(for: unit))"
+        }
+        return "You're on a good path"
+    }
+
+    private func cityName(for unit: LessonUnit) -> String {
+        let stops = CountryMapCatalog.plan(for: course.id).stops
+        let index = max(unit.index - 1, 0)
+        return stops.indices.contains(index) ? stops[index].name : unit.title
+    }
+
     private func openStage(_ unit: LessonUnit) {
         let cleared = gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
-        let next = stageNode(for: unit)
         if !cleared && !gameStore.canAffordQuestion {
             showLivesAlert = true
             return
         }
-        activeNode = next
-    }
-
-    private func stageNode(for unit: LessonUnit) -> LessonNode {
-        if unit.index <= 1 {
-            return unit.nodes.first ?? unit.nodes[0]
-        }
-        return unit.nodes.first(where: { $0.kind == .review }) ?? unit.nodes[0]
+        activeUnit = unit
     }
 }

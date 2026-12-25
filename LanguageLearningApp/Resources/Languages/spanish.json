@@ -3,8 +3,8 @@
   "name": "Spanish",
   "flagEmoji": "🇪🇸",
   "institute": "Instituto Cervantes (Spanish Ministry of Education)",
-  "framework": "CEFR Pre-A1 → B2",
-  "description": "A stage-by-stage Spanish course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
+  "framework": "CEFR Pre-A1 → C2",
+  "description": "A module course in Spanish: letters to opinions, then work, study, and debate. Each city is one module with a final test.",
   "weeks": [
     {
       "week": 1,
@@ -11138,6 +11138,250 @@
           }
         ]
       }
+    },
+    {
+      "week": 10,
+      "level": "C1 · Work and study",
+      "title": "Trabajo y estudios",
+      "focus": "Talk about work, study, and experience with a reason.",
+      "vocabulary": [
+        {
+          "word": "trabajo",
+          "translation": "work",
+          "example": "Tengo un trabajo nuevo."
+        },
+        {
+          "word": "estudios",
+          "translation": "studies",
+          "example": "Mis estudios llevan tiempo."
+        },
+        {
+          "word": "experiencia",
+          "translation": "experience",
+          "example": "Tengo experiencia en esto."
+        },
+        {
+          "word": "solicitar",
+          "translation": "apply",
+          "example": "Quiero solicitar el puesto."
+        },
+        {
+          "word": "horario",
+          "translation": "schedule",
+          "example": "Mi horario está lleno."
+        },
+        {
+          "word": "reunión",
+          "translation": "meeting",
+          "example": "Tenemos una reunión a las nueve."
+        },
+        {
+          "word": "fecha límite",
+          "translation": "deadline",
+          "example": "La fecha límite es el viernes."
+        },
+        {
+          "word": "mejorar",
+          "translation": "improve",
+          "example": "Quiero mejorar mi español."
+        }
+      ],
+      "grammar": {
+        "title": "He trabajado",
+        "explanation": "Use he plus the participle for experience, then porque for the reason.",
+        "example": "He trabajado aquí dos años porque quiero aprender más."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿Qué haces ahora?",
+          "translation": "What are you doing now?"
+        },
+        {
+          "speaker": "B",
+          "line": "He trabajado aquí dos años porque quiero aprender más.",
+          "translation": "I have worked here for two years because I want to learn more."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Cómo van los estudios?",
+          "translation": "How are the studies going?"
+        },
+        {
+          "speaker": "B",
+          "line": "Bien. Quiero mejorar mi horario antes de la reunión.",
+          "translation": "Good. I want to improve my schedule before the meeting."
+        }
+      ],
+      "cultureNote": "Talk about work, study, and experience with a reason.",
+      "quiz": [
+        {
+          "question": "'trabajo' → ?",
+          "options": [
+            "work",
+            "studies",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'trabajo' = work."
+        },
+        {
+          "question": "'estudios' → ?",
+          "options": [
+            "studies",
+            "work",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'estudios' = studies."
+        },
+        {
+          "question": "'experiencia' → ?",
+          "options": [
+            "experience",
+            "work",
+            "studies",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'experiencia' = experience."
+        },
+        {
+          "question": "'solicitar' → ?",
+          "options": [
+            "apply",
+            "work",
+            "studies",
+            "experience"
+          ],
+          "answerIndex": 0,
+          "explanation": "'solicitar' = apply."
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "level": "C2 · Nuance and debate",
+      "title": "Matices y debate",
+      "focus": "Balance two sides of an idea and close with a clear conclusion.",
+      "vocabulary": [
+        {
+          "word": "por un lado",
+          "translation": "on the one hand",
+          "example": "Por un lado es caro."
+        },
+        {
+          "word": "por otro lado",
+          "translation": "on the other hand",
+          "example": "Por otro lado es útil."
+        },
+        {
+          "word": "depende de",
+          "translation": "it depends on",
+          "example": "Depende de la situación."
+        },
+        {
+          "word": "de hecho",
+          "translation": "in fact",
+          "example": "De hecho es sencillo."
+        },
+        {
+          "word": "cuestionar",
+          "translation": "question",
+          "example": "Debemos cuestionar la idea."
+        },
+        {
+          "word": "conclusión",
+          "translation": "conclusion",
+          "example": "Mi conclusión es clara."
+        },
+        {
+          "word": "matiz",
+          "translation": "nuance",
+          "example": "Hay un matiz importante."
+        },
+        {
+          "word": "convincente",
+          "translation": "convincing",
+          "example": "El argumento es convincente."
+        }
+      ],
+      "grammar": {
+        "title": "Por un lado",
+        "explanation": "Balance both sides, then close with a clear conclusion.",
+        "example": "Por un lado el plan es caro. Por otro lado es útil, así que mi conclusión es que debemos esperar."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿Qué opinas de la propuesta?",
+          "translation": "What do you think of the proposal?"
+        },
+        {
+          "speaker": "B",
+          "line": "Por un lado es cara. Por otro lado es útil.",
+          "translation": "On the one hand it is expensive. On the other hand it is useful."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Cuál es tu conclusión?",
+          "translation": "What is your conclusion?"
+        },
+        {
+          "speaker": "B",
+          "line": "Depende del coste, pero el argumento es convincente.",
+          "translation": "It depends on the cost, but the argument is convincing."
+        }
+      ],
+      "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",
+      "quiz": [
+        {
+          "question": "'por un lado' → ?",
+          "options": [
+            "on the one hand",
+            "on the other hand",
+            "it depends on",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'por un lado' = on the one hand."
+        },
+        {
+          "question": "'por otro lado' → ?",
+          "options": [
+            "on the other hand",
+            "on the one hand",
+            "it depends on",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'por otro lado' = on the other hand."
+        },
+        {
+          "question": "'depende de' → ?",
+          "options": [
+            "it depends on",
+            "on the one hand",
+            "on the other hand",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'depende de' = it depends on."
+        },
+        {
+          "question": "'de hecho' → ?",
+          "options": [
+            "in fact",
+            "on the one hand",
+            "on the other hand",
+            "it depends on"
+          ],
+          "answerIndex": 0,
+          "explanation": "'de hecho' = in fact."
+        }
+      ]
     }
   ],
   "levelExams": [

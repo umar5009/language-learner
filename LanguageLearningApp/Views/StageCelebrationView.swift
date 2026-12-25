@@ -7,6 +7,8 @@ struct StageCelebrationView: View {
     let streak: Int
     let streakIncreased: Bool
     let showChest: Bool
+    var chestReward: Int = 5
+    var playsCompanionVideo: Bool = false
     var outOfHearts: Bool = false
     let onChestOpened: () -> Void
     let onFinished: () -> Void
@@ -21,6 +23,7 @@ struct StageCelebrationView: View {
     @State private var mascotIn = false
     @State private var flamePulse = false
     @State private var chestOpen = false
+    @State private var chestOverlay = false
     @State private var rewardLift = false
     @State private var shownStreak = 0
     @State private var heartDrop = false
@@ -74,6 +77,14 @@ struct StageCelebrationView: View {
                         .padding(.horizontal, 22)
                         .padding(.bottom, 18)
                 }
+            }
+
+            if chestOverlay {
+                JewelBoxOpenOverlay(rewardText: "+\(chestReward) gems", autoDismiss: false, playsCompanionVideo: playsCompanionVideo) {
+                    chestOverlay = false
+                    onFinished()
+                }
+                .zIndex(2)
             }
         }
         .onAppear {
@@ -448,14 +459,8 @@ struct StageCelebrationView: View {
 
     private var chestBlock: some View {
         VStack(spacing: 16) {
-            if chestOpen {
-                AnimatedGIFView(resource: "chest_gem_reward")
-                    .frame(height: 280)
-                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            } else {
-                RewardChestIcon(open: false, glow: true)
-                    .onTapGesture { openChest() }
-            }
+            RewardChestIcon(open: chestOpen, glow: true)
+                .onTapGesture { openChest() }
             Text(chestOpen ? "Chest opened" : "A reward chest is waiting")
                 .font(.title.bold())
                 .foregroundStyle(GameTheme.text)
@@ -465,7 +470,7 @@ struct StageCelebrationView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 28, height: 28)
-                    Text("+5 gems")
+                    Text("+\(chestReward) gems")
                         .font(.title2.bold())
                         .foregroundStyle(GameTheme.gem)
                 }
@@ -565,8 +570,8 @@ struct StageCelebrationView: View {
         guard !chestOpen else { return }
         withAnimation(.spring(response: 0.5, dampingFraction: 0.62)) {
             chestOpen = true
+            chestOverlay = true
         }
-        AnswerSoundPlayer.shared.playChestOpen()
         onChestOpened()
         withAnimation(.spring(response: 0.5, dampingFraction: 0.7).delay(0.12)) {
             rewardLift = true

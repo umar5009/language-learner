@@ -3,8 +3,8 @@
   "name": "German",
   "flagEmoji": "🇩🇪",
   "institute": "Goethe-Institut",
-  "framework": "CEFR Pre-A1 → B2",
-  "description": "A stage-by-stage German course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
+  "framework": "CEFR Pre-A1 → C2",
+  "description": "A module course in German: letters to opinions, then work, study, and debate. Each city is one module with a final test.",
   "weeks": [
     {
       "week": 1,
@@ -11138,6 +11138,250 @@
           }
         ]
       }
+    },
+    {
+      "week": 10,
+      "level": "C1 · Work and study",
+      "title": "Arbeit und Studium",
+      "focus": "Talk about work, study, and experience with a reason.",
+      "vocabulary": [
+        {
+          "word": "Arbeit",
+          "translation": "work",
+          "example": "Ich habe eine neue Arbeit."
+        },
+        {
+          "word": "Studium",
+          "translation": "studies",
+          "example": "Mein Studium braucht Zeit."
+        },
+        {
+          "word": "Erfahrung",
+          "translation": "experience",
+          "example": "Ich habe Erfahrung damit."
+        },
+        {
+          "word": "bewerben",
+          "translation": "apply",
+          "example": "Ich möchte mich um die Stelle bewerben."
+        },
+        {
+          "word": "Zeitplan",
+          "translation": "schedule",
+          "example": "Mein Zeitplan ist voll."
+        },
+        {
+          "word": "Besprechung",
+          "translation": "meeting",
+          "example": "Wir haben eine Besprechung um neun."
+        },
+        {
+          "word": "Frist",
+          "translation": "deadline",
+          "example": "Die Frist ist am Freitag."
+        },
+        {
+          "word": "verbessern",
+          "translation": "improve",
+          "example": "Ich möchte mein Deutsch verbessern."
+        }
+      ],
+      "grammar": {
+        "title": "Ich habe gearbeitet",
+        "explanation": "Use the perfect for experience, then weil and send the verb to the end.",
+        "example": "Ich habe hier zwei Jahre gearbeitet, weil ich mehr lernen möchte."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Was machst du jetzt?",
+          "translation": "What are you doing now?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ich habe hier zwei Jahre gearbeitet, weil ich mehr lernen möchte.",
+          "translation": "I have worked here for two years because I want to learn more."
+        },
+        {
+          "speaker": "A",
+          "line": "Wie läuft das Studium?",
+          "translation": "How are the studies going?"
+        },
+        {
+          "speaker": "B",
+          "line": "Gut. Ich möchte meinen Zeitplan vor der Besprechung verbessern.",
+          "translation": "Good. I want to improve my schedule before the meeting."
+        }
+      ],
+      "cultureNote": "Talk about work, study, and experience with a reason.",
+      "quiz": [
+        {
+          "question": "'Arbeit' → ?",
+          "options": [
+            "work",
+            "studies",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Arbeit' = work."
+        },
+        {
+          "question": "'Studium' → ?",
+          "options": [
+            "studies",
+            "work",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Studium' = studies."
+        },
+        {
+          "question": "'Erfahrung' → ?",
+          "options": [
+            "experience",
+            "work",
+            "studies",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Erfahrung' = experience."
+        },
+        {
+          "question": "'bewerben' → ?",
+          "options": [
+            "apply",
+            "work",
+            "studies",
+            "experience"
+          ],
+          "answerIndex": 0,
+          "explanation": "'bewerben' = apply."
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "level": "C2 · Nuance and debate",
+      "title": "Nuancen und Debatte",
+      "focus": "Balance two sides of an idea and close with a clear conclusion.",
+      "vocabulary": [
+        {
+          "word": "einerseits",
+          "translation": "on the one hand",
+          "example": "Einerseits ist es teuer."
+        },
+        {
+          "word": "andererseits",
+          "translation": "on the other hand",
+          "example": "Andererseits ist es nützlich."
+        },
+        {
+          "word": "es hängt davon ab",
+          "translation": "it depends",
+          "example": "Es hängt von der Situation ab."
+        },
+        {
+          "word": "eigentlich",
+          "translation": "in fact",
+          "example": "Eigentlich ist es einfach."
+        },
+        {
+          "word": "hinterfragen",
+          "translation": "question",
+          "example": "Wir sollten die Idee hinterfragen."
+        },
+        {
+          "word": "Schlussfolgerung",
+          "translation": "conclusion",
+          "example": "Meine Schlussfolgerung ist klar."
+        },
+        {
+          "word": "Nuance",
+          "translation": "nuance",
+          "example": "Es gibt eine wichtige Nuance."
+        },
+        {
+          "word": "überzeugend",
+          "translation": "convincing",
+          "example": "Das Argument ist überzeugend."
+        }
+      ],
+      "grammar": {
+        "title": "Einerseits",
+        "explanation": "Balance both sides, then close with a clear conclusion.",
+        "example": "Einerseits ist der Plan teuer. Andererseits ist er nützlich, also ist meine Schlussfolgerung, dass wir warten sollten."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Was hältst du von dem Vorschlag?",
+          "translation": "What do you think of the proposal?"
+        },
+        {
+          "speaker": "B",
+          "line": "Einerseits ist er teuer. Andererseits ist er nützlich.",
+          "translation": "On the one hand it is expensive. On the other hand it is useful."
+        },
+        {
+          "speaker": "A",
+          "line": "Was ist deine Schlussfolgerung?",
+          "translation": "What is your conclusion?"
+        },
+        {
+          "speaker": "B",
+          "line": "Es hängt von den Kosten ab, aber das Argument ist überzeugend.",
+          "translation": "It depends on the cost, but the argument is convincing."
+        }
+      ],
+      "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",
+      "quiz": [
+        {
+          "question": "'einerseits' → ?",
+          "options": [
+            "on the one hand",
+            "on the other hand",
+            "it depends",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'einerseits' = on the one hand."
+        },
+        {
+          "question": "'andererseits' → ?",
+          "options": [
+            "on the other hand",
+            "on the one hand",
+            "it depends",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'andererseits' = on the other hand."
+        },
+        {
+          "question": "'es hängt davon ab' → ?",
+          "options": [
+            "it depends",
+            "on the one hand",
+            "on the other hand",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'es hängt davon ab' = it depends."
+        },
+        {
+          "question": "'eigentlich' → ?",
+          "options": [
+            "in fact",
+            "on the one hand",
+            "on the other hand",
+            "it depends"
+          ],
+          "answerIndex": 0,
+          "explanation": "'eigentlich' = in fact."
+        }
+      ]
     }
   ],
   "levelExams": [

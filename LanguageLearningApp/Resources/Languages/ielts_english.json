@@ -3,8 +3,8 @@
   "name": "English",
   "flagEmoji": "🇬🇧",
   "institute": "LinguaPath English",
-  "framework": "CEFR Pre-A1 → B2",
-  "description": "A stage-by-stage English course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
+  "framework": "CEFR Pre-A1 → C2",
+  "description": "A module course in English: letters to opinions, then work, study, and debate. Each city is one module with a final test.",
   "weeks": [
     {
       "week": 1,
@@ -11417,6 +11417,250 @@
           }
         ]
       }
+    },
+    {
+      "week": 10,
+      "level": "C1 · Work and study",
+      "title": "Work and study",
+      "focus": "Talk about work, study, and experience with a reason.",
+      "vocabulary": [
+        {
+          "word": "work",
+          "translation": "work",
+          "example": "I have a new job."
+        },
+        {
+          "word": "studies",
+          "translation": "studies",
+          "example": "My studies take time."
+        },
+        {
+          "word": "experience",
+          "translation": "experience",
+          "example": "I have experience with this."
+        },
+        {
+          "word": "apply",
+          "translation": "apply",
+          "example": "I want to apply for the job."
+        },
+        {
+          "word": "schedule",
+          "translation": "schedule",
+          "example": "My schedule is full."
+        },
+        {
+          "word": "meeting",
+          "translation": "meeting",
+          "example": "We have a meeting at nine."
+        },
+        {
+          "word": "deadline",
+          "translation": "deadline",
+          "example": "The deadline is Friday."
+        },
+        {
+          "word": "improve",
+          "translation": "improve",
+          "example": "I want to improve my English."
+        }
+      ],
+      "grammar": {
+        "title": "I have worked",
+        "explanation": "Use have plus the past participle for experience, then because for the reason.",
+        "example": "I have worked here for two years because I want to learn more."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "What are you doing now?",
+          "translation": "What are you doing now?"
+        },
+        {
+          "speaker": "B",
+          "line": "I have worked here for two years because I want to learn more.",
+          "translation": "I have worked here for two years because I want to learn more."
+        },
+        {
+          "speaker": "A",
+          "line": "How are your studies going?",
+          "translation": "How are your studies going?"
+        },
+        {
+          "speaker": "B",
+          "line": "Good. I want to improve my schedule before the meeting.",
+          "translation": "Good. I want to improve my schedule before the meeting."
+        }
+      ],
+      "cultureNote": "Talk about work, study, and experience with a reason.",
+      "quiz": [
+        {
+          "question": "'work' → ?",
+          "options": [
+            "work",
+            "studies",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'work' = work."
+        },
+        {
+          "question": "'studies' → ?",
+          "options": [
+            "studies",
+            "work",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'studies' = studies."
+        },
+        {
+          "question": "'experience' → ?",
+          "options": [
+            "experience",
+            "work",
+            "studies",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'experience' = experience."
+        },
+        {
+          "question": "'apply' → ?",
+          "options": [
+            "apply",
+            "work",
+            "studies",
+            "experience"
+          ],
+          "answerIndex": 0,
+          "explanation": "'apply' = apply."
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "level": "C2 · Nuance and debate",
+      "title": "Nuance and debate",
+      "focus": "Balance two sides of an idea and close with a clear conclusion.",
+      "vocabulary": [
+        {
+          "word": "on the one hand",
+          "translation": "on the one hand",
+          "example": "On the one hand, it is expensive."
+        },
+        {
+          "word": "on the other hand",
+          "translation": "on the other hand",
+          "example": "On the other hand, it is useful."
+        },
+        {
+          "word": "it depends on",
+          "translation": "it depends on",
+          "example": "It depends on the situation."
+        },
+        {
+          "word": "in fact",
+          "translation": "in fact",
+          "example": "In fact, it is simple."
+        },
+        {
+          "word": "question",
+          "translation": "question",
+          "example": "We should question the idea."
+        },
+        {
+          "word": "conclusion",
+          "translation": "conclusion",
+          "example": "My conclusion is clear."
+        },
+        {
+          "word": "nuance",
+          "translation": "nuance",
+          "example": "There is an important nuance."
+        },
+        {
+          "word": "convincing",
+          "translation": "convincing",
+          "example": "The argument is convincing."
+        }
+      ],
+      "grammar": {
+        "title": "On the one hand",
+        "explanation": "Balance both sides, then close with a clear conclusion.",
+        "example": "On the one hand the plan is expensive. On the other hand it is useful, so my conclusion is that we should wait."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "What do you think of the proposal?",
+          "translation": "What do you think of the proposal?"
+        },
+        {
+          "speaker": "B",
+          "line": "On the one hand it is expensive. On the other hand it is useful.",
+          "translation": "On the one hand it is expensive. On the other hand it is useful."
+        },
+        {
+          "speaker": "A",
+          "line": "What is your conclusion?",
+          "translation": "What is your conclusion?"
+        },
+        {
+          "speaker": "B",
+          "line": "It depends on the cost, but the argument is convincing.",
+          "translation": "It depends on the cost, but the argument is convincing."
+        }
+      ],
+      "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",
+      "quiz": [
+        {
+          "question": "'on the one hand' → ?",
+          "options": [
+            "on the one hand",
+            "on the other hand",
+            "it depends on",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'on the one hand' = on the one hand."
+        },
+        {
+          "question": "'on the other hand' → ?",
+          "options": [
+            "on the other hand",
+            "on the one hand",
+            "it depends on",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'on the other hand' = on the other hand."
+        },
+        {
+          "question": "'it depends on' → ?",
+          "options": [
+            "it depends on",
+            "on the one hand",
+            "on the other hand",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'it depends on' = it depends on."
+        },
+        {
+          "question": "'in fact' → ?",
+          "options": [
+            "in fact",
+            "on the one hand",
+            "on the other hand",
+            "it depends on"
+          ],
+          "answerIndex": 0,
+          "explanation": "'in fact' = in fact."
+        }
+      ]
     }
   ],
   "levelExams": [

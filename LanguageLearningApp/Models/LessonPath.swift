@@ -82,7 +82,7 @@ enum LessonPathBuilder {
                 node(week: week, unit: unitIndex, kind: .grammar, title: "Grammar", subtitle: week.grammar.title),
                 node(week: week, unit: unitIndex, kind: .listenSpeak, title: "Listen & speak", subtitle: "Hear it, then say it"),
                 node(week: week, unit: unitIndex, kind: .review, title: "Unit review", subtitle: "Mix of this unit"),
-                node(week: week, unit: unitIndex, kind: .checkpoint, title: "Checkpoint", subtitle: "Unlock the next unit")
+                node(week: week, unit: unitIndex, kind: .checkpoint, title: "Module test", subtitle: "Listen, speak, write, and boxes")
             ]
             return LessonUnit(
                 id: "u\(week.week)",
@@ -121,6 +121,9 @@ enum LessonPathBuilder {
     }
 
     static func drills(for node: LessonNode, week: CourseWeek, course: LanguageCourse, recentPercent: Int = 0) -> [DrillItem] {
+        if node.kind == .checkpoint {
+            return moduleTestDrills(week: week, course: course, node: node)
+        }
         let band = CourseStartCatalog.band(unitIndex: node.unitIndex, ageBand: UserProfileStore.shared.ageBand)
         switch band {
         case .alphabet:
@@ -182,6 +185,133 @@ enum LessonPathBuilder {
             items.append(contentsOf: listenSpeakDrills(week: week, lang: lang, course: course).prefix(2))
         }
         return Array(items.shuffled().prefix(10))
+    }
+
+    static func placementDrills(for course: LanguageCourse) -> [DrillItem] {
+        let weeks = [2, 5, 7, 9, 10, 11].compactMap { number in course.weeks.first { $0.week == number } }
+        let source = weeks.isEmpty ? Array(course.weeks.prefix(3)) : weeks
+        var items: [DrillItem] = []
+        for week in source {
+            let node = LessonNode(
+                id: "place-\(week.week)",
+                unitIndex: week.week,
+                weekNumber: week.week,
+                kind: .checkpoint,
+                title: "Module test",
+                subtitle: ""
+            )
+            items.append(contentsOf: moduleTestDrills(week: week, course: course, node: node).prefix(2))
+        }
+        return Array(items.prefix(12))
+    }
+
+    private static func moduleTestDrills(week: CourseWeek, course: LanguageCourse, node: LessonNode) -> [DrillItem] {
+        let lang = GrammarCoach.languageCode(forCourseId: course.id)
+        let band = CourseStartCatalog.band(unitIndex: node.unitIndex, ageBand: UserProfileStore.shared.ageBand)
+        var items: [DrillItem] = []
+
+        if band == .alphabet {
+            let nativeLanguage = UserProfileStore.shared.uiLanguageCode
+            let pairs = CourseStartCatalog.letterPairs(learningCourseId: course.id, nativeLanguage: nativeLanguage)
+            let nativePool = CourseStartCatalog.glyphs(forLanguage: nativeLanguage).map(\.form)
+            for (idx, pair) in pairs.prefix(2).enumerated() {
+                items.append(letterDrill(
+                    id: "\(node.id)-listen-\(idx)",
+                    kind: .listenSelect,
+                    prompt: pair.learnForm,
+                    hint: "Listen, then choose",
+                    speakText: pair.learnSpoken,
+                    answer: pair.nativeForm,
+                    pool: nativePool,
+                    explanation: "\(pair.learnForm) matches \(pair.nativeForm)."
+                ))
+            }
+            if let pair = pairs.first {
+                items.append(speakDrill(id: "\(node.id)-speak", text: pair.learnSpoken, hint: pair.learnForm))
+                items.append(writeDrill(id: "\(node.id)-write", prompt: "Type the letter you hear", answer: pair.learnUpper))
+                items.append(letterDrill(
+                    id: "\(node.id)-box",
+                    kind: .selectWord,
+                    prompt: pair.nativeForm,
+                    hint: "Choose the matching letter",
+                    speakText: pair.nativeSpoken,
+                    answer: pair.learnForm,
+                    pool: pairs.map(\.learnForm),
+                    explanation: "\(pair.nativeForm) matches \(pair.learnForm)."
+                ))
+            }
+            return items
+        }
+
+        let listenLines = week.dialogue.isEmpty
+            ? week.vocabulary.prefix(2).map { DialogueLine(speaker: "A", line: $0.word, translation: $0.translation) }
+            : Array(week.dialogue.prefix(2))
+        for (idx, line) in listenLines.enumerated() {
+            items.append(DrillItem(
+                id: "\(node.id)-listen-\(idx)",
+                kind: .listenSelect,
+                prompt: line.line,
+                hint: "Listen, then choose",
+                speakText: line.line,
+                options: distractors(correct: line.translation, pool: week.dialogue.map(\.translation) + week.vocabulary.map(\.translation), count: 3),
+                answer: line.translation,
+                tiles: [],
+                pairs: [],
+                compareLeft: "",
+                compareRight: "",
+                explanation: "\(line.line) = \(line.translation)"
+            ))
+        }
+
+        let speakText: String
+        let speakHint: String
+        let writePrompt: String
+        let writeAnswer: String
+        if band == .words {
+            let word = week.vocabulary.first
+            speakText = word?.word ?? week.title
+            speakHint = word?.translation ?? "Say this word"
+            writePrompt = word?.translation ?? "Write the word"
+            writeAnswer = word?.word ?? week.title
+        } else {
+            speakText = week.dialogue.first?.line ?? week.grammar.example
+            speakHint = week.dialogue.first?.translation ?? "Say this sentence"
+            writePrompt = week.dialogue.dropFirst().first?.translation ?? week.dialogue.first?.translation ?? "Write this sentence"
+            writeAnswer = week.dialogue.dropFirst().first?.line ?? week.dialogue.first?.line ?? week.grammar.example
+        }
+        items.append(speakDrill(id: "\(node.id)-speak-1", text: speakText, hint: speakHint))
+        if band != .words, let second = week.dialogue.dropFirst().first {
+            items.append(speakDrill(id: "\(node.id)-speak-2", text: second.line, hint: second.translation))
+        }
+        items.append(writeDrill(id: "\(node.id)-write", prompt: writePrompt, answer: writeAnswer))
+
+        let boxLimit = band == .words ? 1 : stageBoxLimit(week: week, unitIndex: node.unitIndex)
+        let beginner = band == .words
+        if let word = week.vocabulary.first(where: { tokens(for: $0.word, languageCode: lang).count <= boxLimit }) ?? week.vocabulary.first {
+            items.append(puzzleDrill(
+                id: "\(node.id)-box-1",
+                piece: piece(from: word, lang: lang, beginner: beginner, boxLimit: boxLimit),
+                week: week,
+                lang: lang,
+                beginner: beginner,
+                preferMeaning: false
+            ))
+        }
+        if band != .words, let line = week.dialogue.first {
+            let lineTokens = Array(tokens(for: line.line, languageCode: lang).prefix(boxLimit))
+            if !lineTokens.isEmpty {
+                let target = lineTokens.joined(separator: lang == "ja" ? "" : " ")
+                items.append(puzzleDrill(
+                    id: "\(node.id)-box-2",
+                    piece: LessonPiece(target: target, english: line.translation, tokens: lineTokens),
+                    week: week,
+                    lang: lang,
+                    beginner: false,
+                    preferMeaning: false
+                ))
+            }
+        }
+        return items
     }
 
     private static func alphabetDrills(course: LanguageCourse, node: LessonNode) -> [DrillItem] {

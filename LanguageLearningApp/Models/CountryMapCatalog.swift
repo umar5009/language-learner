@@ -28,7 +28,9 @@ enum CountryMapCatalog {
                 stop("valencia", "Valencia", "Valencia", 0.62, 0.52),
                 stop("sevilla", "Sevilla", "Andalucia", 0.26, 0.58),
                 stop("granada", "Granada", "Andalucia", 0.42, 0.60),
-                stop("malaga", "Malaga", "Andalucia", 0.36, 0.66)
+                stop("malaga", "Malaga", "Andalucia", 0.36, 0.66),
+                stop("cordoba", "Cordoba", "Andalucia", 0.22, 0.54),
+                stop("murcia", "Murcia", "Murcia", 0.58, 0.58)
             ])
         case "german":
             return CountryMapPlan(imageName: "MapGermany", countryName: "Germany", stops: [
@@ -40,7 +42,9 @@ enum CountryMapCatalog {
                 stop("frankfurt", "Frankfurt", "Hesse", 0.36, 0.50),
                 stop("nuremberg", "Nuremberg", "Bavaria", 0.56, 0.54),
                 stop("stuttgart", "Stuttgart", "Southwest", 0.32, 0.62),
-                stop("munich", "Munich", "Bavaria", 0.50, 0.72)
+                stop("munich", "Munich", "Bavaria", 0.50, 0.72),
+                stop("bremen", "Bremen", "North", 0.24, 0.30),
+                stop("hannover", "Hannover", "Lower Saxony", 0.58, 0.36)
             ])
         case "swedish":
             return CountryMapPlan(imageName: "MapSweden", countryName: "Sweden", stops: [
@@ -52,7 +56,9 @@ enum CountryMapCatalog {
                 stop("uppsala", "Uppsala", "Uppland", 0.58, 0.52),
                 stop("gavle", "Gavle", "Gastrikland", 0.50, 0.44),
                 stop("sundsvall", "Sundsvall", "Medelpad", 0.48, 0.34),
-                stop("umea", "Umea", "Vasterbotten", 0.54, 0.20)
+                stop("umea", "Umea", "Vasterbotten", 0.54, 0.22),
+                stop("lulea", "Lulea", "Norrbotten", 0.34, 0.20),
+                stop("kiruna", "Kiruna", "Lapland", 0.68, 0.18)
             ])
         case "french":
             return CountryMapPlan(imageName: "MapFrance", countryName: "France", stops: [
@@ -64,7 +70,9 @@ enum CountryMapCatalog {
                 stop("bordeaux", "Bordeaux", "Nouvelle-Aquitaine", 0.32, 0.54),
                 stop("toulouse", "Toulouse", "Occitanie", 0.40, 0.64),
                 stop("marseille", "Marseille", "Provence", 0.58, 0.66),
-                stop("nice", "Nice", "Cote d'Azur", 0.70, 0.62)
+                stop("nice", "Nice", "Cote d'Azur", 0.70, 0.62),
+                stop("rennes", "Rennes", "Brittany", 0.22, 0.36),
+                stop("montpellier", "Montpellier", "Occitanie", 0.48, 0.70)
             ])
         case "czech":
             return CountryMapPlan(imageName: "MapCzechia", countryName: "Czechia", stops: [
@@ -124,7 +132,9 @@ enum CountryMapCatalog {
                 stop("cardiff", "Cardiff", "Wales", 0.42, 0.54),
                 stop("oxford", "Oxford", "South East", 0.52, 0.56),
                 stop("cambridge", "Cambridge", "East", 0.62, 0.54),
-                stop("london", "London", "England", 0.58, 0.60)
+                stop("london", "London", "England", 0.58, 0.60),
+                stop("bristol", "Bristol", "South West", 0.36, 0.62),
+                stop("liverpool", "Liverpool", "North West", 0.38, 0.38)
             ])
         }
     }

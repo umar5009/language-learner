@@ -50,7 +50,43 @@ enum CourseStartCatalog {
         case "a2": return 6
         case "b1": return 8
         case "b2": return 9
+        case "c1": return 10
+        case "c2": return 11
         default: return 1
+        }
+    }
+
+    static func cefrLabel(for unitIndex: Int) -> String {
+        switch unitIndex {
+        case ...2: return "Pre-A1"
+        case 3...5: return "A1"
+        case 6...7: return "A2"
+        case 8: return "B1"
+        case 9: return "B2"
+        case 10: return "C1"
+        default: return "C2"
+        }
+    }
+
+    static func level(forPlacementPercent percent: Int) -> String {
+        switch percent {
+        case ..<25: return "a1"
+        case 25..<40: return "a2"
+        case 40..<55: return "b1"
+        case 55..<70: return "b2"
+        case 70..<85: return "c1"
+        default: return "c2"
+        }
+    }
+
+    static func displayName(for startLevel: String) -> String {
+        switch startLevel {
+        case "a2": return "A2"
+        case "b1": return "B1"
+        case "b2": return "B2"
+        case "c1": return "C1"
+        case "c2": return "C2"
+        default: return "A1"
         }
     }
 

@@ -73,7 +73,7 @@ struct PracticeArcadeView: View {
                             }
                         }
 
-                        if gameStore.gems < GameStore.startingGems {
+                        if !GameStore.unlimitedGems && gameStore.gems < GameStore.startingGems {
                             GamePrimaryButton(title: profile.text(.practiceRefill), fill: GameTheme.gem) {
                                 let drills = LessonPathBuilder.practiceMix(course: course, completedWeeks: practicedWeeks)
                                 if let week = course.weeks.first {

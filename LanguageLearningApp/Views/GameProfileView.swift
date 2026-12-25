@@ -27,7 +27,7 @@ struct GameProfileView: View {
                             }
                             .buttonStyle(.plain)
                             statBox("XP", "\(gameStore.xp)", icon: "bolt.fill", tint: GameTheme.gold)
-                            statBox("Gem lives", "\(gameStore.gems)", image: "GemIcon", tint: GameTheme.gem)
+                            statBox("Gem lives", gameStore.gemDisplay, image: "GemIcon", tint: GameTheme.gem)
                         }
 
                         Button { showAvatar = true } label: {

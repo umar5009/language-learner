@@ -81,6 +81,7 @@
 		AA00000000000000000000E2 /* select-click.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000E3 /* select-click.wav */; };
 		AA00000000000000000000E4 /* chest-gem-sound.wav in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000E5 /* chest-gem-sound.wav */; };
 		AA00000000000000000000E6 /* chest_gem_reward.gif in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000E7 /* chest_gem_reward.gif */; };
+		AA00000000000000000000EC /* chest_open_gold.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000ED /* chest_open_gold.mp4 */; };
 		AA00000000000000000000E8 /* AnimatedGIFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000E9 /* AnimatedGIFView.swift */; };
 		AA00000000000000000000CC /* LearnerAvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000CD /* LearnerAvatarView.swift */; };
 		AA00000000000000000000CE /* PathMapBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000CF /* PathMapBackground.swift */; };
@@ -90,6 +91,8 @@
 		AA00000000000000000000D6 /* CourseStartCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D7 /* CourseStartCatalog.swift */; };
 		AA00000000000000000000D8 /* WordHintCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D9 /* WordHintCatalog.swift */; };
 		AA00000000000000000000DA /* WordHintExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000DB /* WordHintExamples.swift */; };
+		AA00000000000000000000EA /* SentenceRuleCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000EB /* SentenceRuleCatalog.swift */; };
+		AA00000000000000000000EE /* CityModuleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000EF /* CityModuleView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -169,6 +172,7 @@
 		AA00000000000000000000D7 /* CourseStartCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseStartCatalog.swift; sourceTree = "<group>"; };
 		AA00000000000000000000D9 /* WordHintCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordHintCatalog.swift; sourceTree = "<group>"; };
 		AA00000000000000000000DB /* WordHintExamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordHintExamples.swift; sourceTree = "<group>"; };
+		AA00000000000000000000EB /* SentenceRuleCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentenceRuleCatalog.swift; sourceTree = "<group>"; };
 		AA00000000000000000000D5 /* CountryMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryMapView.swift; sourceTree = "<group>"; };
 		AA00000000000000000000DD /* move-to-next-location.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "move-to-next-location.mp3"; sourceTree = "<group>"; };
 		AA00000000000000000000DF /* prize-box-unbox.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "prize-box-unbox.mp3"; sourceTree = "<group>"; };
@@ -176,7 +180,9 @@
 		AA00000000000000000000E3 /* select-click.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "select-click.wav"; sourceTree = "<group>"; };
 		AA00000000000000000000E5 /* chest-gem-sound.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "chest-gem-sound.wav"; sourceTree = "<group>"; };
 		AA00000000000000000000E7 /* chest_gem_reward.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = chest_gem_reward.gif; sourceTree = "<group>"; };
+		AA00000000000000000000ED /* chest_open_gold.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = chest_open_gold.mp4; sourceTree = "<group>"; };
 		AA00000000000000000000E9 /* AnimatedGIFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedGIFView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000EF /* CityModuleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityModuleView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -238,6 +244,7 @@
 				AA00000000000000000000D7 /* CourseStartCatalog.swift */,
 				AA00000000000000000000D9 /* WordHintCatalog.swift */,
 				AA00000000000000000000DB /* WordHintExamples.swift */,
+				AA00000000000000000000EB /* SentenceRuleCatalog.swift */,
 				AA0000000000000000000093 /* LessonPath.swift */,
 				AA00000000000000000000A7 /* LevelExerciseBank.swift */,
 			);
@@ -297,6 +304,7 @@
 				AA00000000000000000000B9 /* StreakCalendarView.swift */,
 				AA00000000000000000000C7 /* PathMapView.swift */,
 				AA00000000000000000000D5 /* CountryMapView.swift */,
+				AA00000000000000000000EF /* CityModuleView.swift */,
 				AA00000000000000000000E9 /* AnimatedGIFView.swift */,
 				AA00000000000000000000CD /* LearnerAvatarView.swift */,
 				AA00000000000000000000CF /* PathMapBackground.swift */,
@@ -310,6 +318,7 @@
 				AA0000000000000000000015 /* Languages */,
 				AA00000000000000000000B0 /* Sounds */,
 				AA00000000000000000000E7 /* chest_gem_reward.gif */,
+				AA00000000000000000000ED /* chest_open_gold.mp4 */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -413,6 +422,7 @@
 				AA00000000000000000000E2 /* select-click.wav in Resources */,
 				AA00000000000000000000E4 /* chest-gem-sound.wav in Resources */,
 				AA00000000000000000000E6 /* chest_gem_reward.gif in Resources */,
+				AA00000000000000000000EC /* chest_open_gold.mp4 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -483,9 +493,11 @@
 				AA00000000000000000000D6 /* CourseStartCatalog.swift in Sources */,
 				AA00000000000000000000D8 /* WordHintCatalog.swift in Sources */,
 				AA00000000000000000000DA /* WordHintExamples.swift in Sources */,
+				AA00000000000000000000EA /* SentenceRuleCatalog.swift in Sources */,
 				AA00000000000000000000CC /* LearnerAvatarView.swift in Sources */,
 				AA00000000000000000000CE /* PathMapBackground.swift in Sources */,
 				AA00000000000000000000E8 /* AnimatedGIFView.swift in Sources */,
+				AA00000000000000000000EE /* CityModuleView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

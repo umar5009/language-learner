@@ -15,6 +15,7 @@ struct CountryMapView: View {
     @State private var litStops = 0
     @State private var calloutIn = false
     @State private var prizeBurst: String?
+    @State private var prizePlaysVideo = false
     @State private var jewelBoxOpening = false
     @State private var mapAppearedAt = Date()
     @State private var gemBob = false
@@ -76,17 +77,14 @@ struct CountryMapView: View {
 
         }
         .fullScreenCover(isPresented: $jewelBoxOpening) {
-            JewelBoxOpenOverlay(rewardText: prizeBurst ?? "") {
+            JewelBoxOpenOverlay(rewardText: prizeBurst ?? "", playsCompanionVideo: prizePlaysVideo) {
                 jewelBoxOpening = false
                 prizeBurst = nil
+                prizePlaysVideo = false
             }
         }
         .onAppear {
             mapAppearedAt = Date()
-            gameStore.reconcileCityStages(
-                courseId: course.id,
-                units: units.map { ($0.id, $0.nodes.map(\.id)) }
-            )
             startAnimations()
             let cleared = completedStep
             if let stored = UserDefaults.standard.object(forKey: markerKey) as? Int {
@@ -219,7 +217,7 @@ struct CountryMapView: View {
             HStack(spacing: 6) {
                 Image(systemName: "star.fill")
                     .foregroundStyle(.orange)
-                Text("Current unit")
+                Text("Current module")
                     .font(.caption.bold())
                     .foregroundStyle(.orange)
             }
@@ -498,6 +496,7 @@ struct CountryMapView: View {
             let gained = gameStore.claimPrize(prize.id, reward: prize.reward)
             if gained > 0 {
                 prizeBurst = "+\(gained) gems"
+                prizePlaysVideo = prize.playsCompanionVideo
                 let launchWait = max(0, 2.9 - Date().timeIntervalSince(mapAppearedAt))
                 let wait = (AnswerSoundPlayer.shared.isPlayingMove ? 3.8 : 0) + launchWait
                 DispatchQueue.main.asyncAfter(deadline: .now() + wait) {

@@ -3,8 +3,8 @@
   "name": "Swedish",
   "flagEmoji": "🇸🇪",
   "institute": "LinguaPath Swedish",
-  "framework": "CEFR Pre-A1 → B2",
-  "description": "A stage-by-stage Swedish course for new learners: letters, first words, greetings, food, family, daily routine, town, plans, and opinions.",
+  "framework": "CEFR Pre-A1 → C2",
+  "description": "A module course in Swedish: letters to opinions, then work, study, and debate. Each city is one module with a final test.",
   "weeks": [
     {
       "week": 1,
@@ -665,7 +665,7 @@
       ],
       "grammar": {
         "title": "Presens för vanor",
-        "explanation": "Use the present tense for daily habits.",
+        "explanation": "Put the person first, then the verb, then the rest. Jag vaknar klockan sju.",
         "example": "Jag vaknar klockan sju."
       },
       "dialogue": [
@@ -1101,6 +1101,250 @@
           ],
           "answerIndex": 0,
           "explanation": "'Skäl' = reason."
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "level": "C1 · Work and study",
+      "title": "Arbete och studier",
+      "focus": "Talk about work, study, and experience with a reason.",
+      "vocabulary": [
+        {
+          "word": "arbete",
+          "translation": "work",
+          "example": "Jag har ett nytt arbete."
+        },
+        {
+          "word": "studier",
+          "translation": "studies",
+          "example": "Mina studier tar tid."
+        },
+        {
+          "word": "erfarenhet",
+          "translation": "experience",
+          "example": "Jag har erfarenhet av det här."
+        },
+        {
+          "word": "ansöka",
+          "translation": "apply",
+          "example": "Jag vill ansöka om jobbet."
+        },
+        {
+          "word": "schema",
+          "translation": "schedule",
+          "example": "Mitt schema är fullt."
+        },
+        {
+          "word": "möte",
+          "translation": "meeting",
+          "example": "Vi har ett möte klockan nio."
+        },
+        {
+          "word": "deadline",
+          "translation": "deadline",
+          "example": "Deadline är på fredag."
+        },
+        {
+          "word": "förbättra",
+          "translation": "improve",
+          "example": "Jag vill förbättra min svenska."
+        }
+      ],
+      "grammar": {
+        "title": "Jag har arbetat",
+        "explanation": "Use har plus the supine for experience, then eftersom for the reason.",
+        "example": "Jag har arbetat här i två år eftersom jag vill lära mig mer."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Vad gör du nu?",
+          "translation": "What are you doing now?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag har arbetat här i två år eftersom jag vill lära mig mer.",
+          "translation": "I have worked here for two years because I want to learn more."
+        },
+        {
+          "speaker": "A",
+          "line": "Hur går studierna?",
+          "translation": "How are the studies going?"
+        },
+        {
+          "speaker": "B",
+          "line": "Bra. Jag vill förbättra mitt schema före mötet.",
+          "translation": "Good. I want to improve my schedule before the meeting."
+        }
+      ],
+      "cultureNote": "Talk about work, study, and experience with a reason.",
+      "quiz": [
+        {
+          "question": "'arbete' → ?",
+          "options": [
+            "work",
+            "studies",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'arbete' = work."
+        },
+        {
+          "question": "'studier' → ?",
+          "options": [
+            "studies",
+            "work",
+            "experience",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'studier' = studies."
+        },
+        {
+          "question": "'erfarenhet' → ?",
+          "options": [
+            "experience",
+            "work",
+            "studies",
+            "apply"
+          ],
+          "answerIndex": 0,
+          "explanation": "'erfarenhet' = experience."
+        },
+        {
+          "question": "'ansöka' → ?",
+          "options": [
+            "apply",
+            "work",
+            "studies",
+            "experience"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ansöka' = apply."
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "level": "C2 · Nuance and debate",
+      "title": "Nyanser och debatt",
+      "focus": "Balance two sides of an idea and close with a clear conclusion.",
+      "vocabulary": [
+        {
+          "word": "å ena sidan",
+          "translation": "on the one hand",
+          "example": "Å ena sidan är det dyrt."
+        },
+        {
+          "word": "å andra sidan",
+          "translation": "on the other hand",
+          "example": "Å andra sidan är det användbart."
+        },
+        {
+          "word": "det beror på",
+          "translation": "it depends on",
+          "example": "Det beror på situationen."
+        },
+        {
+          "word": "i själva verket",
+          "translation": "in fact",
+          "example": "I själva verket är det enkelt."
+        },
+        {
+          "word": "ifrågasätta",
+          "translation": "question",
+          "example": "Vi bör ifrågasätta idén."
+        },
+        {
+          "word": "slutsats",
+          "translation": "conclusion",
+          "example": "Min slutsats är tydlig."
+        },
+        {
+          "word": "nyans",
+          "translation": "nuance",
+          "example": "Det finns en viktig nyans."
+        },
+        {
+          "word": "övertygande",
+          "translation": "convincing",
+          "example": "Argumentet är övertygande."
+        }
+      ],
+      "grammar": {
+        "title": "Å ena sidan",
+        "explanation": "Balance both sides, then close with a clear conclusion.",
+        "example": "Å ena sidan är planen dyr. Å andra sidan är den användbar, så min slutsats är att vi bör vänta."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Vad tycker du om förslaget?",
+          "translation": "What do you think of the proposal?"
+        },
+        {
+          "speaker": "B",
+          "line": "Å ena sidan är det dyrt. Å andra sidan är det användbart.",
+          "translation": "On the one hand it is expensive. On the other hand it is useful."
+        },
+        {
+          "speaker": "A",
+          "line": "Så vad är din slutsats?",
+          "translation": "So what is your conclusion?"
+        },
+        {
+          "speaker": "B",
+          "line": "Det beror på kostnaden, men argumentet är övertygande.",
+          "translation": "It depends on the cost, but the argument is convincing."
+        }
+      ],
+      "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",
+      "quiz": [
+        {
+          "question": "'å ena sidan' → ?",
+          "options": [
+            "on the one hand",
+            "on the other hand",
+            "it depends on",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'å ena sidan' = on the one hand."
+        },
+        {
+          "question": "'å andra sidan' → ?",
+          "options": [
+            "on the other hand",
+            "on the one hand",
+            "it depends on",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'å andra sidan' = on the other hand."
+        },
+        {
+          "question": "'det beror på' → ?",
+          "options": [
+            "it depends on",
+            "on the one hand",
+            "on the other hand",
+            "in fact"
+          ],
+          "answerIndex": 0,
+          "explanation": "'det beror på' = it depends on."
+        },
+        {
+          "question": "'i själva verket' → ?",
+          "options": [
+            "in fact",
+            "on the one hand",
+            "on the other hand",
+            "it depends on"
+          ],
+          "answerIndex": 0,
+          "explanation": "'i själva verket' = in fact."
         }
       ]
     }

@@ -4,49 +4,49 @@
     "name": "English",
     "flagEmoji": "🇬🇧",
     "institute": "LinguaPath English",
-    "framework": "CEFR Pre-A1 → B2",
-    "description": "Stage-by-stage English for new learners, from letters to short opinions.",
+    "framework": "CEFR Pre-A1 → C2",
+    "description": "Module course in English: city modules from letters to debate, each with a final test.",
     "fileName": "ielts_english.json",
-    "weekCount": 9
+    "weekCount": 11
   },
   {
     "id": "spanish",
     "name": "Spanish",
     "flagEmoji": "🇪🇸",
     "institute": "LinguaPath Spanish",
-    "framework": "CEFR Pre-A1 → B2",
-    "description": "Stage-by-stage Spanish for new learners, from letters to short opinions.",
+    "framework": "CEFR Pre-A1 → C2",
+    "description": "Module course in Spanish: city modules from letters to debate, each with a final test.",
     "fileName": "spanish.json",
-    "weekCount": 9
+    "weekCount": 11
   },
   {
     "id": "french",
     "name": "French",
     "flagEmoji": "🇫🇷",
     "institute": "LinguaPath French",
-    "framework": "CEFR Pre-A1 → B2",
-    "description": "Stage-by-stage French for new learners, from letters to short opinions.",
+    "framework": "CEFR Pre-A1 → C2",
+    "description": "Module course in French: city modules from letters to debate, each with a final test.",
     "fileName": "french.json",
-    "weekCount": 9
+    "weekCount": 11
   },
   {
     "id": "german",
     "name": "German",
     "flagEmoji": "🇩🇪",
     "institute": "LinguaPath German",
-    "framework": "CEFR Pre-A1 → B2",
-    "description": "Stage-by-stage German for new learners, from letters to short opinions.",
+    "framework": "CEFR Pre-A1 → C2",
+    "description": "Module course in German: city modules from letters to debate, each with a final test.",
     "fileName": "german.json",
-    "weekCount": 9
+    "weekCount": 11
   },
   {
     "id": "swedish",
     "name": "Swedish",
     "flagEmoji": "🇸🇪",
     "institute": "LinguaPath Swedish",
-    "framework": "CEFR Pre-A1 → B2",
-    "description": "Stage-by-stage Swedish for new learners, from letters to short opinions.",
+    "framework": "CEFR Pre-A1 → C2",
+    "description": "Module course in Swedish: city modules from letters to debate, each with a final test.",
     "fileName": "swedish.json",
-    "weekCount": 9
+    "weekCount": 11
   }
 ]

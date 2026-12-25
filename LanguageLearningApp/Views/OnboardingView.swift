@@ -12,6 +12,9 @@ struct OnboardingView: View {
     @State private var selectedGoal = 10
     @State private var selectedLevel = ""
     @State private var bubblesIn = false
+    @State private var showPlacement = false
+    @State private var placedLevel: String?
+    @State private var placementPercent = 0
 
     private let stepCount = 6
 
@@ -31,11 +34,13 @@ struct OnboardingView: View {
     ]
 
     private let levelChoices: [(id: String, title: String, detail: String)] = [
-        ("zero", "I'm new to this language", "Start with letters and first words"),
         ("a1", "A1 · Beginner", "Letters, words, then greetings and food"),
         ("a2", "A2 · Elementary", "Daily routine and places in town"),
         ("b1", "B1 · Intermediate", "Plans and the past"),
-        ("b2", "B2 · Upper intermediate", "Opinions and reasons")
+        ("b2", "B2 · Upper intermediate", "Opinions and reasons"),
+        ("c1", "C1 · Advanced", "Work, study, and longer reasons"),
+        ("c2", "C2 · Mastery", "Nuance, debate, and precise opinions"),
+        ("find", "Find my level", "A short test. The app chooses A1 to C2 for you")
     ]
 
     var body: some View {
@@ -185,27 +190,80 @@ struct OnboardingView: View {
             choiceList {
                 ForEach(levelChoices, id: \.id) { choice in
                     choiceRow(title: choice.title, detail: choice.detail, selected: selectedLevel == choice.id)
-                        .onTapGesture { selectedLevel = choice.id }
+                        .onTapGesture {
+                            selectedLevel = choice.id
+                            if choice.id != "find" {
+                                placedLevel = nil
+                            }
+                        }
                 }
             }
-            stepButtons(back: 4, enabled: !selectedLevel.isEmpty && selectedCourseId != nil, title: L10n.t(.startLearning, ui)) {
-                guard let selectedCourseId else { return }
-                if let course = dataStore.course(for: selectedCourseId) {
-                    gameStore.placeAtStart(
-                        courseId: course.id,
-                        units: LessonPathBuilder.units(for: course),
-                        startLevel: selectedLevel
-                    )
+            if let placedLevel {
+                Text("The app placed you at \(CourseStartCatalog.displayName(for: placedLevel)) · \(placementPercent)%")
+                    .font(GameTheme.body(15))
+                    .foregroundStyle(Color.white.opacity(0.78))
+                    .padding(.horizontal, 22)
+                    .padding(.bottom, 8)
+            }
+            stepButtons(
+                back: 4,
+                enabled: canStartLevel && selectedCourseId != nil,
+                title: selectedLevel == "find" && placedLevel == nil ? "Find my level" : L10n.t(.startLearning, ui)
+            ) {
+                if selectedLevel == "find" && placedLevel == nil {
+                    showPlacement = true
+                    return
                 }
-                profile.completeOnboarding(
-                    uiLanguageCode: ui,
-                    courseId: selectedCourseId,
-                    ageBand: selectedAge,
-                    startLevel: selectedLevel,
-                    dailyGoalMinutes: selectedGoal
+                finishOnboarding(ui: ui)
+            }
+        }
+        .fullScreenCover(isPresented: $showPlacement) {
+            if let selectedCourseId, let course = dataStore.course(for: selectedCourseId), let week = course.weeks.first {
+                LessonSessionView(
+                    course: course,
+                    week: week,
+                    node: LessonNode(
+                        id: "placement",
+                        unitIndex: 1,
+                        weekNumber: week.week,
+                        kind: .checkpoint,
+                        title: "Find my level",
+                        subtitle: "Listen, speak, write, and boxes"
+                    ),
+                    customDrills: LessonPathBuilder.placementDrills(for: course),
+                    awardsLessonCredit: false,
+                    onSessionFinished: { correct, total in
+                        let percent = total == 0 ? 0 : Int((Double(correct) / Double(total) * 100).rounded())
+                        placementPercent = percent
+                        placedLevel = CourseStartCatalog.level(forPlacementPercent: percent)
+                    }
                 )
             }
         }
+    }
+
+    private var canStartLevel: Bool {
+        if selectedLevel == "find" { return true }
+        return !selectedLevel.isEmpty
+    }
+
+    private func finishOnboarding(ui: String) {
+        guard let selectedCourseId else { return }
+        let level = placedLevel ?? selectedLevel
+        if let course = dataStore.course(for: selectedCourseId) {
+            gameStore.placeAtStart(
+                courseId: course.id,
+                units: LessonPathBuilder.units(for: course),
+                startLevel: level
+            )
+        }
+        profile.completeOnboarding(
+            uiLanguageCode: ui,
+            courseId: selectedCourseId,
+            ageBand: selectedAge,
+            startLevel: level,
+            dailyGoalMinutes: selectedGoal
+        )
     }
 
     private func header(title: String, subtitle: String) -> some View {

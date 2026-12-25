@@ -6,7 +6,7 @@ final class GameStore: ObservableObject {
     static let shared = GameStore()
 
     static let maxHearts = 5
-    static let startingGems = 30
+    static let startingGems = 40
     static let questionGemCost = 2
     static let wrongGemCost = 3
     static let lessonGemReward = 2
@@ -87,11 +87,25 @@ final class GameStore: ObservableObject {
         persist()
     }
 
+    /// Debug builds keep gem lives unlimited so lessons never stop for credits.
+    static var unlimitedGems: Bool {
+        #if DEBUG
+        true
+        #else
+        false
+        #endif
+    }
+
+    var gemDisplay: String {
+        Self.unlimitedGems ? "∞" : "\(gems)"
+    }
+
     var canAffordQuestion: Bool {
-        gems >= Self.questionGemCost
+        Self.unlimitedGems || gems >= Self.questionGemCost
     }
 
     func spendQuestionGems(correct: Bool) {
+        guard !Self.unlimitedGems else { return }
         let cost = correct ? Self.questionGemCost : Self.wrongGemCost
         gems = max(0, gems - cost)
         persist()
@@ -204,8 +218,11 @@ final class GameStore: ObservableObject {
     }
 
     func refillHeartsWithGems() -> Bool {
-        guard gems >= 10, hearts < Self.maxHearts else { return false }
-        gems -= 10
+        guard hearts < Self.maxHearts else { return false }
+        if !Self.unlimitedGems {
+            guard gems >= 10 else { return false }
+            gems -= 10
+        }
         hearts = Self.maxHearts
         persist()
         return true
@@ -249,14 +266,7 @@ final class GameStore: ObservableObject {
         persist()
     }
 
-    /// One map city is one stage. Finishing it clears every lesson in that city.
-    func completeCityStage(courseId: String, nodeIds: [String], primaryNodeId: String, correct: Int, total: Int) {
-        completeLesson(courseId: courseId, nodeId: primaryNodeId, correct: correct, total: total)
-        let earned = max(stars(courseId: courseId, nodeId: primaryNodeId), 1)
-        markLessonsCleared(courseId: courseId, nodeIds: nodeIds, stars: earned)
-    }
-
-    /// Starting at A2, B1, or B2 clears the earlier cities so the first questions match that level.
+    /// Starting at a later CEFR level clears the earlier cities so the first module matches that level.
     func placeAtStart(courseId: String, units: [LessonUnit], startLevel: String) {
         let startUnit = CourseStartCatalog.startUnit(for: startLevel)
         guard startUnit > 1 else { return }
@@ -307,8 +317,8 @@ final class GameStore: ObservableObject {
         return true
     }
 
-    func openLessonChest() {
-        gems += 5
+    func openLessonChest(reward: Int = 5) {
+        gems += max(reward, 5)
         chestsOpened += 1
         persist()
     }
