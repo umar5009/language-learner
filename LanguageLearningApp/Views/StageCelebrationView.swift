@@ -46,9 +46,13 @@ struct StageCelebrationView: View {
                 CelebrationConfetti()
             }
             if step == .streak {
-                StreakSparkles(active: sparkle)
-            }
-            if step == .stage && !outOfHearts {
+                StreakRewardView(
+                    streak: streak,
+                    practiced: gameStore.practicedDays,
+                    showsClose: false,
+                    onKeepPracticing: advance
+                )
+            } else if step == .stage && !outOfHearts {
                 stageScreen
             } else {
                 VStack(spacing: 0) {
@@ -583,17 +587,27 @@ struct StreakWeekStrip: View {
     let practiced: Set<String>
     var fillToday: Bool
     var progress: Double
+    var onViewHistory: (() -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Your streak")
+                Text("Your Streak")
                     .font(.headline)
                     .foregroundStyle(.white)
                 Spacer()
-                Text(fillToday ? "Today filled" : "Filling today")
+                Button {
+                    onViewHistory?()
+                } label: {
+                    HStack(spacing: 4) {
+                        Text("View History")
+                        Image(systemName: "chevron.right")
+                    }
                     .font(.caption.bold())
-                    .foregroundStyle(Color.orange)
+                    .foregroundStyle(Color(red: 0.98, green: 0.78, blue: 0.28))
+                }
+                .buttonStyle(.plain)
+                .disabled(onViewHistory == nil)
             }
             HStack(spacing: 0) {
                 ForEach(Array(Self.weekDays().enumerated()), id: \.offset) { _, day in
@@ -603,22 +617,28 @@ struct StreakWeekStrip: View {
                     VStack(spacing: 8) {
                         Text(Self.weekdayLabel(day))
                             .font(.caption2.bold())
-                            .foregroundStyle(.white.opacity(0.7))
+                            .foregroundStyle(isToday ? Color(red: 0.98, green: 0.78, blue: 0.28) : .white.opacity(0.7))
                         ZStack {
                             Circle()
-                                .stroke(isToday ? Color.orange : Color.white.opacity(0.18), lineWidth: 2)
+                                .stroke(isToday ? Color(red: 0.98, green: 0.78, blue: 0.28) : Color.white.opacity(0.18), lineWidth: 2)
                                 .frame(width: 34, height: 34)
-                            if filled {
+                            if filled && !isToday {
                                 Circle()
                                     .fill(Color.orange)
                                     .frame(width: 34, height: 34)
-                                Image(systemName: isToday ? "flame.fill" : "checkmark")
+                                Image(systemName: "checkmark")
                                     .font(.caption.bold())
                                     .foregroundStyle(.white)
                                     .transition(.scale.combined(with: .opacity))
+                            } else if filled && isToday {
+                                Image("StreakFlame")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 18, height: 18)
+                                    .transition(.scale.combined(with: .opacity))
                             }
                         }
-                        .scaleEffect(filled && isToday ? 1.1 : 1)
+                        .scaleEffect(filled && isToday ? 1.12 : 1)
                         .animation(.spring(response: 0.45, dampingFraction: 0.58), value: filled)
                     }
                     .frame(maxWidth: .infinity)

@@ -92,7 +92,7 @@ struct GameProfileView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
-            .sheet(isPresented: $showStreak) {
+            .fullScreenCover(isPresented: $showStreak) {
                 StreakCalendarView()
             }
             .sheet(isPresented: $showAvatar) {

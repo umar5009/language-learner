@@ -50,7 +50,7 @@ struct LearnPathView: View {
                     onClose: { activeUnit = nil }
                 )
             }
-            .sheet(isPresented: $showStreak) {
+            .fullScreenCover(isPresented: $showStreak) {
                 StreakCalendarView()
             }
             .alert(profile.text(.heartsEmpty), isPresented: $showLivesAlert) {

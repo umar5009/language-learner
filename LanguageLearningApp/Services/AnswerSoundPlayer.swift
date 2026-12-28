@@ -11,6 +11,7 @@ final class AnswerSoundPlayer {
     private var clickPlayer: AVAudioPlayer?
     private var movePlayer: AVAudioPlayer?
     private var chestPlayer: AVAudioPlayer?
+    private var streakPlayer: AVAudioPlayer?
     private var generation = 0
     private var correctGeneration = 0
 
@@ -77,7 +78,19 @@ final class AnswerSoundPlayer {
     }
 
     func playStreak() {
-        play(resource: "streak", ext: "wav", then: nil)
+        streakPlayer?.stop()
+        guard let url = soundURL(resource: "streak", ext: "wav") else { return }
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [.duckOthers])
+            try session.setActive(true)
+            let next = try AVAudioPlayer(contentsOf: url)
+            next.prepareToPlay()
+            next.play()
+            streakPlayer = next
+        } catch {
+            streakPlayer = nil
+        }
     }
 
     func playChestOpen() {
@@ -145,6 +158,8 @@ final class AnswerSoundPlayer {
         movePlayer = nil
         chestPlayer?.stop()
         chestPlayer = nil
+        streakPlayer?.stop()
+        streakPlayer = nil
     }
 
     private func play(resource: String, ext: String, then: (() -> Void)?) {
