@@ -75,7 +75,7 @@ final class SpeechPracticeEngine: ObservableObject {
         return true
     }
 
-    func start(autoStopOnFinal: Bool = true) throws {
+    func start(autoStopOnFinal: Bool = true, expected: String? = nil) throws {
         stop()
         transcript = ""
         pendingSample = .empty
@@ -93,6 +93,13 @@ final class SpeechPracticeEngine: ObservableObject {
         request.shouldReportPartialResults = true
         // On-device recognition is often unavailable for exam locales (e.g. en-GB) and fails immediately.
         request.requiresOnDeviceRecognition = false
+        if let expected {
+            let hints = Self.recognitionHints(for: expected)
+            if !hints.isEmpty {
+                request.contextualStrings = hints
+                request.taskHint = hints.contains(where: { $0.split(separator: " ").count > 2 }) ? .dictation : .confirmation
+            }
+        }
         self.request = request
 
         let input = audioEngine.inputNode
@@ -173,11 +180,96 @@ final class SpeechPracticeEngine: ObservableObject {
     }
 
     /// Compares spoken text to expected target-language line; returns 0…100.
-    func score(against expected: String) -> Int {
-        let score = Self.similarity(transcript, expected)
-        accuracyPercent = score
-        return score
+    func score(against expected: String, accepted: [String] = []) -> Int {
+        let targets = ([expected] + accepted).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        var heard = [transcript, lastSample.transcript]
+        for segment in lastSample.segments {
+            heard.append(segment.text)
+            heard.append(contentsOf: segment.alternatives)
+        }
+        var best = 0
+        for candidate in heard where !candidate.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            for target in targets {
+                best = max(best, Self.similarity(candidate, target))
+                if Self.letterSpeechMatch(candidate, expected: target) {
+                    best = max(best, 100)
+                }
+            }
+        }
+        accuracyPercent = best
+        return best
     }
+
+    nonisolated static func recognitionHints(for expected: String) -> [String] {
+        let trimmed = expected.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return [] }
+        var hints = [trimmed, trimmed.lowercased()]
+        let normalized = normalize(trimmed)
+        if normalized.count <= 12 {
+            hints.append(normalized)
+        }
+        var seen = Set<String>()
+        return hints.filter { hint in
+            let key = hint.lowercased()
+            guard !key.isEmpty, !seen.contains(key) else { return false }
+            seen.insert(key)
+            return true
+        }
+    }
+
+    /// Short letter names are often heard as a nearby word, such as Swedish "a" becoming "ja".
+    nonisolated static func letterSpeechMatch(_ heard: String, expected: String) -> Bool {
+        let target = normalize(expected)
+        let said = normalize(heard)
+        guard !target.isEmpty, !said.isEmpty, target.count <= 12, !target.contains(" ") else { return false }
+        if said == target { return true }
+        if said == target.replacingOccurrences(of: " ", with: "") { return true }
+        let aliases = letterAliases[target] ?? []
+        if aliases.contains(said) { return true }
+        // Accept the bare letter when the target is that letter's spoken name.
+        if said.count == 1, aliases.contains(said) || target.hasPrefix(said) { return true }
+        return false
+    }
+
+    nonisolated private static let letterAliases: [String: [String]] = [
+        "a": ["a", "ah", "aa", "ja", "á"],
+        "ay": ["a", "ay", "eh"],
+        "be": ["b", "be", "bee", "bay"],
+        "bee": ["b", "be", "bee"],
+        "se": ["c", "se", "see"],
+        "see": ["c", "see"],
+        "tse": ["c", "tse", "ze"],
+        "de": ["d", "de", "dee"],
+        "dee": ["d", "dee"],
+        "e": ["e", "eh", "ee"],
+        "ee": ["e", "ee"],
+        "ef": ["f", "ef", "eff"],
+        "eff": ["f", "eff"],
+        "ge": ["g", "ge", "gay"],
+        "ha": ["h", "ha", "hå"],
+        "hå": ["h", "hå", "ho"],
+        "i": ["i", "ee", "ih"],
+        "ji": ["j", "ji", "jay"],
+        "jot": ["j", "jot"],
+        "ka": ["k", "ka", "kå"],
+        "kå": ["k", "kå", "ko"],
+        "ell": ["l", "ell", "el"],
+        "el": ["l", "el"],
+        "em": ["m", "em"],
+        "en": ["n", "en"],
+        "o": ["o", "oh", "å"],
+        "pe": ["p", "pe", "pee"],
+        "ku": ["q", "ku"],
+        "ärr": ["r", "ärr", "air"],
+        "er": ["r", "er"],
+        "ess": ["s", "ess"],
+        "te": ["t", "te", "tee"],
+        "u": ["u", "uh", "oo"],
+        "ve": ["v", "ve"],
+        "å": ["å", "o", "oh"],
+        "ä": ["ä", "e", "eh"],
+        "ö": ["ö", "oh", "eu"]
+    ]
 
     nonisolated static func similarity(_ a: String, _ b: String) -> Int {
         let left = normalize(a)

@@ -266,6 +266,24 @@ final class GameStore: ObservableObject {
         persist()
     }
 
+    /// One city lesson clears every saved point for that city, with a single XP and gem award.
+    func completeCity(courseId: String, nodeIds: [String], scoredNodeId: String, correct: Int, total: Int) {
+        completeLesson(courseId: courseId, nodeId: scoredNodeId, correct: correct, total: total)
+        let earnedStars = max(stars(courseId: courseId, nodeId: scoredNodeId), 1)
+        let score = "\(correct)/\(total)"
+        for id in nodeIds where id != scoredNodeId {
+            let key = lessonKey(courseId: courseId, nodeId: id)
+            completedLessons.insert(key)
+            if earnedStars > (lessonStars[key] ?? 0) {
+                lessonStars[key] = earnedStars
+            }
+            if lessonScores[key] == nil {
+                lessonScores[key] = score
+            }
+        }
+        persist()
+    }
+
     /// Starting at a later CEFR level clears the earlier cities so the first module matches that level.
     func placeAtStart(courseId: String, units: [LessonUnit], startLevel: String) {
         let startUnit = CourseStartCatalog.startUnit(for: startLevel)

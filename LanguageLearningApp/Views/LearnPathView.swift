@@ -12,13 +12,13 @@ struct LearnPathView: View {
     @State private var walkCue = 0
     @State private var progressFill = 0.0
 
-    private var orderedIds: [String] { LessonPathBuilder.orderedNodeIds(for: course) }
-    private var completedLessons: Int {
-        orderedIds.filter { gameStore.isLessonCompleted(courseId: course.id, nodeId: $0) }.count
+    private var units: [LessonUnit] { LessonPathBuilder.units(for: course) }
+    private var completedCities: Int {
+        units.filter { gameStore.isUnitCleared(courseId: course.id, nodeIds: $0.nodes.map(\.id)) }.count
     }
     private var progressPercent: Int {
-        guard !orderedIds.isEmpty else { return 0 }
-        return Int((Double(completedLessons) / Double(orderedIds.count) * 100).rounded())
+        guard !units.isEmpty else { return 0 }
+        return Int((Double(completedCities) / Double(units.count) * 100).rounded())
     }
 
     var body: some View {
@@ -43,12 +43,21 @@ struct LearnPathView: View {
             .fullScreenCover(item: $activeUnit, onDismiss: {
                 walkCue += 1
             }) { unit in
-                CityModuleView(
-                    course: course,
-                    unit: unit,
-                    cityName: cityName(for: unit),
-                    onClose: { activeUnit = nil }
-                )
+                if let week = course.weeks.first(where: { $0.week == unit.weekNumber }) {
+                    let node = LessonPathBuilder.cityNode(for: unit, cityName: cityName(for: unit))
+                    LessonSessionView(
+                        course: course,
+                        week: week,
+                        node: node,
+                        customDrills: LessonPathBuilder.cityDrills(
+                            week: week,
+                            course: course,
+                            unitIndex: unit.index,
+                            node: node
+                        ),
+                        cityNodeIds: unit.nodes.map(\.id)
+                    )
+                }
             }
             .fullScreenCover(isPresented: $showStreak) {
                 StreakCalendarView()
@@ -174,9 +183,9 @@ struct LearnPathView: View {
             VStack(spacing: 2) {
                 Image(systemName: "trophy.fill")
                     .foregroundStyle(GameTheme.gold)
-                Text("\(completedLessons)")
+                Text("\(completedCities)")
                     .font(.headline.bold())
-                Text("POINTS")
+                Text("CITIES")
                     .font(.system(size: 8, weight: .bold))
                     .foregroundStyle(.secondary)
             }
@@ -189,9 +198,8 @@ struct LearnPathView: View {
     }
 
     private var currentModuleLabel: String {
-        let units = LessonPathBuilder.units(for: course)
         if let unit = units.first(where: { !gameStore.isUnitCleared(courseId: course.id, nodeIds: $0.nodes.map(\.id)) }) {
-            return "Module \(unit.index) · \(cityName(for: unit))"
+            return "\(cityName(for: unit)) · \(CourseStartCatalog.cefrLabel(for: unit.index))"
         }
         return "You're on a good path"
     }

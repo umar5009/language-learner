@@ -48,7 +48,29 @@ enum LevelExerciseBank {
     }
 
     static func pack(for course: LanguageCourse, week: CourseWeek) -> LevelExercisePack {
-        pack(for: course, level: week.level)
+        var words: [VocabItem] = []
+        var seenWords = Set<String>()
+        var sentences: [LevelSentence] = []
+        var seenSentences = Set<String>()
+        for item in week.vocabulary {
+            let key = item.word.lowercased()
+            if seenWords.insert(key).inserted {
+                words.append(item)
+            }
+        }
+        for line in week.dialogue {
+            let sentence = LevelSentence(target: line.line, english: line.translation)
+            if seenSentences.insert(sentence.id).inserted {
+                sentences.append(sentence)
+            }
+        }
+        if !week.grammar.example.isEmpty {
+            let sentence = LevelSentence(target: week.grammar.example, english: week.grammar.title)
+            if seenSentences.insert(sentence.id).inserted {
+                sentences.append(sentence)
+            }
+        }
+        return LevelExercisePack(courseId: course.id, level: week.level, words: words, sentences: sentences)
     }
 
     static func matchPairs(from pack: LevelExercisePack, limit: Int = 4) -> [MatchPair] {

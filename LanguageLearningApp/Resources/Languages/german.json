@@ -51,6 +51,51 @@
           "word": "letzte",
           "translation": "last",
           "example": "Z ist der letzte."
+        },
+        {
+          "word": "zu",
+          "translation": "to",
+          "example": "Hör zu. A."
+        },
+        {
+          "word": "a",
+          "translation": "the letter A",
+          "example": "Hör zu. A."
+        },
+        {
+          "word": "jetzt",
+          "translation": "now",
+          "example": "Jetzt Be."
+        },
+        {
+          "word": "be",
+          "translation": "the letter B",
+          "example": "Jetzt Be."
+        },
+        {
+          "word": "sprich",
+          "translation": "say",
+          "example": "Sprich mir nach."
+        },
+        {
+          "word": "mir",
+          "translation": "to me",
+          "example": "Sprich mir nach."
+        },
+        {
+          "word": "nach",
+          "translation": "after (nachsprechen: repeat)",
+          "example": "Sprich mir nach."
+        },
+        {
+          "word": "noch",
+          "translation": "still",
+          "example": "Noch einmal."
+        },
+        {
+          "word": "einmal",
+          "translation": "once",
+          "example": "Noch einmal."
         }
       ],
       "grammar": {
@@ -78,6 +123,16 @@
           "speaker": "B",
           "line": "Be.",
           "translation": "B."
+        },
+        {
+          "speaker": "A",
+          "line": "Sprich mir nach.",
+          "translation": "Repeat after me."
+        },
+        {
+          "speaker": "B",
+          "line": "Noch einmal.",
+          "translation": "One more time."
         }
       ],
       "cultureNote": "Hear and match the letters of the language before any sentences.",
@@ -1288,6 +1343,11 @@
           "word": "Zwei",
           "translation": "two",
           "example": "Zwei, bitte."
+        },
+        {
+          "word": "Guten Abend",
+          "translation": "good evening",
+          "example": "Guten Abend."
         }
       ],
       "grammar": {
@@ -1315,6 +1375,16 @@
           "speaker": "B",
           "line": "Ja. Danke.",
           "translation": "Yes. Thank you."
+        },
+        {
+          "speaker": "A",
+          "line": "Kaffee?",
+          "translation": "Coffee?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ja, bitte.",
+          "translation": "Yes, please."
         }
       ],
       "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
@@ -2525,6 +2595,36 @@
           "word": "Wie geht's?",
           "translation": "how are you?",
           "example": "Wie geht's?"
+        },
+        {
+          "word": "ana",
+          "translation": "Ana (name)",
+          "example": "Hallo. Ich heiße Ana."
+        },
+        {
+          "word": "bin",
+          "translation": "am",
+          "example": "Hallo Ana. Ich bin Sam."
+        },
+        {
+          "word": "sam",
+          "translation": "Sam (name)",
+          "example": "Hallo Ana. Ich bin Sam."
+        },
+        {
+          "word": "gut",
+          "translation": "good",
+          "example": "Gut, danke. Und du?"
+        },
+        {
+          "word": "es",
+          "translation": "it",
+          "example": "Mir geht es gut, danke. Und dir?"
+        },
+        {
+          "word": "dir",
+          "translation": "to you",
+          "example": "Mir geht es gut, danke. Und dir?"
         }
       ],
       "grammar": {
@@ -2552,6 +2652,11 @@
           "speaker": "B",
           "line": "Gut, danke. Und du?",
           "translation": "Good, thanks. And you?"
+        },
+        {
+          "speaker": "A",
+          "line": "Mir geht es gut, danke. Und dir?",
+          "translation": "I'm well, thanks. And you?"
         }
       ],
       "cultureNote": "Greet someone, say your name, and ask a simple question.",
@@ -3762,6 +3867,66 @@
           "word": "Durst",
           "translation": "thirst",
           "example": "Ich habe Durst."
+        },
+        {
+          "word": "einen",
+          "translation": "a",
+          "example": "Einen Kaffee, bitte."
+        },
+        {
+          "word": "mit",
+          "translation": "with",
+          "example": "Mit Milch?"
+        },
+        {
+          "word": "schön",
+          "translation": "nice",
+          "example": "Bitte schön."
+        },
+        {
+          "word": "was",
+          "translation": "what",
+          "example": "Was möchten Sie?"
+        },
+        {
+          "word": "möchten",
+          "translation": "would like",
+          "example": "Was möchten Sie?"
+        },
+        {
+          "word": "sie",
+          "translation": "you (formal)",
+          "example": "Was möchten Sie?"
+        },
+        {
+          "word": "möchte",
+          "translation": "would like",
+          "example": "Ich möchte ein belegtes Brot, bitte."
+        },
+        {
+          "word": "ein",
+          "translation": "a",
+          "example": "Ich möchte ein belegtes Brot, bitte."
+        },
+        {
+          "word": "belegtes",
+          "translation": "topped (belegtes Brot: sandwich)",
+          "example": "Ich möchte ein belegtes Brot, bitte."
+        },
+        {
+          "word": "etwas",
+          "translation": "something",
+          "example": "Etwas zu trinken?"
+        },
+        {
+          "word": "trinken",
+          "translation": "to drink",
+          "example": "Etwas zu trinken?"
+        },
+        {
+          "word": "glas",
+          "translation": "glass",
+          "example": "Ein Glas Wasser, bitte."
         }
       ],
       "grammar": {
@@ -3789,6 +3954,26 @@
           "speaker": "B",
           "line": "Bitte schön.",
           "translation": "Here you are."
+        },
+        {
+          "speaker": "A",
+          "line": "Was möchten Sie?",
+          "translation": "What would you like?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ich möchte ein belegtes Brot, bitte.",
+          "translation": "I would like a sandwich, please."
+        },
+        {
+          "speaker": "A",
+          "line": "Etwas zu trinken?",
+          "translation": "Anything to drink?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ein Glas Wasser, bitte.",
+          "translation": "A glass of water, please."
         }
       ],
       "cultureNote": "Ask for food and drink with please and thank you.",
@@ -4999,6 +5184,56 @@
           "word": "Mann",
           "translation": "man",
           "example": "Der Mann ist mein Onkel."
+        },
+        {
+          "word": "das",
+          "translation": "this",
+          "example": "Das ist meine Mutter."
+        },
+        {
+          "word": "ist",
+          "translation": "is",
+          "example": "Das ist meine Mutter."
+        },
+        {
+          "word": "meine",
+          "translation": "my (f.)",
+          "example": "Das ist meine Mutter."
+        },
+        {
+          "word": "mein",
+          "translation": "my (m.)",
+          "example": "Und das ist mein Bruder."
+        },
+        {
+          "word": "freut",
+          "translation": "pleases",
+          "example": "Freut mich."
+        },
+        {
+          "word": "mich",
+          "translation": "me",
+          "example": "Freut mich."
+        },
+        {
+          "word": "hast",
+          "translation": "have (you)",
+          "example": "Hast du Geschwister?"
+        },
+        {
+          "word": "geschwister",
+          "translation": "siblings",
+          "example": "Hast du Geschwister?"
+        },
+        {
+          "word": "habe",
+          "translation": "have",
+          "example": "Ja, ich habe eine Schwester."
+        },
+        {
+          "word": "eine",
+          "translation": "a",
+          "example": "Ja, ich habe eine Schwester."
         }
       ],
       "grammar": {
@@ -5026,6 +5261,16 @@
           "speaker": "B",
           "line": "Freut mich.",
           "translation": "Nice to meet you."
+        },
+        {
+          "speaker": "A",
+          "line": "Hast du Geschwister?",
+          "translation": "Do you have siblings?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ja, ich habe eine Schwester.",
+          "translation": "Yes, I have a sister."
         }
       ],
       "cultureNote": "Name family members and say who someone is.",
@@ -6236,6 +6481,56 @@
           "word": "Morgen",
           "translation": "tomorrow",
           "example": "Bis morgen."
+        },
+        {
+          "word": "wann",
+          "translation": "when",
+          "example": "Wann stehst du auf?"
+        },
+        {
+          "word": "stehst",
+          "translation": "get up (with auf)",
+          "example": "Wann stehst du auf?"
+        },
+        {
+          "word": "um",
+          "translation": "at",
+          "example": "Ich stehe um sieben auf."
+        },
+        {
+          "word": "sieben",
+          "translation": "seven",
+          "example": "Ich stehe um sieben auf."
+        },
+        {
+          "word": "dann",
+          "translation": "then",
+          "example": "Und dann?"
+        },
+        {
+          "word": "frühstücke",
+          "translation": "eat breakfast",
+          "example": "Ich frühstücke und arbeite."
+        },
+        {
+          "word": "beginnst",
+          "translation": "you begin",
+          "example": "Wann beginnst du zu arbeiten?"
+        },
+        {
+          "word": "arbeiten",
+          "translation": "to work",
+          "example": "Wann beginnst du zu arbeiten?"
+        },
+        {
+          "word": "beginne",
+          "translation": "begin",
+          "example": "Ich beginne um neun."
+        },
+        {
+          "word": "neun",
+          "translation": "nine",
+          "example": "Ich beginne um neun."
         }
       ],
       "grammar": {
@@ -6263,6 +6558,16 @@
           "speaker": "B",
           "line": "Ich frühstücke und arbeite.",
           "translation": "I have breakfast and I work."
+        },
+        {
+          "speaker": "A",
+          "line": "Wann beginnst du zu arbeiten?",
+          "translation": "When do you start work?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ich beginne um neun.",
+          "translation": "I start at nine."
         }
       ],
       "cultureNote": "Say what you do in a normal day and at what time.",
@@ -7473,6 +7778,46 @@
           "word": "Hier",
           "translation": "here",
           "example": "Ich bin hier."
+        },
+        {
+          "word": "wo",
+          "translation": "where",
+          "example": "Wo ist der Bahnhof?"
+        },
+        {
+          "word": "der",
+          "translation": "the",
+          "example": "Wo ist der Bahnhof?"
+        },
+        {
+          "word": "geradeaus",
+          "translation": "straight ahead",
+          "example": "Geradeaus, dann links."
+        },
+        {
+          "word": "entschuldigung",
+          "translation": "excuse me",
+          "example": "Entschuldigung, wo ist der Bahnhof?"
+        },
+        {
+          "word": "gehen",
+          "translation": "go",
+          "example": "Gehen Sie geradeaus und dann links."
+        },
+        {
+          "word": "ungefähr",
+          "translation": "about",
+          "example": "Nein, ungefähr fünf Minuten."
+        },
+        {
+          "word": "fünf",
+          "translation": "five",
+          "example": "Nein, ungefähr fünf Minuten."
+        },
+        {
+          "word": "minuten",
+          "translation": "minutes",
+          "example": "Nein, ungefähr fünf Minuten."
         }
       ],
       "grammar": {
@@ -7500,6 +7845,21 @@
           "speaker": "B",
           "line": "Nein, es ist nah.",
           "translation": "No, it is near."
+        },
+        {
+          "speaker": "A",
+          "line": "Entschuldigung, wo ist der Bahnhof?",
+          "translation": "Excuse me, where is the station?"
+        },
+        {
+          "speaker": "B",
+          "line": "Gehen Sie geradeaus und dann links.",
+          "translation": "Go straight ahead and turn left."
+        },
+        {
+          "speaker": "A",
+          "line": "Nein, ungefähr fünf Minuten.",
+          "translation": "No, about five minutes."
         }
       ],
       "cultureNote": "Ask where a place is and say where you are going.",
@@ -8710,6 +9070,81 @@
           "word": "Später",
           "translation": "later",
           "example": "Ich rufe dich später an."
+        },
+        {
+          "word": "gemacht",
+          "translation": "done",
+          "example": "Was hast du gestern gemacht?"
+        },
+        {
+          "word": "besucht",
+          "translation": "visited",
+          "example": "Ich habe einen Freund besucht."
+        },
+        {
+          "word": "werde",
+          "translation": "will",
+          "example": "Morgen werde ich mich ausruhen."
+        },
+        {
+          "word": "ausruhen",
+          "translation": "rest",
+          "example": "Morgen werde ich mich ausruhen."
+        },
+        {
+          "word": "tisch",
+          "translation": "table",
+          "example": "Hallo, ich habe einen Tisch für zwei reserviert."
+        },
+        {
+          "word": "für",
+          "translation": "for",
+          "example": "Hallo, ich habe einen Tisch für zwei reserviert."
+        },
+        {
+          "word": "reserviert",
+          "translation": "booked",
+          "example": "Hallo, ich habe einen Tisch für zwei reserviert."
+        },
+        {
+          "word": "können",
+          "translation": "can",
+          "example": "Was können Sie empfehlen?"
+        },
+        {
+          "word": "empfehlen",
+          "translation": "recommend",
+          "example": "Was können Sie empfehlen?"
+        },
+        {
+          "word": "gegen",
+          "translation": "against, to",
+          "example": "Ich bin gegen Nüsse allergisch. Enthält dieses Gericht Nüsse?"
+        },
+        {
+          "word": "nüsse",
+          "translation": "nuts",
+          "example": "Ich bin gegen Nüsse allergisch. Enthält dieses Gericht Nüsse?"
+        },
+        {
+          "word": "allergisch",
+          "translation": "allergic",
+          "example": "Ich bin gegen Nüsse allergisch. Enthält dieses Gericht Nüsse?"
+        },
+        {
+          "word": "enthält",
+          "translation": "contains",
+          "example": "Ich bin gegen Nüsse allergisch. Enthält dieses Gericht Nüsse?"
+        },
+        {
+          "word": "dieses",
+          "translation": "this",
+          "example": "Ich bin gegen Nüsse allergisch. Enthält dieses Gericht Nüsse?"
+        },
+        {
+          "word": "gericht",
+          "translation": "dish",
+          "example": "Ich bin gegen Nüsse allergisch. Enthält dieses Gericht Nüsse?"
         }
       ],
       "grammar": {
@@ -8737,6 +9172,21 @@
           "speaker": "B",
           "line": "Morgen werde ich mich ausruhen.",
           "translation": "Tomorrow I am going to rest."
+        },
+        {
+          "speaker": "A",
+          "line": "Hallo, ich habe einen Tisch für zwei reserviert.",
+          "translation": "Hi, I have booked a table for two."
+        },
+        {
+          "speaker": "B",
+          "line": "Was können Sie empfehlen?",
+          "translation": "What can you recommend?"
+        },
+        {
+          "speaker": "A",
+          "line": "Ich bin gegen Nüsse allergisch. Enthält dieses Gericht Nüsse?",
+          "translation": "I'm allergic to nuts. Does this dish contain nuts?"
         }
       ],
       "cultureNote": "Talk about a simple plan and something that already happened.",
@@ -9947,6 +10397,91 @@
           "word": "Obwohl",
           "translation": "although",
           "example": "Obwohl es kalt ist, gehe ich zu Fuß."
+        },
+        {
+          "word": "denkst",
+          "translation": "think",
+          "example": "Was denkst du über diese Stadt?"
+        },
+        {
+          "word": "über",
+          "translation": "about",
+          "example": "Was denkst du über diese Stadt?"
+        },
+        {
+          "word": "diese",
+          "translation": "this",
+          "example": "Was denkst du über diese Stadt?"
+        },
+        {
+          "word": "stadt",
+          "translation": "city",
+          "example": "Was denkst du über diese Stadt?"
+        },
+        {
+          "word": "denke",
+          "translation": "think",
+          "example": "Ich denke, sie ist angenehm, weil sie ruhig ist."
+        },
+        {
+          "word": "angenehm",
+          "translation": "pleasant",
+          "example": "Ich denke, sie ist angenehm, weil sie ruhig ist."
+        },
+        {
+          "word": "ruhig",
+          "translation": "quiet",
+          "example": "Ich denke, sie ist angenehm, weil sie ruhig ist."
+        },
+        {
+          "word": "stimme",
+          "translation": "voice (with zu: agree)",
+          "example": "Ich stimme zu, obwohl das Zentrum voll ist."
+        },
+        {
+          "word": "zentrum",
+          "translation": "centre",
+          "example": "Ich stimme zu, obwohl das Zentrum voll ist."
+        },
+        {
+          "word": "voll",
+          "translation": "full",
+          "example": "Ich stimme zu, obwohl das Zentrum voll ist."
+        },
+        {
+          "word": "den",
+          "translation": "the",
+          "example": "Ja. Allerdings bevorzuge ich den Morgen."
+        },
+        {
+          "word": "glaube",
+          "translation": "believe",
+          "example": "Entschuldigung, ich glaube, die Rechnung ist falsch."
+        },
+        {
+          "word": "die",
+          "translation": "the",
+          "example": "Entschuldigung, ich glaube, die Rechnung ist falsch."
+        },
+        {
+          "word": "falsch",
+          "translation": "wrong",
+          "example": "Entschuldigung, ich glaube, die Rechnung ist falsch."
+        },
+        {
+          "word": "verstehe",
+          "translation": "understand",
+          "example": "Verstehe. Ich prüfe das sofort."
+        },
+        {
+          "word": "prüfe",
+          "translation": "check",
+          "example": "Verstehe. Ich prüfe das sofort."
+        },
+        {
+          "word": "sofort",
+          "translation": "immediately",
+          "example": "Verstehe. Ich prüfe das sofort."
         }
       ],
       "grammar": {
@@ -9974,6 +10509,16 @@
           "speaker": "B",
           "line": "Ja. Allerdings bevorzuge ich den Morgen.",
           "translation": "Yes. However, I prefer the morning."
+        },
+        {
+          "speaker": "A",
+          "line": "Entschuldigung, ich glaube, die Rechnung ist falsch.",
+          "translation": "Excuse me, I think the bill is wrong."
+        },
+        {
+          "speaker": "B",
+          "line": "Verstehe. Ich prüfe das sofort.",
+          "translation": "I see. I'll check it right away."
         }
       ],
       "cultureNote": "Give a simple opinion and a reason in a short conversation.",
@@ -11184,6 +11729,81 @@
           "word": "verbessern",
           "translation": "improve",
           "example": "Ich möchte mein Deutsch verbessern."
+        },
+        {
+          "word": "machst",
+          "translation": "do",
+          "example": "Was machst du jetzt?"
+        },
+        {
+          "word": "jahre",
+          "translation": "years",
+          "example": "Ich habe hier zwei Jahre gearbeitet, weil ich mehr lernen möchte."
+        },
+        {
+          "word": "gearbeitet",
+          "translation": "worked",
+          "example": "Ich habe hier zwei Jahre gearbeitet, weil ich mehr lernen möchte."
+        },
+        {
+          "word": "mehr",
+          "translation": "more",
+          "example": "Ich habe hier zwei Jahre gearbeitet, weil ich mehr lernen möchte."
+        },
+        {
+          "word": "lernen",
+          "translation": "to learn",
+          "example": "Ich habe hier zwei Jahre gearbeitet, weil ich mehr lernen möchte."
+        },
+        {
+          "word": "läuft",
+          "translation": "is going",
+          "example": "Wie läuft das Studium?"
+        },
+        {
+          "word": "meinen",
+          "translation": "my",
+          "example": "Gut. Ich möchte meinen Zeitplan vor der Besprechung verbessern."
+        },
+        {
+          "word": "vor",
+          "translation": "ahead",
+          "example": "Gut. Ich möchte meinen Zeitplan vor der Besprechung verbessern."
+        },
+        {
+          "word": "könnten",
+          "translation": "could",
+          "example": "Könnten wir das Treffen auf Donnerstag verschieben?"
+        },
+        {
+          "word": "wir",
+          "translation": "we",
+          "example": "Könnten wir das Treffen auf Donnerstag verschieben?"
+        },
+        {
+          "word": "treffen",
+          "translation": "meet",
+          "example": "Könnten wir das Treffen auf Donnerstag verschieben?"
+        },
+        {
+          "word": "donnerstag",
+          "translation": "Thursday",
+          "example": "Könnten wir das Treffen auf Donnerstag verschieben?"
+        },
+        {
+          "word": "verschieben",
+          "translation": "move",
+          "example": "Könnten wir das Treffen auf Donnerstag verschieben?"
+        },
+        {
+          "word": "sofern",
+          "translation": "provided",
+          "example": "Das geht, sofern wir die Frist einhalten."
+        },
+        {
+          "word": "einhalten",
+          "translation": "keep",
+          "example": "Das geht, sofern wir die Frist einhalten."
         }
       ],
       "grammar": {
@@ -11211,6 +11831,16 @@
           "speaker": "B",
           "line": "Gut. Ich möchte meinen Zeitplan vor der Besprechung verbessern.",
           "translation": "Good. I want to improve my schedule before the meeting."
+        },
+        {
+          "speaker": "A",
+          "line": "Könnten wir das Treffen auf Donnerstag verschieben?",
+          "translation": "Could we move the meeting to Thursday?"
+        },
+        {
+          "speaker": "B",
+          "line": "Das geht, sofern wir die Frist einhalten.",
+          "translation": "That's fine, provided we meet the deadline."
         }
       ],
       "cultureNote": "Talk about work, study, and experience with a reason.",
@@ -11306,6 +11936,71 @@
           "word": "überzeugend",
           "translation": "convincing",
           "example": "Das Argument ist überzeugend."
+        },
+        {
+          "word": "hältst",
+          "translation": "think (of)",
+          "example": "Was hältst du von dem Vorschlag?"
+        },
+        {
+          "word": "von",
+          "translation": "about",
+          "example": "Was hältst du von dem Vorschlag?"
+        },
+        {
+          "word": "dem",
+          "translation": "the",
+          "example": "Was hältst du von dem Vorschlag?"
+        },
+        {
+          "word": "vorschlag",
+          "translation": "suggestion",
+          "example": "Was hältst du von dem Vorschlag?"
+        },
+        {
+          "word": "er",
+          "translation": "it",
+          "example": "Einerseits ist er teuer. Andererseits ist er nützlich."
+        },
+        {
+          "word": "teuer",
+          "translation": "expensive",
+          "example": "Einerseits ist er teuer. Andererseits ist er nützlich."
+        },
+        {
+          "word": "deine",
+          "translation": "your",
+          "example": "Was ist deine Schlussfolgerung?"
+        },
+        {
+          "word": "kosten",
+          "translation": "costs",
+          "example": "Es hängt von den Kosten ab, aber das Argument ist überzeugend."
+        },
+        {
+          "word": "aber",
+          "translation": "but",
+          "example": "Es hängt von den Kosten ab, aber das Argument ist überzeugend."
+        },
+        {
+          "word": "argument",
+          "translation": "argument",
+          "example": "Es hängt von den Kosten ab, aber das Argument ist überzeugend."
+        },
+        {
+          "word": "teilweise",
+          "translation": "partly",
+          "example": "Ich stimme teilweise zu, aber es gibt einen Haken."
+        },
+        {
+          "word": "gibt",
+          "translation": "gives (es gibt: there is)",
+          "example": "Ich stimme teilweise zu, aber es gibt einen Haken."
+        },
+        {
+          "word": "haken",
+          "translation": "catch",
+          "example": "Ich stimme teilweise zu, aber es gibt einen Haken."
         }
       ],
       "grammar": {
@@ -11333,6 +12028,16 @@
           "speaker": "B",
           "line": "Es hängt von den Kosten ab, aber das Argument ist überzeugend.",
           "translation": "It depends on the cost, but the argument is convincing."
+        },
+        {
+          "speaker": "A",
+          "line": "Ich stimme teilweise zu, aber es gibt einen Haken.",
+          "translation": "I agree to some extent, but there is a catch."
+        },
+        {
+          "speaker": "B",
+          "line": "Wie meinen Sie das?",
+          "translation": "What do you mean by that?"
         }
       ],
       "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",

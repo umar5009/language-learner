@@ -13,6 +13,9 @@ enum LessonWordGenerator {
         course: LanguageCourse,
         recentPercent: Int
     ) async -> [DrillItem] {
+        if node.kind == .checkpoint {
+            return LessonPathBuilder.cityDrills(week: week, course: course, unitIndex: node.unitIndex, node: node)
+        }
         let local = LessonPathBuilder.drills(
             for: node,
             week: week,

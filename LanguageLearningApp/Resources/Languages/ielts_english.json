@@ -78,6 +78,16 @@
           "speaker": "B",
           "line": "B.",
           "translation": "B."
+        },
+        {
+          "speaker": "A",
+          "line": "Repeat after me.",
+          "translation": "Repeat after me."
+        },
+        {
+          "speaker": "B",
+          "line": "One more time.",
+          "translation": "One more time."
         }
       ],
       "cultureNote": "Hear and match the letters of the language before any sentences.",
@@ -1346,6 +1356,16 @@
           "speaker": "B",
           "line": "Yes. Thanks.",
           "translation": "Yes. Thanks."
+        },
+        {
+          "speaker": "A",
+          "line": "Coffee?",
+          "translation": "Coffee?"
+        },
+        {
+          "speaker": "B",
+          "line": "Yes, please.",
+          "translation": "Yes, please."
         }
       ],
       "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
@@ -2614,6 +2634,11 @@
           "speaker": "B",
           "line": "Good, thanks. And you?",
           "translation": "Good, thanks. And you?"
+        },
+        {
+          "speaker": "A",
+          "line": "I'm well, thanks. And you?",
+          "translation": "I'm well, thanks. And you?"
         }
       ],
       "cultureNote": "Greet someone, say your name, and ask a simple question.",
@@ -3882,6 +3907,26 @@
           "speaker": "B",
           "line": "Here you are.",
           "translation": "Here you are."
+        },
+        {
+          "speaker": "A",
+          "line": "What would you like?",
+          "translation": "What would you like?"
+        },
+        {
+          "speaker": "B",
+          "line": "I would like a sandwich, please.",
+          "translation": "I would like a sandwich, please."
+        },
+        {
+          "speaker": "A",
+          "line": "Anything to drink?",
+          "translation": "Anything to drink?"
+        },
+        {
+          "speaker": "B",
+          "line": "A glass of water, please.",
+          "translation": "A glass of water, please."
         }
       ],
       "cultureNote": "Ask for food and drink with please and thank you.",
@@ -5150,6 +5195,16 @@
           "speaker": "B",
           "line": "Nice to meet you.",
           "translation": "Nice to meet you."
+        },
+        {
+          "speaker": "A",
+          "line": "Do you have siblings?",
+          "translation": "Do you have siblings?"
+        },
+        {
+          "speaker": "B",
+          "line": "Yes, I have a sister.",
+          "translation": "Yes, I have a sister."
         }
       ],
       "cultureNote": "Name family members and say who someone is.",
@@ -6363,9 +6418,9 @@
           "example": "I eat breakfast."
         },
         {
-          "word": "work",
-          "translation": "to do a job",
-          "example": "I work in the morning."
+          "word": "dinner",
+          "translation": "the evening meal",
+          "example": "I eat dinner in the evening."
         },
         {
           "word": "lunch",
@@ -6418,6 +6473,16 @@
           "speaker": "B",
           "line": "I eat breakfast and I work.",
           "translation": "I eat breakfast and I work."
+        },
+        {
+          "speaker": "A",
+          "line": "When do you start work?",
+          "translation": "When do you start work?"
+        },
+        {
+          "speaker": "B",
+          "line": "I start at nine.",
+          "translation": "I start at nine."
         }
       ],
       "cultureNote": "Say what you do in a normal day and at what time.",
@@ -7686,6 +7751,21 @@
           "speaker": "B",
           "line": "No, it is near.",
           "translation": "No, it is near."
+        },
+        {
+          "speaker": "A",
+          "line": "Excuse me, where is the station?",
+          "translation": "Excuse me, where is the station?"
+        },
+        {
+          "speaker": "B",
+          "line": "Go straight ahead and turn left.",
+          "translation": "Go straight ahead and turn left."
+        },
+        {
+          "speaker": "A",
+          "line": "No, about five minutes.",
+          "translation": "No, about five minutes."
         }
       ],
       "cultureNote": "Ask where a place is and say where you are going.",
@@ -8954,6 +9034,21 @@
           "speaker": "B",
           "line": "Tomorrow I am going to rest.",
           "translation": "Tomorrow I am going to rest."
+        },
+        {
+          "speaker": "A",
+          "line": "Hi, I have booked a table for two.",
+          "translation": "Hi, I have booked a table for two."
+        },
+        {
+          "speaker": "B",
+          "line": "What can you recommend?",
+          "translation": "What can you recommend?"
+        },
+        {
+          "speaker": "A",
+          "line": "I'm allergic to nuts. Does this dish contain nuts?",
+          "translation": "I'm allergic to nuts. Does this dish contain nuts?"
         }
       ],
       "cultureNote": "Talk about a simple plan and something that already happened.",
@@ -10222,6 +10317,16 @@
           "speaker": "B",
           "line": "Yes. However, I prefer the morning.",
           "translation": "Yes. However, I prefer the morning."
+        },
+        {
+          "speaker": "A",
+          "line": "Excuse me, I think the bill is wrong.",
+          "translation": "Excuse me, I think the bill is wrong."
+        },
+        {
+          "speaker": "B",
+          "line": "I see. I'll check it right away.",
+          "translation": "I see. I'll check it right away."
         }
       ],
       "cultureNote": "Give a simple opinion and a reason in a short conversation.",
@@ -11490,6 +11595,16 @@
           "speaker": "B",
           "line": "Good. I want to improve my schedule before the meeting.",
           "translation": "Good. I want to improve my schedule before the meeting."
+        },
+        {
+          "speaker": "A",
+          "line": "Could we move the meeting to Thursday?",
+          "translation": "Could we move the meeting to Thursday?"
+        },
+        {
+          "speaker": "B",
+          "line": "That's fine, provided we meet the deadline.",
+          "translation": "That's fine, provided we meet the deadline."
         }
       ],
       "cultureNote": "Talk about work, study, and experience with a reason.",
@@ -11612,6 +11727,16 @@
           "speaker": "B",
           "line": "It depends on the cost, but the argument is convincing.",
           "translation": "It depends on the cost, but the argument is convincing."
+        },
+        {
+          "speaker": "A",
+          "line": "I agree to some extent, but there is a catch.",
+          "translation": "I agree to some extent, but there is a catch."
+        },
+        {
+          "speaker": "B",
+          "line": "What do you mean by that?",
+          "translation": "What do you mean by that?"
         }
       ],
       "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",

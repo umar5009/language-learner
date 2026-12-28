@@ -51,6 +51,56 @@
           "word": "sista",
           "translation": "last",
           "example": "Ö är den sista."
+        },
+        {
+          "word": "bok",
+          "translation": "book",
+          "example": "Det är en bok"
+        },
+        {
+          "word": "ord",
+          "translation": "word",
+          "example": "Ett nytt ord"
+        },
+        {
+          "word": "a",
+          "translation": "the letter A",
+          "example": "Lyssna. A."
+        },
+        {
+          "word": "nu",
+          "translation": "now",
+          "example": "Nu be."
+        },
+        {
+          "word": "be",
+          "translation": "the letter B",
+          "example": "Nu be."
+        },
+        {
+          "word": "efter",
+          "translation": "after",
+          "example": "Säg efter mig."
+        },
+        {
+          "word": "mig",
+          "translation": "me",
+          "example": "Säg efter mig."
+        },
+        {
+          "word": "en",
+          "translation": "a, one",
+          "example": "En gång till."
+        },
+        {
+          "word": "gång",
+          "translation": "time",
+          "example": "En gång till."
+        },
+        {
+          "word": "till",
+          "translation": "more, to",
+          "example": "En gång till."
         }
       ],
       "grammar": {
@@ -78,6 +128,16 @@
           "speaker": "B",
           "line": "Be.",
           "translation": "B."
+        },
+        {
+          "speaker": "A",
+          "line": "Säg efter mig.",
+          "translation": "Repeat after me."
+        },
+        {
+          "speaker": "B",
+          "line": "En gång till.",
+          "translation": "One more time."
         }
       ],
       "cultureNote": "Hear and match the letters of the language before any sentences.",
@@ -160,9 +220,9 @@
           "example": "Vatten, snälla."
         },
         {
-          "word": "Vatten",
-          "translation": "water",
-          "example": "Vatten, tack."
+          "word": "God kväll",
+          "translation": "good evening",
+          "example": "God kväll."
         },
         {
           "word": "Ett",
@@ -173,6 +233,11 @@
           "word": "Två",
           "translation": "two",
           "example": "Två, tack."
+        },
+        {
+          "word": "Hejdå",
+          "translation": "goodbye",
+          "example": "Hejdå!"
         }
       ],
       "grammar": {
@@ -200,6 +265,16 @@
           "speaker": "B",
           "line": "Ja. Tack.",
           "translation": "Yes. Thank you."
+        },
+        {
+          "speaker": "A",
+          "line": "Kaffe?",
+          "translation": "Coffee?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ja, tack.",
+          "translation": "Yes, please."
         }
       ],
       "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
@@ -295,6 +370,26 @@
           "word": "Hur mår du?",
           "translation": "how are you?",
           "example": "Hur mår du?"
+        },
+        {
+          "word": "ana",
+          "translation": "Ana (name)",
+          "example": "Hej. Jag heter Ana."
+        },
+        {
+          "word": "är",
+          "translation": "is, am, are",
+          "example": "Hej Ana. Jag är Sam."
+        },
+        {
+          "word": "sam",
+          "translation": "Sam (name)",
+          "example": "Hej Ana. Jag är Sam."
+        },
+        {
+          "word": "bra",
+          "translation": "good, well",
+          "example": "Bra, tack. Och du?"
         }
       ],
       "grammar": {
@@ -322,6 +417,11 @@
           "speaker": "B",
           "line": "Bra, tack. Och du?",
           "translation": "Good, thanks. And you?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag mår bra, tack. Och du?",
+          "translation": "I'm well, thanks. And you?"
         }
       ],
       "cultureNote": "Greet someone, say your name, and ask a simple question.",
@@ -417,6 +517,71 @@
           "word": "Törstig",
           "translation": "thirsty",
           "example": "Jag är törstig."
+        },
+        {
+          "word": "meny",
+          "translation": "menu",
+          "example": "Kan jag få menyn?"
+        },
+        {
+          "word": "nota",
+          "translation": "bill",
+          "example": "Notan, tack."
+        },
+        {
+          "word": "vatten",
+          "translation": "water",
+          "example": "Ett glas vatten, tack."
+        },
+        {
+          "word": "med",
+          "translation": "with",
+          "example": "Med mjölk?"
+        },
+        {
+          "word": "varsågod",
+          "translation": "here you are",
+          "example": "Varsågod."
+        },
+        {
+          "word": "vad",
+          "translation": "what",
+          "example": "Vad vill du ha?"
+        },
+        {
+          "word": "vill",
+          "translation": "want",
+          "example": "Vad vill du ha?"
+        },
+        {
+          "word": "ha",
+          "translation": "have",
+          "example": "Vad vill du ha?"
+        },
+        {
+          "word": "smörgås",
+          "translation": "sandwich",
+          "example": "Jag vill ha en smörgås, tack."
+        },
+        {
+          "word": "något",
+          "translation": "something",
+          "example": "Något att dricka?"
+        },
+        {
+          "word": "att",
+          "translation": "to, that",
+          "example": "Något att dricka?"
+        },
+        {
+          "word": "dricka",
+          "translation": "drink",
+          "example": "Något att dricka?"
+        },
+        {
+          "word": "glas",
+          "translation": "glass",
+          "example": "Ett glas vatten, tack."
         }
       ],
       "grammar": {
@@ -444,6 +609,26 @@
           "speaker": "B",
           "line": "Varsågod.",
           "translation": "Here you are."
+        },
+        {
+          "speaker": "A",
+          "line": "Vad vill du ha?",
+          "translation": "What would you like?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag vill ha en smörgås, tack.",
+          "translation": "I would like a sandwich, please."
+        },
+        {
+          "speaker": "A",
+          "line": "Något att dricka?",
+          "translation": "Anything to drink?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ett glas vatten, tack.",
+          "translation": "A glass of water, please."
         }
       ],
       "cultureNote": "Ask for food and drink with please and thank you.",
@@ -539,6 +724,41 @@
           "word": "Man",
           "translation": "man",
           "example": "Mannen är min farbror."
+        },
+        {
+          "word": "det",
+          "translation": "it, that",
+          "example": "Det här är min mamma."
+        },
+        {
+          "word": "Pojke",
+          "translation": "boy",
+          "example": "Pojken är här."
+        },
+        {
+          "word": "min",
+          "translation": "my",
+          "example": "Det här är min mamma."
+        },
+        {
+          "word": "trevligt",
+          "translation": "nice",
+          "example": "Trevligt att träffas."
+        },
+        {
+          "word": "träffas",
+          "translation": "to meet",
+          "example": "Trevligt att träffas."
+        },
+        {
+          "word": "har",
+          "translation": "have, has",
+          "example": "Har du syskon?"
+        },
+        {
+          "word": "syskon",
+          "translation": "siblings",
+          "example": "Har du syskon?"
         }
       ],
       "grammar": {
@@ -566,6 +786,16 @@
           "speaker": "B",
           "line": "Trevligt att träffas.",
           "translation": "Nice to meet you."
+        },
+        {
+          "speaker": "A",
+          "line": "Har du syskon?",
+          "translation": "Do you have siblings?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ja, jag har en syster.",
+          "translation": "Yes, I have a sister."
         }
       ],
       "cultureNote": "Name family members and say who someone is.",
@@ -661,6 +891,51 @@
           "word": "Imorgon",
           "translation": "tomorrow",
           "example": "Vi ses imorgon."
+        },
+        {
+          "word": "vakna",
+          "translation": "wake up",
+          "example": "Jag vaknar klockan sju."
+        },
+        {
+          "word": "när",
+          "translation": "when",
+          "example": "När vaknar du?"
+        },
+        {
+          "word": "klockan",
+          "translation": "o'clock, the clock",
+          "example": "Jag vaknar klockan sju."
+        },
+        {
+          "word": "sju",
+          "translation": "seven",
+          "example": "Jag vaknar klockan sju."
+        },
+        {
+          "word": "sedan",
+          "translation": "then",
+          "example": "Och sedan?"
+        },
+        {
+          "word": "äter",
+          "translation": "eat",
+          "example": "Jag äter frukost och arbetar."
+        },
+        {
+          "word": "börjar",
+          "translation": "start",
+          "example": "När börjar du jobba?"
+        },
+        {
+          "word": "jobba",
+          "translation": "work",
+          "example": "När börjar du jobba?"
+        },
+        {
+          "word": "nio",
+          "translation": "nine",
+          "example": "Jag börjar klockan nio."
         }
       ],
       "grammar": {
@@ -688,6 +963,16 @@
           "speaker": "B",
           "line": "Jag äter frukost och arbetar.",
           "translation": "I eat breakfast and I work."
+        },
+        {
+          "speaker": "A",
+          "line": "När börjar du jobba?",
+          "translation": "When do you start work?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag börjar klockan nio.",
+          "translation": "I start at nine."
         }
       ],
       "cultureNote": "Say what you do in a normal day and at what time.",
@@ -783,6 +1068,71 @@
           "word": "Här",
           "translation": "here",
           "example": "Jag är här."
+        },
+        {
+          "word": "till höger",
+          "translation": "to the right",
+          "example": "Gå till höger."
+        },
+        {
+          "word": "till vänster",
+          "translation": "to the left",
+          "example": "Sväng till vänster."
+        },
+        {
+          "word": "rakt fram",
+          "translation": "straight ahead",
+          "example": "Gå rakt fram."
+        },
+        {
+          "word": "var",
+          "translation": "where",
+          "example": "Var ligger stationen?"
+        },
+        {
+          "word": "ligger",
+          "translation": "is located",
+          "example": "Var ligger stationen?"
+        },
+        {
+          "word": "stationen",
+          "translation": "the station",
+          "example": "Var ligger stationen?"
+        },
+        {
+          "word": "gå",
+          "translation": "walk, go",
+          "example": "Gå rakt fram, sedan vänster."
+        },
+        {
+          "word": "den",
+          "translation": "it, the",
+          "example": "Nej, den ligger nära."
+        },
+        {
+          "word": "ursäkta",
+          "translation": "excuse me",
+          "example": "Ursäkta, var ligger stationen?"
+        },
+        {
+          "word": "sväng",
+          "translation": "turn",
+          "example": "Gå rakt fram och sväng till vänster."
+        },
+        {
+          "word": "ungefär",
+          "translation": "about",
+          "example": "Nej, ungefär fem minuter."
+        },
+        {
+          "word": "fem",
+          "translation": "five",
+          "example": "Nej, ungefär fem minuter."
+        },
+        {
+          "word": "minuter",
+          "translation": "minutes",
+          "example": "Nej, ungefär fem minuter."
         }
       ],
       "grammar": {
@@ -810,6 +1160,21 @@
           "speaker": "B",
           "line": "Nej, den ligger nära.",
           "translation": "No, it is near."
+        },
+        {
+          "speaker": "A",
+          "line": "Ursäkta, var ligger stationen?",
+          "translation": "Excuse me, where is the station?"
+        },
+        {
+          "speaker": "B",
+          "line": "Gå rakt fram och sväng till vänster.",
+          "translation": "Go straight ahead and turn left."
+        },
+        {
+          "speaker": "B",
+          "line": "Nej, ungefär fem minuter.",
+          "translation": "No, about five minutes."
         }
       ],
       "cultureNote": "Ask where a place is and say where you are going.",
@@ -905,6 +1270,81 @@
           "word": "Senare",
           "translation": "later",
           "example": "Jag ringer dig senare."
+        },
+        {
+          "word": "boka",
+          "translation": "to book",
+          "example": "Jag vill boka ett bord."
+        },
+        {
+          "word": "allergisk",
+          "translation": "allergic",
+          "example": "Jag är allergisk mot nötter."
+        },
+        {
+          "word": "gjorde",
+          "translation": "did",
+          "example": "Vad gjorde du igår?"
+        },
+        {
+          "word": "träffade",
+          "translation": "met",
+          "example": "Jag träffade en vän."
+        },
+        {
+          "word": "ska",
+          "translation": "will",
+          "example": "Imorgon ska jag vila."
+        },
+        {
+          "word": "vila",
+          "translation": "rest",
+          "example": "Imorgon ska jag vila."
+        },
+        {
+          "word": "bokat",
+          "translation": "booked",
+          "example": "Hej, jag har bokat ett bord för två."
+        },
+        {
+          "word": "bord",
+          "translation": "table",
+          "example": "Hej, jag har bokat ett bord för två."
+        },
+        {
+          "word": "för",
+          "translation": "for, but",
+          "example": "Hej, jag har bokat ett bord för två."
+        },
+        {
+          "word": "kan",
+          "translation": "can",
+          "example": "Vad kan du rekommendera?"
+        },
+        {
+          "word": "rekommendera",
+          "translation": "recommend",
+          "example": "Vad kan du rekommendera?"
+        },
+        {
+          "word": "mot",
+          "translation": "against, to",
+          "example": "Jag är allergisk mot nötter. Innehåller den här rätten nötter?"
+        },
+        {
+          "word": "nötter",
+          "translation": "nuts",
+          "example": "Jag är allergisk mot nötter. Innehåller den här rätten nötter?"
+        },
+        {
+          "word": "innehåller",
+          "translation": "contains",
+          "example": "Jag är allergisk mot nötter. Innehåller den här rätten nötter?"
+        },
+        {
+          "word": "rätten",
+          "translation": "the dish",
+          "example": "Jag är allergisk mot nötter. Innehåller den här rätten nötter?"
         }
       ],
       "grammar": {
@@ -932,6 +1372,21 @@
           "speaker": "B",
           "line": "Imorgon ska jag vila.",
           "translation": "Tomorrow I am going to rest."
+        },
+        {
+          "speaker": "A",
+          "line": "Hej, jag har bokat ett bord för två.",
+          "translation": "Hi, I have booked a table for two."
+        },
+        {
+          "speaker": "B",
+          "line": "Vad kan du rekommendera?",
+          "translation": "What can you recommend?"
+        },
+        {
+          "speaker": "A",
+          "line": "Jag är allergisk mot nötter. Innehåller den här rätten nötter?",
+          "translation": "I'm allergic to nuts. Does this dish contain nuts?"
         }
       ],
       "cultureNote": "Talk about a simple plan and something that already happened.",
@@ -1027,6 +1482,76 @@
           "word": "Även om",
           "translation": "although",
           "example": "Även om det är kallt går jag."
+        },
+        {
+          "word": "enligt mig",
+          "translation": "in my opinion",
+          "example": "Enligt mig är det bra."
+        },
+        {
+          "word": "Därför",
+          "translation": "therefore",
+          "example": "Det regnar, därför stannar jag."
+        },
+        {
+          "word": "tycker",
+          "translation": "think",
+          "example": "Vad tycker du om den här staden?"
+        },
+        {
+          "word": "staden",
+          "translation": "the town",
+          "example": "Vad tycker du om den här staden?"
+        },
+        {
+          "word": "trevlig",
+          "translation": "pleasant",
+          "example": "Jag tycker att den är trevlig eftersom den är lugn."
+        },
+        {
+          "word": "lugn",
+          "translation": "calm",
+          "example": "Jag tycker att den är trevlig eftersom den är lugn."
+        },
+        {
+          "word": "centrum",
+          "translation": "town centre",
+          "example": "Jag håller med, även om centrum är fullt."
+        },
+        {
+          "word": "fullt",
+          "translation": "crowded",
+          "example": "Jag håller med, även om centrum är fullt."
+        },
+        {
+          "word": "morgonen",
+          "translation": "the morning",
+          "example": "Ja. Däremot föredrar jag morgonen."
+        },
+        {
+          "word": "tror",
+          "translation": "believe",
+          "example": "Ursäkta, jag tror att notan är fel."
+        },
+        {
+          "word": "fel",
+          "translation": "wrong",
+          "example": "Ursäkta, jag tror att notan är fel."
+        },
+        {
+          "word": "förstår",
+          "translation": "understand",
+          "example": "Jag förstår. Jag ska kontrollera det direkt."
+        },
+        {
+          "word": "kontrollera",
+          "translation": "check",
+          "example": "Jag förstår. Jag ska kontrollera det direkt."
+        },
+        {
+          "word": "direkt",
+          "translation": "right away",
+          "example": "Jag förstår. Jag ska kontrollera det direkt."
         }
       ],
       "grammar": {
@@ -1054,6 +1579,16 @@
           "speaker": "B",
           "line": "Ja. Däremot föredrar jag morgonen.",
           "translation": "Yes. However, I prefer the morning."
+        },
+        {
+          "speaker": "A",
+          "line": "Ursäkta, jag tror att notan är fel.",
+          "translation": "Excuse me, I think the bill is wrong."
+        },
+        {
+          "speaker": "B",
+          "line": "Jag förstår. Jag ska kontrollera det direkt.",
+          "translation": "I see. I'll check it right away."
         }
       ],
       "cultureNote": "Give a simple opinion and a reason in a short conversation.",
@@ -1149,6 +1684,96 @@
           "word": "förbättra",
           "translation": "improve",
           "example": "Jag vill förbättra min svenska."
+        },
+        {
+          "word": "tidsfrist",
+          "translation": "deadline",
+          "example": "Tidsfristen är på fredag."
+        },
+        {
+          "word": "gör",
+          "translation": "do",
+          "example": "Vad gör du nu?"
+        },
+        {
+          "word": "arbetat",
+          "translation": "worked",
+          "example": "Jag har arbetat här i två år eftersom jag vill lära mig mer."
+        },
+        {
+          "word": "i",
+          "translation": "in",
+          "example": "Jag har arbetat här i två år eftersom jag vill lära mig mer."
+        },
+        {
+          "word": "år",
+          "translation": "year",
+          "example": "Jag har arbetat här i två år eftersom jag vill lära mig mer."
+        },
+        {
+          "word": "lära",
+          "translation": "learn",
+          "example": "Jag har arbetat här i två år eftersom jag vill lära mig mer."
+        },
+        {
+          "word": "mer",
+          "translation": "more",
+          "example": "Jag har arbetat här i två år eftersom jag vill lära mig mer."
+        },
+        {
+          "word": "går",
+          "translation": "go, goes",
+          "example": "Hur går studierna?"
+        },
+        {
+          "word": "studierna",
+          "translation": "the studies",
+          "example": "Hur går studierna?"
+        },
+        {
+          "word": "mitt",
+          "translation": "my",
+          "example": "Bra. Jag vill förbättra mitt schema före mötet."
+        },
+        {
+          "word": "före",
+          "translation": "before",
+          "example": "Bra. Jag vill förbättra mitt schema före mötet."
+        },
+        {
+          "word": "mötet",
+          "translation": "the meeting",
+          "example": "Bra. Jag vill förbättra mitt schema före mötet."
+        },
+        {
+          "word": "skulle",
+          "translation": "would",
+          "example": "Skulle vi kunna flytta mötet till torsdag?"
+        },
+        {
+          "word": "kunna",
+          "translation": "be able to",
+          "example": "Skulle vi kunna flytta mötet till torsdag?"
+        },
+        {
+          "word": "flytta",
+          "translation": "move",
+          "example": "Skulle vi kunna flytta mötet till torsdag?"
+        },
+        {
+          "word": "torsdag",
+          "translation": "Thursday",
+          "example": "Skulle vi kunna flytta mötet till torsdag?"
+        },
+        {
+          "word": "förutsatt",
+          "translation": "provided",
+          "example": "Det går bra, förutsatt att vi håller tidsfristen."
+        },
+        {
+          "word": "tidsfristen",
+          "translation": "the deadline",
+          "example": "Det går bra, förutsatt att vi håller tidsfristen."
         }
       ],
       "grammar": {
@@ -1176,6 +1801,16 @@
           "speaker": "B",
           "line": "Bra. Jag vill förbättra mitt schema före mötet.",
           "translation": "Good. I want to improve my schedule before the meeting."
+        },
+        {
+          "speaker": "A",
+          "line": "Skulle vi kunna flytta mötet till torsdag?",
+          "translation": "Could we move the meeting to Thursday?"
+        },
+        {
+          "speaker": "B",
+          "line": "Det går bra, förutsatt att vi håller tidsfristen.",
+          "translation": "That's fine, provided we meet the deadline."
         }
       ],
       "cultureNote": "Talk about work, study, and experience with a reason.",
@@ -1271,6 +1906,76 @@
           "word": "övertygande",
           "translation": "convincing",
           "example": "Argumentet är övertygande."
+        },
+        {
+          "word": "Trots det",
+          "translation": "despite that",
+          "example": "Det är dyrt, trots det köper jag den."
+        },
+        {
+          "word": "förslaget",
+          "translation": "the proposal",
+          "example": "Vad tycker du om förslaget?"
+        },
+        {
+          "word": "dyrt",
+          "translation": "expensive",
+          "example": "Å ena sidan är det dyrt. Å andra sidan är det användbart."
+        },
+        {
+          "word": "användbart",
+          "translation": "useful",
+          "example": "Å ena sidan är det dyrt. Å andra sidan är det användbart."
+        },
+        {
+          "word": "så",
+          "translation": "so",
+          "example": "Så vad är din slutsats?"
+        },
+        {
+          "word": "din",
+          "translation": "your",
+          "example": "Så vad är din slutsats?"
+        },
+        {
+          "word": "kostnaden",
+          "translation": "the cost",
+          "example": "Det beror på kostnaden, men argumentet är övertygande."
+        },
+        {
+          "word": "men",
+          "translation": "but",
+          "example": "Det beror på kostnaden, men argumentet är övertygande."
+        },
+        {
+          "word": "argumentet",
+          "translation": "the argument",
+          "example": "Det beror på kostnaden, men argumentet är övertygande."
+        },
+        {
+          "word": "viss",
+          "translation": "certain",
+          "example": "Jag håller med till viss del, men det finns en hake."
+        },
+        {
+          "word": "del",
+          "translation": "part",
+          "example": "Jag håller med till viss del, men det finns en hake."
+        },
+        {
+          "word": "finns",
+          "translation": "there is",
+          "example": "Jag håller med till viss del, men det finns en hake."
+        },
+        {
+          "word": "hake",
+          "translation": "catch",
+          "example": "Jag håller med till viss del, men det finns en hake."
+        },
+        {
+          "word": "menar",
+          "translation": "mean",
+          "example": "Hur menar du då?"
         }
       ],
       "grammar": {
@@ -1298,6 +2003,16 @@
           "speaker": "B",
           "line": "Det beror på kostnaden, men argumentet är övertygande.",
           "translation": "It depends on the cost, but the argument is convincing."
+        },
+        {
+          "speaker": "A",
+          "line": "Jag håller med till viss del, men det finns en hake.",
+          "translation": "I agree to some extent, but there is a catch."
+        },
+        {
+          "speaker": "B",
+          "line": "Hur menar du då?",
+          "translation": "What do you mean by that?"
         }
       ],
       "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",

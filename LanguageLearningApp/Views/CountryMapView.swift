@@ -217,7 +217,7 @@ struct CountryMapView: View {
             HStack(spacing: 6) {
                 Image(systemName: "star.fill")
                     .foregroundStyle(.orange)
-                Text("Current module")
+                Text("Current city")
                     .font(.caption.bold())
                     .foregroundStyle(.orange)
             }

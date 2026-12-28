@@ -51,6 +51,36 @@
           "word": "última",
           "translation": "last",
           "example": "La Z es la última."
+        },
+        {
+          "word": "a",
+          "translation": "to, at",
+          "example": "Escucha. A."
+        },
+        {
+          "word": "ahora",
+          "translation": "now",
+          "example": "Ahora be."
+        },
+        {
+          "word": "be",
+          "translation": "the letter B",
+          "example": "Ahora be."
+        },
+        {
+          "word": "conmigo",
+          "translation": "with me",
+          "example": "Repite conmigo."
+        },
+        {
+          "word": "otra",
+          "translation": "another",
+          "example": "Otra vez."
+        },
+        {
+          "word": "vez",
+          "translation": "time",
+          "example": "Otra vez."
         }
       ],
       "grammar": {
@@ -78,6 +108,16 @@
           "speaker": "B",
           "line": "Be.",
           "translation": "B."
+        },
+        {
+          "speaker": "A",
+          "line": "Repite conmigo.",
+          "translation": "Repeat after me."
+        },
+        {
+          "speaker": "B",
+          "line": "Otra vez.",
+          "translation": "One more time."
         }
       ],
       "cultureNote": "Hear and match the letters of the language before any sentences.",
@@ -1288,6 +1328,11 @@
           "word": "Dos",
           "translation": "two",
           "example": "Dos, por favor."
+        },
+        {
+          "word": "Buenas noches",
+          "translation": "good night",
+          "example": "Buenas noches."
         }
       ],
       "grammar": {
@@ -1315,6 +1360,16 @@
           "speaker": "B",
           "line": "Sí. Gracias.",
           "translation": "Yes. Thank you."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Café?",
+          "translation": "Coffee?"
+        },
+        {
+          "speaker": "B",
+          "line": "Sí, por favor.",
+          "translation": "Yes, please."
         }
       ],
       "cultureNote": "Learn the first useful words: hello, yes, no, please, and numbers.",
@@ -2525,6 +2580,36 @@
           "word": "¿Qué tal?",
           "translation": "how are you?",
           "example": "¿Qué tal?"
+        },
+        {
+          "word": "ana",
+          "translation": "Ana (name)",
+          "example": "Hola. Me llamo Ana."
+        },
+        {
+          "word": "yo",
+          "translation": "I",
+          "example": "Hola Ana. Yo soy Sam."
+        },
+        {
+          "word": "soy",
+          "translation": "am",
+          "example": "Hola Ana. Yo soy Sam."
+        },
+        {
+          "word": "sam",
+          "translation": "Sam (name)",
+          "example": "Hola Ana. Yo soy Sam."
+        },
+        {
+          "word": "bien",
+          "translation": "well",
+          "example": "Bien, gracias. ¿Y tú?"
+        },
+        {
+          "word": "estoy",
+          "translation": "I am",
+          "example": "Estoy bien, gracias. ¿Y tú?"
         }
       ],
       "grammar": {
@@ -2552,6 +2637,11 @@
           "speaker": "B",
           "line": "Bien, gracias. ¿Y tú?",
           "translation": "Good, thanks. And you?"
+        },
+        {
+          "speaker": "A",
+          "line": "Estoy bien, gracias. ¿Y tú?",
+          "translation": "I'm well, thanks. And you?"
         }
       ],
       "cultureNote": "Greet someone, say your name, and ask a simple question.",
@@ -3762,6 +3852,66 @@
           "word": "Sed",
           "translation": "thirst",
           "example": "Tengo sed."
+        },
+        {
+          "word": "un",
+          "translation": "a",
+          "example": "Un café, por favor."
+        },
+        {
+          "word": "con",
+          "translation": "with",
+          "example": "¿Con leche?"
+        },
+        {
+          "word": "taza",
+          "translation": "cup",
+          "example": "Una taza de café, por favor."
+        },
+        {
+          "word": "tiene",
+          "translation": "you have",
+          "example": "Aquí tiene."
+        },
+        {
+          "word": "desea",
+          "translation": "you wish",
+          "example": "¿Qué desea?"
+        },
+        {
+          "word": "quiero",
+          "translation": "I want",
+          "example": "Quiero un bocadillo, por favor."
+        },
+        {
+          "word": "bocadillo",
+          "translation": "sandwich",
+          "example": "Quiero un bocadillo, por favor."
+        },
+        {
+          "word": "algo",
+          "translation": "something",
+          "example": "¿Algo para beber?"
+        },
+        {
+          "word": "para",
+          "translation": "for, to",
+          "example": "¿Algo para beber?"
+        },
+        {
+          "word": "beber",
+          "translation": "to drink",
+          "example": "¿Algo para beber?"
+        },
+        {
+          "word": "vaso",
+          "translation": "glass",
+          "example": "Un vaso de agua, por favor."
+        },
+        {
+          "word": "de",
+          "translation": "of",
+          "example": "Un vaso de agua, por favor."
         }
       ],
       "grammar": {
@@ -3789,6 +3939,26 @@
           "speaker": "B",
           "line": "Aquí tiene.",
           "translation": "Here you are."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Qué desea?",
+          "translation": "What would you like?"
+        },
+        {
+          "speaker": "B",
+          "line": "Quiero un bocadillo, por favor.",
+          "translation": "I would like a sandwich, please."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Algo para beber?",
+          "translation": "Anything to drink?"
+        },
+        {
+          "speaker": "B",
+          "line": "Un vaso de agua, por favor.",
+          "translation": "A glass of water, please."
         }
       ],
       "cultureNote": "Ask for food and drink with please and thank you.",
@@ -4999,6 +5169,61 @@
           "word": "Hombre",
           "translation": "man",
           "example": "El hombre es mi tío."
+        },
+        {
+          "word": "esta",
+          "translation": "this",
+          "example": "Esta es mi madre."
+        },
+        {
+          "word": "es",
+          "translation": "is",
+          "example": "Esta es mi madre."
+        },
+        {
+          "word": "mi",
+          "translation": "my",
+          "example": "Esta es mi madre."
+        },
+        {
+          "word": "bienvenida",
+          "translation": "welcome",
+          "example": "Hola. Bienvenida."
+        },
+        {
+          "word": "este",
+          "translation": "this",
+          "example": "Y este es mi hermano."
+        },
+        {
+          "word": "mucho",
+          "translation": "much",
+          "example": "Mucho gusto."
+        },
+        {
+          "word": "gusto",
+          "translation": "pleasure",
+          "example": "Mucho gusto."
+        },
+        {
+          "word": "tienes",
+          "translation": "you have",
+          "example": "¿Tienes hermanos?"
+        },
+        {
+          "word": "hermanos",
+          "translation": "siblings",
+          "example": "¿Tienes hermanos?"
+        },
+        {
+          "word": "tengo",
+          "translation": "I have",
+          "example": "Sí, tengo una hermana."
+        },
+        {
+          "word": "una",
+          "translation": "a",
+          "example": "Sí, tengo una hermana."
         }
       ],
       "grammar": {
@@ -5026,6 +5251,16 @@
           "speaker": "B",
           "line": "Mucho gusto.",
           "translation": "Nice to meet you."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Tienes hermanos?",
+          "translation": "Do you have siblings?"
+        },
+        {
+          "speaker": "B",
+          "line": "Sí, tengo una hermana.",
+          "translation": "Yes, I have a sister."
         }
       ],
       "cultureNote": "Name family members and say who someone is.",
@@ -6208,9 +6443,9 @@
           "example": "Desayuno a las ocho."
         },
         {
-          "word": "Trabajo",
-          "translation": "I work",
-          "example": "Trabajo por la mañana."
+          "word": "Me ducho",
+          "translation": "I shower",
+          "example": "Me ducho por la mañana."
         },
         {
           "word": "Como",
@@ -6236,6 +6471,61 @@
           "word": "Mañana",
           "translation": "tomorrow",
           "example": "Hasta mañana."
+        },
+        {
+          "word": "hora",
+          "translation": "time",
+          "example": "¿A qué hora te levantas?"
+        },
+        {
+          "word": "te",
+          "translation": "yourself",
+          "example": "¿A qué hora te levantas?"
+        },
+        {
+          "word": "levantas",
+          "translation": "you get up",
+          "example": "¿A qué hora te levantas?"
+        },
+        {
+          "word": "las",
+          "translation": "the",
+          "example": "Me levanto a las siete."
+        },
+        {
+          "word": "siete",
+          "translation": "seven",
+          "example": "Me levanto a las siete."
+        },
+        {
+          "word": "después",
+          "translation": "after",
+          "example": "¿Y después?"
+        },
+        {
+          "word": "cuándo",
+          "translation": "when",
+          "example": "¿Cuándo empiezas a trabajar?"
+        },
+        {
+          "word": "empiezas",
+          "translation": "you start",
+          "example": "¿Cuándo empiezas a trabajar?"
+        },
+        {
+          "word": "trabajar",
+          "translation": "to work",
+          "example": "¿Cuándo empiezas a trabajar?"
+        },
+        {
+          "word": "empiezo",
+          "translation": "I start",
+          "example": "Empiezo a las nueve."
+        },
+        {
+          "word": "nueve",
+          "translation": "nine",
+          "example": "Empiezo a las nueve."
         }
       ],
       "grammar": {
@@ -6263,6 +6553,16 @@
           "speaker": "B",
           "line": "Desayuno y trabajo.",
           "translation": "I have breakfast and I work."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Cuándo empiezas a trabajar?",
+          "translation": "When do you start work?"
+        },
+        {
+          "speaker": "B",
+          "line": "Empiezo a las nueve.",
+          "translation": "I start at nine."
         }
       ],
       "cultureNote": "Say what you do in a normal day and at what time.",
@@ -7473,6 +7773,61 @@
           "word": "Aquí",
           "translation": "here",
           "example": "Estoy aquí."
+        },
+        {
+          "word": "dónde",
+          "translation": "where",
+          "example": "¿Dónde está la estación?"
+        },
+        {
+          "word": "está",
+          "translation": "is",
+          "example": "¿Dónde está la estación?"
+        },
+        {
+          "word": "sigue",
+          "translation": "continue",
+          "example": "Sigue recto y gira a la izquierda."
+        },
+        {
+          "word": "recto",
+          "translation": "straight",
+          "example": "Sigue recto y gira a la izquierda."
+        },
+        {
+          "word": "gira",
+          "translation": "turn",
+          "example": "Sigue recto y gira a la izquierda."
+        },
+        {
+          "word": "perdone",
+          "translation": "excuse me",
+          "example": "Perdone, ¿dónde está la estación?"
+        },
+        {
+          "word": "siga",
+          "translation": "go on",
+          "example": "Siga recto y gire a la izquierda."
+        },
+        {
+          "word": "gire",
+          "translation": "turn",
+          "example": "Siga recto y gire a la izquierda."
+        },
+        {
+          "word": "unos",
+          "translation": "about",
+          "example": "No, unos cinco minutos."
+        },
+        {
+          "word": "cinco",
+          "translation": "five",
+          "example": "No, unos cinco minutos."
+        },
+        {
+          "word": "minutos",
+          "translation": "minutes",
+          "example": "No, unos cinco minutos."
         }
       ],
       "grammar": {
@@ -7500,6 +7855,21 @@
           "speaker": "B",
           "line": "No, está cerca.",
           "translation": "No, it is near."
+        },
+        {
+          "speaker": "A",
+          "line": "Perdone, ¿dónde está la estación?",
+          "translation": "Excuse me, where is the station?"
+        },
+        {
+          "speaker": "B",
+          "line": "Siga recto y gire a la izquierda.",
+          "translation": "Go straight ahead and turn left."
+        },
+        {
+          "speaker": "A",
+          "line": "No, unos cinco minutos.",
+          "translation": "No, about five minutes."
         }
       ],
       "cultureNote": "Ask where a place is and say where you are going.",
@@ -8710,6 +9080,76 @@
           "word": "Más tarde",
           "translation": "later",
           "example": "Te llamo más tarde."
+        },
+        {
+          "word": "hiciste",
+          "translation": "you did",
+          "example": "¿Qué hiciste ayer?"
+        },
+        {
+          "word": "visité",
+          "translation": "I visited",
+          "example": "Visité a un amigo."
+        },
+        {
+          "word": "voy",
+          "translation": "I am going",
+          "example": "Mañana voy a descansar."
+        },
+        {
+          "word": "descansar",
+          "translation": "to rest",
+          "example": "Mañana voy a descansar."
+        },
+        {
+          "word": "he",
+          "translation": "I have",
+          "example": "Hola, he reservado una mesa para dos."
+        },
+        {
+          "word": "reservado",
+          "translation": "booked",
+          "example": "Hola, he reservado una mesa para dos."
+        },
+        {
+          "word": "mesa",
+          "translation": "table",
+          "example": "Hola, he reservado una mesa para dos."
+        },
+        {
+          "word": "recomienda",
+          "translation": "recommends",
+          "example": "¿Qué me recomienda?"
+        },
+        {
+          "word": "alérgico",
+          "translation": "allergic",
+          "example": "Soy alérgico a los frutos secos. ¿Este plato lleva frutos secos?"
+        },
+        {
+          "word": "los",
+          "translation": "the",
+          "example": "Soy alérgico a los frutos secos. ¿Este plato lleva frutos secos?"
+        },
+        {
+          "word": "frutos",
+          "translation": "fruits",
+          "example": "Soy alérgico a los frutos secos. ¿Este plato lleva frutos secos?"
+        },
+        {
+          "word": "secos",
+          "translation": "dry (frutos secos: nuts)",
+          "example": "Soy alérgico a los frutos secos. ¿Este plato lleva frutos secos?"
+        },
+        {
+          "word": "plato",
+          "translation": "dish",
+          "example": "Soy alérgico a los frutos secos. ¿Este plato lleva frutos secos?"
+        },
+        {
+          "word": "lleva",
+          "translation": "contains",
+          "example": "Soy alérgico a los frutos secos. ¿Este plato lleva frutos secos?"
         }
       ],
       "grammar": {
@@ -8737,6 +9177,21 @@
           "speaker": "B",
           "line": "Mañana voy a descansar.",
           "translation": "Tomorrow I am going to rest."
+        },
+        {
+          "speaker": "A",
+          "line": "Hola, he reservado una mesa para dos.",
+          "translation": "Hi, I have booked a table for two."
+        },
+        {
+          "speaker": "B",
+          "line": "¿Qué me recomienda?",
+          "translation": "What can you recommend?"
+        },
+        {
+          "speaker": "A",
+          "line": "Soy alérgico a los frutos secos. ¿Este plato lleva frutos secos?",
+          "translation": "I'm allergic to nuts. Does this dish contain nuts?"
         }
       ],
       "cultureNote": "Talk about a simple plan and something that already happened.",
@@ -9947,6 +10402,76 @@
           "word": "Aunque",
           "translation": "although",
           "example": "Aunque hace frío, camino."
+        },
+        {
+          "word": "opinas",
+          "translation": "you think",
+          "example": "¿Qué opinas de esta ciudad?"
+        },
+        {
+          "word": "ciudad",
+          "translation": "city",
+          "example": "¿Qué opinas de esta ciudad?"
+        },
+        {
+          "word": "creo",
+          "translation": "I think",
+          "example": "Creo que es agradable porque es tranquila."
+        },
+        {
+          "word": "que",
+          "translation": "that",
+          "example": "Creo que es agradable porque es tranquila."
+        },
+        {
+          "word": "agradable",
+          "translation": "pleasant",
+          "example": "Creo que es agradable porque es tranquila."
+        },
+        {
+          "word": "tranquila",
+          "translation": "quiet",
+          "example": "Creo que es agradable porque es tranquila."
+        },
+        {
+          "word": "el",
+          "translation": "the",
+          "example": "Estoy de acuerdo, aunque el centro está lleno."
+        },
+        {
+          "word": "centro",
+          "translation": "centre",
+          "example": "Estoy de acuerdo, aunque el centro está lleno."
+        },
+        {
+          "word": "lleno",
+          "translation": "full",
+          "example": "Estoy de acuerdo, aunque el centro está lleno."
+        },
+        {
+          "word": "mal",
+          "translation": "wrong",
+          "example": "Perdone, creo que la cuenta está mal."
+        },
+        {
+          "word": "entiendo",
+          "translation": "I understand",
+          "example": "Entiendo. Lo compruebo enseguida."
+        },
+        {
+          "word": "lo",
+          "translation": "it",
+          "example": "Entiendo. Lo compruebo enseguida."
+        },
+        {
+          "word": "compruebo",
+          "translation": "I check",
+          "example": "Entiendo. Lo compruebo enseguida."
+        },
+        {
+          "word": "enseguida",
+          "translation": "right away",
+          "example": "Entiendo. Lo compruebo enseguida."
         }
       ],
       "grammar": {
@@ -9974,6 +10499,16 @@
           "speaker": "B",
           "line": "Sí. Sin embargo, prefiero la mañana.",
           "translation": "Yes. However, I prefer the morning."
+        },
+        {
+          "speaker": "A",
+          "line": "Perdone, creo que la cuenta está mal.",
+          "translation": "Excuse me, I think the bill is wrong."
+        },
+        {
+          "speaker": "B",
+          "line": "Entiendo. Lo compruebo enseguida.",
+          "translation": "I see. I'll check it right away."
         }
       ],
       "cultureNote": "Give a simple opinion and a reason in a short conversation.",
@@ -11184,6 +11719,76 @@
           "word": "mejorar",
           "translation": "improve",
           "example": "Quiero mejorar mi español."
+        },
+        {
+          "word": "haces",
+          "translation": "you do",
+          "example": "¿Qué haces ahora?"
+        },
+        {
+          "word": "trabajado",
+          "translation": "worked",
+          "example": "He trabajado aquí dos años porque quiero aprender más."
+        },
+        {
+          "word": "años",
+          "translation": "years",
+          "example": "He trabajado aquí dos años porque quiero aprender más."
+        },
+        {
+          "word": "aprender",
+          "translation": "to learn",
+          "example": "He trabajado aquí dos años porque quiero aprender más."
+        },
+        {
+          "word": "cómo",
+          "translation": "how",
+          "example": "¿Cómo van los estudios?"
+        },
+        {
+          "word": "van",
+          "translation": "they go",
+          "example": "¿Cómo van los estudios?"
+        },
+        {
+          "word": "antes",
+          "translation": "before",
+          "example": "Bien. Quiero mejorar mi horario antes de la reunión."
+        },
+        {
+          "word": "podríamos",
+          "translation": "could we",
+          "example": "¿Podríamos pasar la reunión al jueves?"
+        },
+        {
+          "word": "pasar",
+          "translation": "to move",
+          "example": "¿Podríamos pasar la reunión al jueves?"
+        },
+        {
+          "word": "al",
+          "translation": "to the",
+          "example": "¿Podríamos pasar la reunión al jueves?"
+        },
+        {
+          "word": "jueves",
+          "translation": "Thursday",
+          "example": "¿Podríamos pasar la reunión al jueves?"
+        },
+        {
+          "word": "siempre",
+          "translation": "always (siempre que: provided)",
+          "example": "De acuerdo, siempre que cumplamos el plazo."
+        },
+        {
+          "word": "cumplamos",
+          "translation": "we meet",
+          "example": "De acuerdo, siempre que cumplamos el plazo."
+        },
+        {
+          "word": "plazo",
+          "translation": "deadline",
+          "example": "De acuerdo, siempre que cumplamos el plazo."
         }
       ],
       "grammar": {
@@ -11211,6 +11816,16 @@
           "speaker": "B",
           "line": "Bien. Quiero mejorar mi horario antes de la reunión.",
           "translation": "Good. I want to improve my schedule before the meeting."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Podríamos pasar la reunión al jueves?",
+          "translation": "Could we move the meeting to Thursday?"
+        },
+        {
+          "speaker": "B",
+          "line": "De acuerdo, siempre que cumplamos el plazo.",
+          "translation": "That's fine, provided we meet the deadline."
         }
       ],
       "cultureNote": "Talk about work, study, and experience with a reason.",
@@ -11306,6 +11921,81 @@
           "word": "convincente",
           "translation": "convincing",
           "example": "El argumento es convincente."
+        },
+        {
+          "word": "propuesta",
+          "translation": "proposal",
+          "example": "¿Qué opinas de la propuesta?"
+        },
+        {
+          "word": "cara",
+          "translation": "expensive",
+          "example": "Por un lado es cara. Por otro lado es útil."
+        },
+        {
+          "word": "cuál",
+          "translation": "which",
+          "example": "¿Cuál es tu conclusión?"
+        },
+        {
+          "word": "tu",
+          "translation": "your",
+          "example": "¿Cuál es tu conclusión?"
+        },
+        {
+          "word": "del",
+          "translation": "of the",
+          "example": "Depende del coste, pero el argumento es convincente."
+        },
+        {
+          "word": "coste",
+          "translation": "cost",
+          "example": "Depende del coste, pero el argumento es convincente."
+        },
+        {
+          "word": "pero",
+          "translation": "but",
+          "example": "Depende del coste, pero el argumento es convincente."
+        },
+        {
+          "word": "argumento",
+          "translation": "argument",
+          "example": "Depende del coste, pero el argumento es convincente."
+        },
+        {
+          "word": "en",
+          "translation": "in",
+          "example": "Estoy de acuerdo en parte, pero hay un problema."
+        },
+        {
+          "word": "parte",
+          "translation": "part",
+          "example": "Estoy de acuerdo en parte, pero hay un problema."
+        },
+        {
+          "word": "hay",
+          "translation": "there is",
+          "example": "Estoy de acuerdo en parte, pero hay un problema."
+        },
+        {
+          "word": "problema",
+          "translation": "problem",
+          "example": "Estoy de acuerdo en parte, pero hay un problema."
+        },
+        {
+          "word": "quiere",
+          "translation": "you want",
+          "example": "¿Qué quiere decir con eso?"
+        },
+        {
+          "word": "decir",
+          "translation": "to say",
+          "example": "¿Qué quiere decir con eso?"
+        },
+        {
+          "word": "eso",
+          "translation": "that",
+          "example": "¿Qué quiere decir con eso?"
         }
       ],
       "grammar": {
@@ -11333,6 +12023,16 @@
           "speaker": "B",
           "line": "Depende del coste, pero el argumento es convincente.",
           "translation": "It depends on the cost, but the argument is convincing."
+        },
+        {
+          "speaker": "A",
+          "line": "Estoy de acuerdo en parte, pero hay un problema.",
+          "translation": "I agree to some extent, but there is a catch."
+        },
+        {
+          "speaker": "B",
+          "line": "¿Qué quiere decir con eso?",
+          "translation": "What do you mean by that?"
         }
       ],
       "cultureNote": "Balance two sides of an idea and close with a clear conclusion.",

@@ -548,7 +548,7 @@ struct LessonSessionView: View {
 
     private func speakBoard(_ item: DrillItem) -> some View {
         VStack(spacing: 18) {
-            Text(profile.text(.sayTheseWords))
+            Text(isAlphabetStage ? "Say the letter name" : profile.text(.sayTheseWords))
                 .font(.title2.bold())
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1052,9 +1052,9 @@ struct LessonSessionView: View {
     private func promptSpeech(_ item: DrillItem) -> (text: String, courseId: String) {
         let text = bubbleText(item)
         if isAlphabetStage {
-            let speakId = item.hint == "native-letter" ? profile.uiLanguageCode : course.id
+            // The speaker always teaches the learning language, even when the prompt shows the main-language letter.
             let spoken = item.speakText.isEmpty ? text : item.speakText
-            return (spoken, speakId)
+            return (spoken, course.id)
         }
         return (text, promptUsesEnglish(item) ? "ielts_english" : course.id)
     }
@@ -1207,11 +1207,18 @@ struct LessonSessionView: View {
                     isRule: true
                 )
             }
+            let gloss = WordHintCatalog.hint(
+                learningText: item.prompt,
+                englishMeaning: item.answer == item.prompt ? item.explanation : item.answer,
+                week: week,
+                nativeLanguage: profile.uiLanguageCode,
+                learningCourseId: course.id
+            )
             return WordHint(
                 word: item.prompt,
-                synonym: item.answer,
-                sentence: item.explanation,
-                sentenceMeaning: item.explanation,
+                synonym: gloss?.synonym ?? item.answer,
+                sentence: gloss?.sentence ?? "",
+                sentenceMeaning: gloss?.sentenceMeaning ?? "",
                 language: language,
                 isRule: false
             )
@@ -1316,7 +1323,7 @@ struct LessonSessionView: View {
         case .compare:
             correct = selected.map { LessonPathBuilder.answersMatch($0, item.answer) } ?? false
         case .speak:
-            let score = speech.score(against: item.answer)
+            let score = speech.score(against: item.answer, accepted: speakingTargets(for: item))
             speakScore = score
             correct = score >= 70
             gameStore.recordSpeakingTurn()
@@ -1360,10 +1367,21 @@ struct LessonSessionView: View {
         questionPop = false
         if index + 1 >= drills.count {
             if awardsLessonCredit {
-                let alreadyCleared = gameStore.isLessonCompleted(courseId: course.id, nodeId: node.id)
+                let cityIds = cityNodeIds.isEmpty ? [node.id] : cityNodeIds
+                let alreadyCleared = cityIds.allSatisfy { gameStore.isLessonCompleted(courseId: course.id, nodeId: $0) }
                 lessonGemReward = alreadyCleared ? 0 : GameStore.lessonGemReward
-                stageChestDue = !alreadyCleared && node.kind == .checkpoint && node.unitIndex % 3 == 0
-                gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
+                stageChestDue = !alreadyCleared && node.unitIndex % 3 == 0 && (node.kind == .checkpoint || !cityNodeIds.isEmpty)
+                if cityNodeIds.isEmpty {
+                    gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
+                } else {
+                    gameStore.completeCity(
+                        courseId: course.id,
+                        nodeIds: cityNodeIds,
+                        scoredNodeId: node.id,
+                        correct: correctCount,
+                        total: drills.count
+                    )
+                }
                 let percent = drills.isEmpty ? 0 : Int((Double(correctCount) / Double(drills.count) * 100).rounded())
                 progressStore.recordSkillScore(languageId: course.id, week: week.week, skill: .quiz, percent: percent, course: course)
             } else {
@@ -1449,7 +1467,8 @@ struct LessonSessionView: View {
         }
         do {
             voice.stop()
-            try speech.start(autoStopOnFinal: true)
+            let expected = current?.speakText.isEmpty == false ? current?.speakText : current?.answer
+            try speech.start(autoStopOnFinal: true, expected: expected)
             speakArmed = true
         } catch {
             permissionDenied = true
@@ -1478,8 +1497,18 @@ struct LessonSessionView: View {
         guard !heard.isEmpty else { return }
         speakArmed = false
         speakSettleToken += 1
-        speakScore = speech.score(against: current.answer)
+        speakScore = speech.score(against: current.answer, accepted: speakingTargets(for: current))
         check(current)
+    }
+
+    private func speakingTargets(for item: DrillItem) -> [String] {
+        var targets = [item.answer, item.speakText, item.prompt, item.hint]
+        if isAlphabetStage {
+            targets.append(contentsOf: [item.answer, item.speakText].flatMap { value in
+                value.split(whereSeparator: { !$0.isLetter }).map(String.init)
+            })
+        }
+        return targets
     }
 }
 
