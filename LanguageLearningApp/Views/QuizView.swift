@@ -49,6 +49,7 @@ struct QuizView: View {
             }
         }
         .padding()
+        .background(OwlCanvasBackground())
         .navigationTitle(stage == .review ? profile.text(.reviewAnswers) : profile.text(.examMode))
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { timerRunning = false }
@@ -80,8 +81,8 @@ struct QuizView: View {
                     .font(.body.bold())
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(Color.accentColor)
-                    .foregroundStyle(.white)
+                    .owlGlassButton(radius: 12)
+                    .foregroundStyle(GameTheme.ink)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
         }
@@ -119,8 +120,11 @@ struct QuizView: View {
                         }
                     }
                     .padding()
-                    .background(answers[quizIndex] == index ? Color.accentColor.opacity(0.15) : Color.gray.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .owlGlassButton(radius: 10)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(answers[quizIndex] == index ? GameTheme.path : Color.clear, lineWidth: 2)
+                    )
                 }
                 .foregroundStyle(.primary)
             }
@@ -141,13 +145,13 @@ struct QuizView: View {
                     Button(profile.text(.nextQuestion)) {
                         quizIndex += 1
                     }
-                    .font(.body.bold())
+                    .buttonStyle(OwlGlassButtonStyle(expands: false))
                     .disabled(answers[quizIndex] == nil)
                 } else {
                     Button(profile.text(.submitExam)) {
                         finishExam()
                     }
-                    .font(.body.bold())
+                    .buttonStyle(OwlGlassButtonStyle(expands: false))
                     .disabled(answers[quizIndex] == nil)
                 }
             }
@@ -221,8 +225,8 @@ struct QuizView: View {
                         .font(.body.bold())
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.accentColor)
-                        .foregroundStyle(.white)
+                        .owlGlassButton(radius: 12)
+                        .foregroundStyle(GameTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .disabled(saved)

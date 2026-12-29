@@ -1,10 +1,13 @@
 import SwiftUI
 
 enum GameTheme {
+    static let canvasTop = Color(red: 0.973, green: 0.780, blue: 0.298)
+    static let canvasBottom = Color(red: 0.122, green: 0.624, blue: 0.675)
+    static let ink = Color(red: 0.10, green: 0.22, blue: 0.24)
     static let bg = Color(red: 0.07, green: 0.10, blue: 0.16)
     static let bgElevated = Color(red: 0.11, green: 0.15, blue: 0.22)
-    static let card = Color(red: 0.14, green: 0.18, blue: 0.27)
-    static let stroke = Color.white.opacity(0.08)
+    static let card = Color.white.opacity(0.42)
+    static let stroke = Color.white.opacity(0.55)
     static let path = Color(red: 0.28, green: 0.78, blue: 0.42)
     static let pathDark = Color(red: 0.16, green: 0.52, blue: 0.28)
     static let gold = Color(red: 0.98, green: 0.76, blue: 0.22)
@@ -29,6 +32,87 @@ enum GameTheme {
     static func button(_ size: CGFloat = 17) -> Font {
         .system(size: size, weight: .bold, design: .rounded)
     }
+
+    static var canvasGradient: LinearGradient {
+        LinearGradient(
+            colors: [canvasTop, Color(red: 0.55, green: 0.82, blue: 0.58), canvasBottom],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+    }
+}
+
+struct OwlCanvasBackground: View {
+    var body: some View {
+        GameTheme.canvasGradient
+            .ignoresSafeArea()
+    }
+}
+
+struct OwlGlassFill: View {
+    var radius: CGFloat = 18
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .fill(.ultraThinMaterial)
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(Color.white.opacity(0.28))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .stroke(Color.white.opacity(0.62), lineWidth: 1)
+            )
+    }
+}
+
+struct OwlGlassSheet: View {
+    var body: some View {
+        Rectangle()
+            .fill(.ultraThinMaterial)
+            .overlay(Color.white.opacity(0.22))
+            .overlay(alignment: .top) {
+                Rectangle()
+                    .fill(Color.white.opacity(0.45))
+                    .frame(height: 1)
+            }
+    }
+}
+
+struct OwlGlassButtonFill: View {
+    var radius: CGFloat = 16
+    var enabled: Bool = true
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .fill(.ultraThinMaterial)
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(Color.white.opacity(enabled ? 0.36 : 0.16))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .stroke(Color.white.opacity(enabled ? 0.72 : 0.35), lineWidth: 1)
+            )
+    }
+}
+
+struct OwlGlassRowFill: View {
+    var body: some View {
+        OwlGlassFill(radius: 16)
+            .padding(.vertical, 3)
+            .padding(.horizontal, 2)
+    }
+}
+
+extension View {
+    func owlGlassCard(radius: CGFloat = 18) -> some View {
+        background { OwlGlassFill(radius: radius) }
+    }
+
+    func owlGlassButton(radius: CGFloat = 16, enabled: Bool = true) -> some View {
+        background { OwlGlassButtonFill(radius: radius, enabled: enabled) }
+    }
 }
 
 struct GameStatChip: View {
@@ -50,11 +134,12 @@ struct GameStatChip: View {
             }
             Text(value)
                 .font(.subheadline.bold().monospacedDigit())
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
-        .background(GameTheme.card)
+        .background(.ultraThinMaterial)
+        .background(Color.white.opacity(0.28))
         .clipShape(Capsule())
     }
 }
@@ -71,10 +156,8 @@ struct GamePrimaryButton: View {
                 .font(GameTheme.button())
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .background(enabled ? fill : GameTheme.locked)
-                .foregroundStyle(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .shadow(color: enabled ? fill.opacity(0.35) : .clear, radius: 0, y: 4)
+                .owlGlassButton(radius: 16, enabled: enabled)
+                .foregroundStyle(enabled ? GameTheme.ink : GameTheme.ink.opacity(0.4))
         }
         .disabled(!enabled)
     }
@@ -93,11 +176,25 @@ struct PuzzleCheckButton: View {
                 .tracking(0.2)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
-                .background(enabled ? fill : Color(red: 0.22, green: 0.25, blue: 0.30))
-                .foregroundStyle(enabled ? Color(red: 0.08, green: 0.16, blue: 0.10) : Color.white.opacity(0.35))
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .shadow(color: enabled ? fill.opacity(0.45) : .clear, radius: 0, y: 4)
+                .owlGlassButton(radius: 16, enabled: enabled)
+                .foregroundStyle(enabled ? GameTheme.ink : GameTheme.ink.opacity(0.35))
         }
         .disabled(!enabled)
+    }
+}
+
+struct OwlGlassButtonStyle: ButtonStyle {
+    var radius: CGFloat = 14
+    var expands: Bool = true
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.bold())
+            .foregroundStyle(GameTheme.ink)
+            .frame(maxWidth: expands ? .infinity : nil)
+            .padding(.vertical, 12)
+            .padding(.horizontal, 14)
+            .owlGlassButton(radius: radius)
+            .opacity(configuration.isPressed ? 0.86 : 1)
     }
 }

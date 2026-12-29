@@ -46,6 +46,7 @@ struct ReadingPracticeView: View {
             }
         }
         .padding()
+        .background(OwlCanvasBackground())
         .navigationTitle(profile.text(.reading))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -124,7 +125,7 @@ struct ReadingPracticeView: View {
                             weekGrammarTitle: week.grammar.title
                         )
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(OwlGlassButtonStyle(expands: false))
 
                     Spacer()
 
@@ -146,7 +147,7 @@ struct ReadingPracticeView: View {
                             finished = true
                         }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(OwlGlassButtonStyle())
                     .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
@@ -194,8 +195,8 @@ struct ReadingPracticeView: View {
                     .font(.body.bold())
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(Color.accentColor)
-                    .foregroundStyle(.white)
+                    .owlGlassButton(radius: 12)
+                    .foregroundStyle(GameTheme.ink)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
         }

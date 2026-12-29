@@ -129,11 +129,11 @@ struct StageCelebrationView: View {
                         .frame(width: 18, height: 18)
                     Text("\(streak)")
                         .font(.headline.bold())
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(Capsule().fill(Color.white.opacity(0.08)))
+                .background(Capsule().fill(Color.white.opacity(0.55)))
             }
         }
         .padding(.horizontal, 18)
@@ -142,29 +142,7 @@ struct StageCelebrationView: View {
 
     private var background: some View {
         Group {
-            if step == .streak {
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.07, green: 0.06, blue: 0.09),
-                        Color(red: 0.18, green: 0.08, blue: 0.03),
-                        Color(red: 0.05, green: 0.05, blue: 0.08)
-                    ],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-            } else if step == .stage && !outOfHearts {
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.98, green: 0.78, blue: 0.28),
-                        Color(red: 0.55, green: 0.86, blue: 0.62),
-                        Color(red: 0.10, green: 0.62, blue: 0.68)
-                    ],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-            } else {
-                GameTheme.bg
-            }
+            GameTheme.canvasGradient
         }
         .ignoresSafeArea()
     }
@@ -181,12 +159,10 @@ struct StageCelebrationView: View {
                         .padding(8)
                         .background(Circle().fill(Color.white.opacity(0.22)))
                 }
-                .foregroundStyle(step == .stage ? Color(red: 0.12, green: 0.22, blue: 0.18) : .white)
+                .foregroundStyle(GameTheme.ink)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 14)
-                .background(buttonFill)
-                .clipShape(Capsule())
-                .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
+                .owlGlassButton(radius: 24)
             }
             .buttonStyle(.plain)
 
@@ -194,7 +170,7 @@ struct StageCelebrationView: View {
                 ShareLink(item: shareText) {
                     Label("Share your progress", systemImage: "square.and.arrow.up")
                         .font(.subheadline.bold())
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                 }
             }
         }
@@ -207,13 +183,7 @@ struct StageCelebrationView: View {
     }
 
     private var buttonFill: some ShapeStyle {
-        if step == .streak {
-            return AnyShapeStyle(LinearGradient(colors: [Color.orange, Color(red: 0.95, green: 0.72, blue: 0.22)], startPoint: .leading, endPoint: .trailing))
-        }
-        if step == .stage {
-            return AnyShapeStyle(LinearGradient(colors: [Color(red: 0.98, green: 0.82, blue: 0.28), Color(red: 0.28, green: 0.74, blue: 0.52)], startPoint: .leading, endPoint: .trailing))
-        }
-        return AnyShapeStyle(GameTheme.path)
+        GameTheme.canvasGradient
     }
 
     private var shareText: String {
@@ -226,9 +196,9 @@ struct StageCelebrationView: View {
                 Button(action: onFinished) {
                     Image(systemName: "xmark")
                         .font(.headline.bold())
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                         .frame(width: 38, height: 38)
-                        .background(Circle().fill(Color.white.opacity(0.28)))
+                        .background(Circle().fill(Color.white.opacity(0.55)))
                 }
                 .buttonStyle(.plain)
                 Spacer()
@@ -294,7 +264,7 @@ struct StageCelebrationView: View {
 
             Text("Great job!")
                 .font(.system(size: 28, weight: .bold, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .padding(.top, 6)
                 .opacity(titleIn ? 1 : 0)
 
@@ -321,23 +291,11 @@ struct StageCelebrationView: View {
                         .frame(width: 36, height: 36)
                         .background(Circle().fill(.white))
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .padding(.leading, 22)
                 .padding(.trailing, 10)
                 .padding(.vertical, 10)
-                .background(
-                    LinearGradient(
-                        colors: [
-                            Color(red: 0.99, green: 0.78, blue: 0.22),
-                            Color(red: 0.45, green: 0.82, blue: 0.42),
-                            Color(red: 0.18, green: 0.72, blue: 0.68)
-                        ],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .shadow(color: .black.opacity(0.16), radius: 8, y: 4)
+                .owlGlassButton(radius: 22)
             }
             .buttonStyle(.plain)
             .padding(.horizontal, 22)
@@ -410,14 +368,14 @@ struct StageCelebrationView: View {
 
             Text("You're on a \(streak)-day streak")
                 .font(.title2.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .multilineTextAlignment(.center)
             Text("Keep it going")
                 .font(.title3.bold())
                 .foregroundStyle(Color.orange)
             Text("Today's practice filled your streak. Come back tomorrow to keep the flame lit.")
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.72))
+                .foregroundStyle(GameTheme.ink.opacity(0.72))
                 .multilineTextAlignment(.center)
 
             StreakWeekStrip(
@@ -438,14 +396,14 @@ struct StageCelebrationView: View {
                             .foregroundStyle(Color.orange)
                         Text("\(streak) days in a row")
                             .font(.caption)
-                            .foregroundStyle(.white.opacity(0.7))
+                            .foregroundStyle(GameTheme.ink.opacity(0.7))
                     }
                     Spacer()
                     Image(systemName: "sparkles")
                         .foregroundStyle(Color.orange)
                 }
                 .padding()
-                .background(Color.white.opacity(0.06))
+                .background(Color.white.opacity(0.55))
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
         }
@@ -477,7 +435,7 @@ struct StageCelebrationView: View {
                 .onTapGesture { openChest() }
             Text(chestOpen ? "Chest opened" : "A reward chest is waiting")
                 .font(.title.bold())
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
             if chestOpen {
                 HStack(spacing: 8) {
                     Image("GemIcon")
@@ -493,7 +451,7 @@ struct StageCelebrationView: View {
             } else {
                 Text("Tap the chest or Open Chest")
                     .font(.subheadline)
-                    .foregroundStyle(GameTheme.muted)
+                    .foregroundStyle(GameTheme.ink.opacity(0.7))
             }
         }
         .padding(.top, 40)
@@ -509,10 +467,10 @@ struct StageCelebrationView: View {
                 .opacity(heartDrop ? 1 : 0.4)
             Text("Out of gem lives")
                 .font(.largeTitle.bold())
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
             Text("A correct word uses 2 gems. A wrong word uses 3 gems. Practise to earn gem lives back, then try this stage again.")
                 .font(.subheadline)
-                .foregroundStyle(GameTheme.muted)
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
                 .multilineTextAlignment(.center)
             GemLifeChip(count: 0, compact: true)
         }
@@ -604,7 +562,7 @@ struct StreakWeekStrip: View {
             HStack {
                 Text("Your Streak")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                 Spacer()
                 Button {
                     onViewHistory?()
@@ -627,10 +585,10 @@ struct StreakWeekStrip: View {
                     VStack(spacing: 8) {
                         Text(Self.weekdayLabel(day))
                             .font(.caption2.bold())
-                            .foregroundStyle(isToday ? Color(red: 0.98, green: 0.78, blue: 0.28) : .white.opacity(0.7))
+                            .foregroundStyle(isToday ? Color(red: 0.72, green: 0.42, blue: 0.08) : GameTheme.ink.opacity(0.7))
                         ZStack {
                             Circle()
-                                .stroke(isToday ? Color(red: 0.98, green: 0.78, blue: 0.28) : Color.white.opacity(0.18), lineWidth: 2)
+                                .stroke(isToday ? Color(red: 0.98, green: 0.78, blue: 0.28) : Color.white.opacity(0.55), lineWidth: 2)
                                 .frame(width: 34, height: 34)
                             if filled && !isToday {
                                 Circle()
@@ -656,7 +614,7 @@ struct StreakWeekStrip: View {
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.12))
+                    Capsule().fill(Color.white.opacity(0.45))
                     Capsule()
                         .fill(
                             LinearGradient(colors: [Color.orange, Color(red: 0.98, green: 0.78, blue: 0.28)], startPoint: .leading, endPoint: .trailing)
@@ -667,7 +625,7 @@ struct StreakWeekStrip: View {
             .frame(height: 8)
         }
         .padding()
-        .background(Color.white.opacity(0.06))
+        .background(Color.white.opacity(0.55))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 

@@ -15,36 +15,63 @@ struct PracticePathView: View {
     @State private var prizeBurst: String?
     @State private var prizePlaysVideo = false
     @State private var jewelBoxOpening = false
+    @State private var cachedUnits: [LessonUnit]
+    @State private var cachedStops: [HomePathStop]
 
-    private var units: [LessonUnit] { LessonPathBuilder.units(for: course) }
+    init(
+        course: LanguageCourse,
+        refreshCue: Int = 0,
+        levelLabel: String = "A1",
+        levelProgress: Double = 0,
+        onSelectPractice: @escaping (LessonUnit) -> Void,
+        onSelectBlockTest: @escaping (BlockSkillTest) -> Void,
+        onSelectModuleExam: @escaping (ModuleExam) -> Void,
+        onHeartsEmpty: @escaping () -> Void
+    ) {
+        self.course = course
+        self.refreshCue = refreshCue
+        self.levelLabel = levelLabel
+        self.levelProgress = levelProgress
+        self.onSelectPractice = onSelectPractice
+        self.onSelectBlockTest = onSelectBlockTest
+        self.onSelectModuleExam = onSelectModuleExam
+        self.onHeartsEmpty = onHeartsEmpty
+        _cachedUnits = State(initialValue: LessonPathBuilder.units(for: course))
+        _cachedStops = State(initialValue: Self.makePathStops(courseId: course.id))
+    }
+
+    private var units: [LessonUnit] { cachedUnits }
 
     var body: some View {
         VStack(spacing: 0) {
             pathBanner
-            ScrollViewReader { proxy in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        ForEach(Array(pathStops.enumerated()), id: \.element.id) { index, stop in
-                            pathRow(stop, isLast: index == pathStops.count - 1)
-                                .id(stop.id)
+            VStack(spacing: 0) {
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array(pathStops.enumerated()), id: \.element.id) { index, stop in
+                                pathRow(stop, isLast: index == pathStops.count - 1)
+                                    .id(stop.id)
+                            }
                         }
+                        .padding(.horizontal, 22)
+                        .padding(.top, 8)
+                        .padding(.bottom, 18)
                     }
-                    .padding(.horizontal, 22)
-                    .padding(.top, 8)
-                    .padding(.bottom, 18)
+                    .onAppear {
+                        claimReachedPrizes()
+                        scrollToCurrent(proxy)
+                    }
+                    .onChange(of: refreshCue) { _, _ in
+                        claimReachedPrizes()
+                        scrollToCurrent(proxy)
+                    }
                 }
-                .onAppear {
-                    claimReachedPrizes()
-                    scrollToCurrent(proxy)
-                }
-                .onChange(of: refreshCue) { _, _ in
-                    claimReachedPrizes()
-                    scrollToCurrent(proxy)
-                }
+                continueButton
             }
-            continueButton
+            .background(OwlGlassSheet())
         }
-        .background(Color.white)
+        .background(Color.clear)
         .fullScreenCover(isPresented: $jewelBoxOpening) {
             JewelBoxOpenOverlay(rewardText: prizeBurst ?? "", playsCompanionVideo: prizePlaysVideo) {
                 jewelBoxOpening = false
@@ -56,23 +83,23 @@ struct PracticePathView: View {
 
     private var pathBanner: some View {
         ZStack(alignment: .bottom) {
-            Color(red: 0.08, green: 0.40, blue: 0.46)
+            Color.clear
             VStack(spacing: 8) {
                 Spacer().frame(height: 58)
                 Text(bannerTitle)
                     .font(.system(size: 26, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 28)
                 Text(bannerDetail)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.white.opacity(0.86))
+                    .foregroundStyle(GameTheme.ink.opacity(0.78))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 28)
                 Spacer().frame(height: 36)
             }
             HomeWave()
-                .fill(Color.white)
+                .fill(Color.white.opacity(0.18))
                 .frame(height: 42)
         }
         .frame(height: 228)
@@ -86,18 +113,19 @@ struct PracticePathView: View {
     }
 
     private var bannerDetail: String {
-        "Alphabets, then Words, then Phrases."
+        course.id == "swedish"
+            ? "A0 to C2 · letters, sounds, then real situations."
+            : "Alphabets, then Words, then Phrases."
     }
 
     private var continueButton: some View {
         Button(action: openCurrentStop) {
             Text(currentStopId == nil ? "Path complete" : "Continue")
                 .font(.headline.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
-                .background(Color(red: 0.08, green: 0.40, blue: 0.46))
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .owlGlassButton(radius: 16, enabled: currentStopId != nil)
         }
         .buttonStyle(.plain)
         .disabled(currentStopId == nil)
@@ -106,14 +134,16 @@ struct PracticePathView: View {
         .padding(.bottom, 10)
     }
 
-    private var pathStops: [HomePathStop] {
+    private var pathStops: [HomePathStop] { cachedStops }
+
+    private static func makePathStops(courseId: String) -> [HomePathStop] {
         var stops: [HomePathStop] = []
-        for practice in PracticePathCatalog.practices {
+        for practice in PracticePathCatalog.practices(for: courseId) {
             stops.append(.practice(practice))
-            if let test = SkillTestCatalog.blockTest(containing: practice) {
+            if let test = SkillTestCatalog.blockTest(containing: practice, courseId: courseId) {
                 stops.append(.block(test))
             }
-            if let exam = ModuleExamCatalog.exam(after: practice) {
+            if let exam = ModuleExamCatalog.exam(after: practice, courseId: courseId) {
                 stops.append(.module(exam))
             }
         }
@@ -139,7 +169,7 @@ struct PracticePathView: View {
                     }
                     if !isLast {
                         Rectangle()
-                            .fill(completed ? Color(red: 0.08, green: 0.40, blue: 0.46).opacity(0.35) : Color(red: 0.86, green: 0.89, blue: 0.90))
+                            .fill(completed ? Color(red: 0.08, green: 0.40, blue: 0.46).opacity(0.45) : Color.white.opacity(0.55))
                             .frame(width: 6, height: 34)
                     }
                 }
@@ -148,10 +178,10 @@ struct PracticePathView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(stop.title)
                         .font(.title3.bold())
-                        .foregroundStyle(unlocked ? Color(red: 0.12, green: 0.18, blue: 0.20) : Color(red: 0.62, green: 0.66, blue: 0.68))
+                        .foregroundStyle(unlocked ? Color(red: 0.12, green: 0.18, blue: 0.20) : Color(red: 0.08, green: 0.22, blue: 0.24).opacity(0.82))
                     Text(stop.subtitle)
                         .font(.subheadline)
-                        .foregroundStyle(unlocked ? Color(red: 0.38, green: 0.44, blue: 0.46) : Color(red: 0.70, green: 0.73, blue: 0.74))
+                        .foregroundStyle(unlocked ? Color(red: 0.22, green: 0.32, blue: 0.34) : Color(red: 0.08, green: 0.22, blue: 0.24).opacity(0.68))
                     if let marks = stopMarks(stop) {
                         Text("\(marks)/100")
                             .font(.caption.bold())
@@ -163,14 +193,13 @@ struct PracticePathView: View {
             }
         }
         .buttonStyle(.plain)
-        .disabled(!unlocked)
     }
 
     private func nodeFill(completed: Bool, current: Bool, unlocked: Bool) -> Color {
         if current { return Color(red: 0.08, green: 0.40, blue: 0.46) }
         if completed { return Color(red: 0.18, green: 0.62, blue: 0.48) }
         if unlocked { return Color(red: 0.22, green: 0.56, blue: 0.74) }
-        return Color(red: 0.78, green: 0.81, blue: 0.82)
+        return Color(red: 0.28, green: 0.40, blue: 0.42)
     }
 
     private func stopCompleted(_ stop: HomePathStop) -> Bool {
@@ -247,11 +276,11 @@ struct PracticePathView: View {
                 ForEach(group.practices) { practice in
                     practiceRow(practice)
                         .id(practice.id)
-                    if let test = SkillTestCatalog.blockTest(containing: practice) {
+                    if let test = SkillTestCatalog.blockTest(containing: practice, courseId: course.id) {
                         blockTestRow(test)
                             .id(test.id)
                     }
-                    if let exam = ModuleExamCatalog.exam(after: practice) {
+                    if let exam = ModuleExamCatalog.exam(after: practice, courseId: course.id) {
                         moduleExamRow(exam)
                             .id(exam.id)
                     }
@@ -271,9 +300,7 @@ struct PracticePathView: View {
             }
         }
         .padding(12)
-        .background(Color.white.opacity(0.92))
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .shadow(color: .black.opacity(0.06), radius: 8, y: 3)
+        .owlGlassCard(radius: 20)
     }
 
     private func practiceRow(_ practice: PracticeItem) -> some View {
@@ -461,13 +488,13 @@ struct PracticePathView: View {
     }
 
     private var currentStopId: String? {
-        if let test = SkillTestCatalog.blockTests.first(where: { blockTestUnlocked($0) && !gameStore.isBlockTestCleared(courseId: course.id, test: $0) }) {
+        if let test = SkillTestCatalog.blockTests(for: course.id).first(where: { blockTestUnlocked($0) && !gameStore.isBlockTestCleared(courseId: course.id, test: $0) }) {
             return test.id
         }
-        if let exam = ModuleExamCatalog.exams.first(where: { moduleExamUnlocked($0) && !moduleExamCleared($0.level) }) {
+        if let exam = ModuleExamCatalog.exams(for: course.id).first(where: { moduleExamUnlocked($0) && !moduleExamCleared($0.level) }) {
             return exam.id
         }
-        return PracticePathCatalog.practices.first { !practiceCleared($0) }?.id
+        return PracticePathCatalog.practices(for: course.id).first { !practiceCleared($0) }?.id
     }
 
     private var currentPracticeId: String? { currentStopId }
@@ -478,16 +505,16 @@ struct PracticePathView: View {
     }
 
     private func practiceUnlocked(_ practice: PracticeItem) -> Bool {
-        guard let index = PracticePathCatalog.practices.firstIndex(where: { $0.id == practice.id }) else { return false }
+        guard let index = PracticePathCatalog.practices(for: course.id).firstIndex(where: { $0.id == practice.id }) else { return false }
         if practiceCleared(practice) { return true }
-        let priorPracticesClear = PracticePathCatalog.practices.prefix(index).allSatisfy { practiceCleared($0) }
-        let priorTestsClear = SkillTestCatalog.blockTests
+        let priorPracticesClear = PracticePathCatalog.practices(for: course.id).prefix(index).allSatisfy { practiceCleared($0) }
+        let priorTestsClear = SkillTestCatalog.blockTests(for: course.id)
             .filter { $0.afterLessonCount <= index }
             .allSatisfy { gameStore.isBlockTestCleared(courseId: course.id, test: $0) }
-        let priorModulesClear = ModuleExamCatalog.exams
+        let priorModulesClear = ModuleExamCatalog.exams(for: course.id)
             .filter { exam in
                 guard let last = exam.practices.last,
-                      let lastIndex = PracticePathCatalog.practices.firstIndex(where: { $0.id == last.id }) else { return false }
+                      let lastIndex = PracticePathCatalog.practices(for: course.id).firstIndex(where: { $0.id == last.id }) else { return false }
                 return lastIndex < index
             }
             .allSatisfy { moduleExamCleared($0.level) }
@@ -495,7 +522,7 @@ struct PracticePathView: View {
     }
 
     private func moduleExamCleared(_ level: String) -> Bool {
-        guard let exam = ModuleExamCatalog.exam(for: level) else { return false }
+        guard let exam = ModuleExamCatalog.exam(for: level, courseId: course.id) else { return false }
         guard gameStore.isLessonCompleted(courseId: course.id, nodeId: exam.nodeId) else { return false }
         if let marks = gameStore.testResult(courseId: course.id, testId: exam.id)?.marks {
             return marks >= ModuleExamCatalog.passMark
@@ -507,8 +534,8 @@ struct PracticePathView: View {
         if moduleExamCleared(exam.level) { return true }
         let practicesClear = exam.practices.allSatisfy { practiceCleared($0) }
         guard let last = exam.practices.last,
-              let lastIndex = PracticePathCatalog.practices.firstIndex(where: { $0.id == last.id }) else { return false }
-        let testsClear = SkillTestCatalog.blockTests
+              let lastIndex = PracticePathCatalog.practices(for: course.id).firstIndex(where: { $0.id == last.id }) else { return false }
+        let testsClear = SkillTestCatalog.blockTests(for: course.id)
             .filter { $0.afterLessonCount <= lastIndex + 1 }
             .allSatisfy { gameStore.isBlockTestCleared(courseId: course.id, test: $0) }
         return practicesClear && testsClear
@@ -516,7 +543,7 @@ struct PracticePathView: View {
 
     private func blockTestUnlocked(_ test: BlockSkillTest) -> Bool {
         if gameStore.isBlockTestCleared(courseId: course.id, test: test) { return true }
-        return PracticePathCatalog.practices.prefix(test.afterLessonCount).allSatisfy { practiceCleared($0) }
+        return PracticePathCatalog.practices(for: course.id).prefix(test.afterLessonCount).allSatisfy { practiceCleared($0) }
     }
 
     private func rowFill(completed: Bool, current: Bool, unlocked: Bool) -> Color {

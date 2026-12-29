@@ -20,8 +20,7 @@ struct LaunchView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [tealTop, tealBottom], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
+            OwlCanvasBackground()
 
             Circle()
                 .fill(Color(red: 0.18, green: 0.62, blue: 0.52).opacity(0.28))
@@ -52,13 +51,13 @@ struct LaunchView: View {
                 VStack(spacing: 10) {
                     Text(profile.text(.appName))
                         .font(.system(size: 36, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                     Capsule()
                         .fill(gold)
                         .frame(width: 132 * underline, height: 4)
                     Text(profile.text(.launchTagline))
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(gold.opacity(0.95))
+                        .foregroundStyle(GameTheme.ink.opacity(0.8))
                         .multilineTextAlignment(.center)
                 }
                 .opacity(wordmark ? 1 : 0)

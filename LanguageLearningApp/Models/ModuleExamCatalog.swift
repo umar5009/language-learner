@@ -31,8 +31,15 @@ enum ModuleExamCatalog {
     static let passMark = 60
 
     static var exams: [ModuleExam] {
-        ["A1", "A2", "B1", "B2", "C1", "C2"].compactMap { level in
-            let practices = PracticePathCatalog.practices.filter { $0.level == level }
+        exams(for: UserProfileStore.shared.selectedCourseId)
+    }
+
+    static func exams(for courseId: String?) -> [ModuleExam] {
+        let levels = courseId == "swedish"
+            ? ["A0", "A1", "A2", "B1", "B2", "C1", "C2"]
+            : ["A1", "A2", "B1", "B2", "C1", "C2"]
+        return levels.compactMap { level in
+            let practices = PracticePathCatalog.practices(for: courseId).filter { $0.level == level }
             guard !practices.isEmpty else { return nil }
             return ModuleExam(
                 id: "module-\(level)",
@@ -45,13 +52,14 @@ enum ModuleExamCatalog {
         }
     }
 
-    static func exam(for level: String) -> ModuleExam? {
-        exams.first { $0.level == level }
+    static func exam(for level: String, courseId: String? = nil) -> ModuleExam? {
+        exams(for: courseId ?? UserProfileStore.shared.selectedCourseId).first { $0.level == level }
     }
 
-    static func exam(after practice: PracticeItem) -> ModuleExam? {
-        guard PracticePathCatalog.isLastPracticeOfLevel(practice) else { return nil }
-        return exam(for: practice.level)
+    static func exam(after practice: PracticeItem, courseId: String? = nil) -> ModuleExam? {
+        let id = courseId ?? UserProfileStore.shared.selectedCourseId
+        guard PracticePathCatalog.isLastPracticeOfLevel(practice, courseId: id) else { return nil }
+        return exam(for: practice.level, courseId: id)
     }
 
     static func examName(for level: String, courseId: String) -> String {

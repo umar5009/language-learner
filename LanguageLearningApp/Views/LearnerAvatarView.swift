@@ -88,7 +88,7 @@ struct AvatarPickerView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                GameTheme.bg.ignoresSafeArea()
+                OwlCanvasBackground()
                 VStack(spacing: 22) {
                     LearnerAvatarView(
                         skinIndex: profile.avatarSkinIndex,
@@ -121,14 +121,14 @@ struct AvatarPickerView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
     }
 
     private func pickerRow(title: String, count: Int, selected: Int, choose: @escaping (Int) -> Void, swatch: @escaping (Int) -> Color) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
             HStack(spacing: 12) {
                 ForEach(0..<count, id: \.self) { index in
                     Button {
@@ -148,7 +148,6 @@ struct AvatarPickerView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(GameTheme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .owlGlassCard(radius: 16)
     }
 }

@@ -24,7 +24,7 @@ struct AITalkView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                GameTheme.bg.ignoresSafeArea()
+                OwlCanvasBackground()
                 VStack(spacing: 0) {
                     header
                     ScrollViewReader { proxy in
@@ -37,11 +37,12 @@ struct AITalkView: View {
                                 if tutor.isThinking {
                                     Text(profile.text(.pleaseWait))
                                         .font(.caption)
-                                        .foregroundStyle(GameTheme.muted)
+                                        .foregroundStyle(GameTheme.ink.opacity(0.7))
                                 }
                             }
                             .padding(16)
                         }
+                        .background(OwlGlassSheet())
                         .onChange(of: messages.count) { _, _ in
                             if let last = messages.last {
                                 withAnimation { proxy.scrollTo(last.id, anchor: .bottom) }
@@ -75,21 +76,21 @@ struct AITalkView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(profile.text(.aiTalkTitle))
                 .font(.largeTitle.bold())
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
             Text(profile.text(.aiTalkSubtitle))
                 .font(.subheadline)
-                .foregroundStyle(GameTheme.muted)
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
             HStack {
                 Text("\(profile.text(.level)): \(currentWeek.level)")
                     .font(.caption.bold())
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(GameTheme.card)
-                    .foregroundStyle(GameTheme.gold)
+                    .background(Color.white.opacity(0.42))
+                    .foregroundStyle(GameTheme.ink)
                     .clipShape(Capsule())
                 Text(tutor.modelAvailable ? profile.text(.onDeviceModel) : profile.text(.lessonTutor))
                     .font(.caption)
-                    .foregroundStyle(GameTheme.muted)
+                    .foregroundStyle(GameTheme.ink.opacity(0.7))
                 Spacer()
             }
             if !started {
@@ -107,8 +108,8 @@ struct AITalkView: View {
             VStack(alignment: message.fromLearner ? .trailing : .leading, spacing: 4) {
                 Text(message.text)
                     .padding(12)
-                    .background(message.fromLearner ? GameTheme.path.opacity(0.85) : GameTheme.card)
-                    .foregroundStyle(GameTheme.text)
+                    .background(Color.white.opacity(0.42))
+                    .foregroundStyle(GameTheme.ink)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 if !message.fromLearner {
                     Button {
@@ -132,14 +133,14 @@ struct AITalkView: View {
             if correction.hadMistake {
                 Text(correction.original)
                     .strikethrough()
-                    .foregroundStyle(GameTheme.muted)
+                    .foregroundStyle(GameTheme.ink.opacity(0.62))
                 Text(correction.corrected)
                     .font(.body.bold())
-                    .foregroundStyle(GameTheme.text)
+                    .foregroundStyle(GameTheme.ink)
             }
             Text(correction.explanation)
                 .font(.caption)
-                .foregroundStyle(GameTheme.muted)
+                .foregroundStyle(GameTheme.ink.opacity(0.68))
             Button {
                 voice.speak(correction.corrected, courseId: course.id)
             } label: {
@@ -150,15 +151,16 @@ struct AITalkView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(GameTheme.bgElevated)
+        .owlGlassCard(radius: 16)
+        .padding(.horizontal, 12)
     }
 
     private var composer: some View {
         HStack(spacing: 8) {
             TextField(profile.text(.writeHere), text: $draft, axis: .vertical)
                 .padding(10)
-                .background(GameTheme.card)
-                .foregroundStyle(GameTheme.text)
+                .background(Color.white.opacity(0.42))
+                .foregroundStyle(GameTheme.ink)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .disabled(!started || tutor.isThinking)
             Button {
@@ -166,7 +168,11 @@ struct AITalkView: View {
             } label: {
                 Image(systemName: speech.isRecording ? "stop.circle.fill" : "mic.fill")
                     .font(.title2)
-                    .foregroundStyle(speech.isRecording ? GameTheme.heart : GameTheme.gem)
+                    .foregroundStyle(speech.isRecording ? GameTheme.heart : GameTheme.ink)
+                    .frame(width: 36, height: 36)
+                    .background(.ultraThinMaterial)
+                    .background(Color.white.opacity(0.36))
+                    .clipShape(Circle())
             }
             .disabled(!started)
             Button {
@@ -174,12 +180,17 @@ struct AITalkView: View {
             } label: {
                 Image(systemName: "arrow.up.circle.fill")
                     .font(.title)
-                    .foregroundStyle(canSend ? GameTheme.path : GameTheme.locked)
+                    .foregroundStyle(canSend ? GameTheme.ink : GameTheme.ink.opacity(0.35))
+                    .frame(width: 36, height: 36)
+                    .background(.ultraThinMaterial)
+                    .background(Color.white.opacity(canSend ? 0.36 : 0.16))
+                    .clipShape(Circle())
             }
             .disabled(!canSend)
         }
         .padding(12)
-        .background(GameTheme.bgElevated)
+        .background(.ultraThinMaterial)
+        .background(Color.white.opacity(0.22))
     }
 
     private var canSend: Bool {

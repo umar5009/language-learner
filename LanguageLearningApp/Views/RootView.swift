@@ -9,6 +9,7 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
+            OwlCanvasBackground()
             if showLaunch {
                 LaunchView {
                     withAnimation(.easeInOut(duration: 0.35)) {
@@ -22,5 +23,11 @@ struct RootView: View {
             }
         }
         .fontDesign(.rounded)
+        .preferredColorScheme(.light)
+        .onAppear {
+            if let courseId = profile.selectedCourseId {
+                _ = dataStore.course(for: courseId)
+            }
+        }
     }
 }

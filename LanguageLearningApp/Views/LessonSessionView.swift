@@ -78,7 +78,7 @@ struct LessonSessionView: View {
 
     var body: some View {
         ZStack {
-            Color(red: 0.07, green: 0.09, blue: 0.12).ignoresSafeArea()
+            OwlCanvasBackground()
             if finished {
                 resultsView
             } else if awaitingTestStart {
@@ -104,6 +104,8 @@ struct LessonSessionView: View {
                                 legacyBoard(current)
                             }
                         }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(OwlGlassSheet())
                         .id(index)
                         .scaleEffect(questionPop ? 1 : 0.94)
                         .opacity(questionPop ? 1 : 0)
@@ -129,11 +131,11 @@ struct LessonSessionView: View {
                     ProgressView().tint(.white)
                     Text(profile.text(.preparingWords))
                         .font(.subheadline)
-                        .foregroundStyle(GameTheme.muted)
+                        .foregroundStyle(GameTheme.ink.opacity(0.7))
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
         .task { await start() }
         .onChange(of: speech.isRecording) { wasRecording, isRecording in
             if wasRecording, !isRecording {
@@ -162,11 +164,11 @@ struct LessonSessionView: View {
             } label: {
                 Image(systemName: "xmark")
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(GameTheme.muted)
+                    .foregroundStyle(GameTheme.ink)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.12))
+                    Capsule().fill(Color.white.opacity(0.45))
                     Capsule()
                         .fill(GameTheme.path)
                         .frame(width: geo.size.width * CGFloat(index) / CGFloat(max(drills.count, 1)))
@@ -220,14 +222,14 @@ struct LessonSessionView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(puzzleTitle(item))
                 .font(.title2.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .padding(.horizontal, 20)
                 .padding(.top, 18)
 
             if isAlphabetStage {
                 Text(alphabetPromptLanguage(item))
                     .font(.caption.bold())
-                    .foregroundStyle(GameTheme.muted)
+                    .foregroundStyle(GameTheme.ink.opacity(0.7))
                     .padding(.horizontal, 20)
                     .padding(.top, 16)
             }
@@ -242,7 +244,7 @@ struct LessonSessionView: View {
 
             Text(placeHint)
                 .font(.caption)
-                .foregroundStyle(GameTheme.muted)
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 20)
                 .padding(.top, 10)
@@ -252,7 +254,7 @@ struct LessonSessionView: View {
             if isAlphabetStage {
                 Text(alphabetChoiceLanguage(item))
                     .font(.caption.bold())
-                    .foregroundStyle(GameTheme.muted)
+                    .foregroundStyle(GameTheme.ink.opacity(0.7))
                     .frame(maxWidth: .infinity)
                     .padding(.bottom, 8)
             }
@@ -284,16 +286,15 @@ struct LessonSessionView: View {
             } label: {
                 Image(systemName: "speaker.wave.2.fill")
                     .font(.title)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                     .frame(width: 56, height: 56)
-                    .background(GameTheme.path)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .owlGlassButton(radius: 16)
             }
             .buttonStyle(.plain)
 
             Text(bubbleText(item))
                 .font(isAlphabetStage ? GameTheme.display(32) : .largeTitle.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .onTapGesture {
@@ -349,12 +350,12 @@ struct LessonSessionView: View {
                 .foregroundStyle(reviewed ? accent.opacity(0.9) : (tile == nil ? Color.white.opacity(0.28) : Color.white.opacity(0.16)))
                 .background(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(reviewed ? accent.opacity(0.16) : (tile == nil ? Color.white.opacity(0.03) : Color(red: 0.16, green: 0.19, blue: 0.24)))
+                        .fill(reviewed ? accent.opacity(0.18) : (tile == nil ? Color.white.opacity(0.28) : Color.white))
                 )
             if let tile {
                 Text(tile.text)
                     .font(height >= 100 ? .title2.weight(.semibold) : .title3.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                     .minimumScaleFactor(0.6)
                     .padding(.horizontal, 14)
                     .matchedGeometryEffect(id: tile.id, in: wordFlight)
@@ -385,7 +386,7 @@ struct LessonSessionView: View {
                             .matchedGeometryEffect(id: tile.id, in: wordFlight)
                     }
                     .buttonStyle(.plain)
-                    .disabled(checked && wasCorrect)
+                    .allowsHitTesting(!(checked && wasCorrect))
                 }
             }
         }
@@ -402,14 +403,14 @@ struct LessonSessionView: View {
             .opacity(placeholder ? 0 : 1)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(placeholder ? Color.white.opacity(0.08) : Color(red: 0.16, green: 0.19, blue: 0.24))
+                    .fill(placeholder ? Color.white.opacity(0.08) : Color.white)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(placeholder ? Color.clear : Color.white.opacity(0.16), lineWidth: 2)
+                    .stroke(placeholder ? Color.clear : Color(red: 0.78, green: 0.84, blue: 0.82), lineWidth: 1.5)
             )
-            .foregroundStyle(.white)
-            .shadow(color: placeholder ? .clear : Color.black.opacity(0.35), radius: 0, y: 3)
+            .foregroundStyle(GameTheme.ink)
+            .shadow(color: placeholder ? .clear : Color.black.opacity(0.12), radius: 3, y: 2)
     }
 
     private func matchBoard(_ item: DrillItem) -> some View {
@@ -417,13 +418,13 @@ struct LessonSessionView: View {
             HStack(alignment: .center, spacing: 12) {
                 Text(isAlphabetStage ? "Match the letters" : profile.text(.matchWords))
                     .font(.title2.bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                 Spacer(minLength: 8)
                 hintNoteButton
             }
             Text(profile.text(.drawLinesHint))
                 .font(.subheadline)
-                .foregroundStyle(GameTheme.muted)
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
             MatchLinesBoard(
                 pairs: item.pairs,
                 rightItems: $matchRights,
@@ -467,10 +468,10 @@ struct LessonSessionView: View {
         return VStack(alignment: .leading, spacing: 16) {
             Text(rule.title)
                 .font(.caption.bold())
-                .foregroundStyle(GameTheme.muted)
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
             Text("How to make the sentence")
                 .font(.title2.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
             hintRecallRow
             VStack(alignment: .leading, spacing: 10) {
@@ -479,13 +480,12 @@ struct LessonSessionView: View {
                     .foregroundStyle(GameTheme.gold)
                 Text(rule.rule)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(GameTheme.card)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .owlGlassCard(radius: 16)
 
             HStack(spacing: 8) {
                 ForEach(rule.pattern, id: \.self) { part in
@@ -505,18 +505,17 @@ struct LessonSessionView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "speaker.wave.2.fill")
                         .font(.title3)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                         .frame(width: 44, height: 44)
-                        .background(GameTheme.path)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .owlGlassButton(radius: 12)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(rule.example)
                             .font(.title3.bold())
-                            .foregroundStyle(.white)
+                            .foregroundStyle(GameTheme.ink)
                             .minimumScaleFactor(0.7)
                         Text(rule.english)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(GameTheme.muted)
+                            .foregroundStyle(GameTheme.ink.opacity(0.7))
                     }
                     Spacer(minLength: 0)
                 }
@@ -569,7 +568,7 @@ struct LessonSessionView: View {
         VStack(spacing: 18) {
             Text(isAlphabetStage ? "Say the letter name" : profile.text(.sayTheseWords))
                 .font(.title2.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button {
                 if speech.isRecording {
@@ -582,13 +581,12 @@ struct LessonSessionView: View {
                 HStack(spacing: 14) {
                     Image(systemName: "speaker.wave.2.fill")
                         .font(.title)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                         .frame(width: 56, height: 56)
-                        .background(GameTheme.path)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .owlGlassButton(radius: 16)
                     Text(item.prompt)
                         .font(.largeTitle.bold())
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                         .minimumScaleFactor(0.6)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -597,7 +595,7 @@ struct LessonSessionView: View {
             HStack(alignment: .center, spacing: 12) {
                 Text(item.hint)
                     .font(.subheadline)
-                    .foregroundStyle(GameTheme.muted)
+                    .foregroundStyle(GameTheme.ink.opacity(0.7))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 hintNoteButton
             }
@@ -618,7 +616,7 @@ struct LessonSessionView: View {
             HStack(alignment: .center, spacing: 12) {
                 Text(profile.text(.writeTheAnswer))
                     .font(.title2.bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                 Spacer(minLength: 8)
                 hintNoteButton
             }
@@ -626,8 +624,8 @@ struct LessonSessionView: View {
             TextField(profile.text(.writeHere), text: $typed, axis: .vertical)
                 .textInputAutocapitalization(.sentences)
                 .padding()
-                .background(GameTheme.card)
-                .foregroundStyle(GameTheme.text)
+                .background(Color.white.opacity(0.42))
+                .foregroundStyle(GameTheme.ink)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .disabled(checked)
             Spacer(minLength: 8)
@@ -656,13 +654,8 @@ struct LessonSessionView: View {
                 .font(.headline.weight(.semibold))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .background(Color.white.opacity(0.08))
-                .foregroundStyle(.white)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .stroke(Color.white.opacity(0.14), lineWidth: 1)
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .owlGlassButton(radius: 16)
+                .foregroundStyle(GameTheme.ink)
             }
             PuzzleCheckButton(
                 title: checked ? profile.text(.continueButton) : profile.text(.checkPuzzle),
@@ -682,10 +675,10 @@ struct LessonSessionView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(item.hint)
                 .font(.caption.bold())
-                .foregroundStyle(GameTheme.muted)
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
             Text(item.prompt)
                 .font(.title2.bold())
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if (item.kind == .typeListen || item.kind == .speak) && !item.speakText.isEmpty {
                 Button {
@@ -712,8 +705,8 @@ struct LessonSessionView: View {
             TextField(profile.text(.writeHere), text: $typed, axis: .vertical)
                 .textInputAutocapitalization(.sentences)
                 .padding()
-                .background(GameTheme.card)
-                .foregroundStyle(GameTheme.text)
+                .background(Color.white.opacity(0.42))
+                .foregroundStyle(GameTheme.ink)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .disabled(checked)
         default:
@@ -722,21 +715,20 @@ struct LessonSessionView: View {
     }
 
     private func optionBackground(_ option: String) -> Color {
-        guard checked, let current else { return GameTheme.card }
+        guard checked, let current else { return Color.white }
         if LessonPathBuilder.answersMatch(option, current.answer) { return GameTheme.path.opacity(0.28) }
         if option == selected { return GameTheme.heart.opacity(0.28) }
-        return GameTheme.card
+        return Color.white
     }
 
     private func speakBody(_ item: DrillItem) -> some View {
         VStack(spacing: 14) {
             Text(speech.transcript.isEmpty ? profile.text(.speakNow) : speech.transcript)
                 .font(.body)
-                .foregroundStyle(speech.transcript.isEmpty ? GameTheme.muted : GameTheme.text)
+                .foregroundStyle(speech.transcript.isEmpty ? GameTheme.ink.opacity(0.62) : GameTheme.ink)
                 .frame(maxWidth: .infinity, minHeight: 72, alignment: .topLeading)
                 .padding()
-                .background(GameTheme.card)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .owlGlassCard(radius: 14)
             if !checked {
                 Button {
                     Task { await toggleSpeak() }
@@ -745,9 +737,8 @@ struct LessonSessionView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(speech.isRecording ? GameTheme.heart : GameTheme.path)
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .owlGlassButton(radius: 14)
+                        .foregroundStyle(speech.isRecording ? GameTheme.heart : GameTheme.ink)
                 }
             }
             if let speakScore, checked {
@@ -773,7 +764,7 @@ struct LessonSessionView: View {
             compareCard(item.compareLeft)
             Text(profile.text(.orCompare))
                 .font(.caption.bold())
-                .foregroundStyle(GameTheme.muted)
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
             compareCard(item.compareRight)
         }
     }
@@ -788,7 +779,7 @@ struct LessonSessionView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(optionBackground(sentence))
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
                 .overlay(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .stroke(selected == sentence ? GameTheme.path : GameTheme.stroke, lineWidth: 2)
@@ -813,11 +804,11 @@ struct LessonSessionView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(wasCorrect ? profile.text(.answerRightTitle) : profile.text(.answerWrongTitle))
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                     if wasCorrect, let current, !current.answer.isEmpty {
                         Text(current.answer)
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.72))
+                            .foregroundStyle(GameTheme.ink.opacity(0.72))
                             .lineLimit(2)
                     }
                 }
@@ -834,7 +825,7 @@ struct LessonSessionView: View {
                     HStack(alignment: .center, spacing: 10) {
                         Text(current.answer)
                             .font(.title3.weight(.semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(GameTheme.ink)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
                         Button {
@@ -842,9 +833,10 @@ struct LessonSessionView: View {
                         } label: {
                             Image(systemName: "speaker.wave.2.fill")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(GameTheme.ink)
                                 .frame(width: 36, height: 36)
-                                .background(accent.opacity(0.22))
+                                .background(.ultraThinMaterial)
+                                .background(Color.white.opacity(0.36))
                                 .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
@@ -853,18 +845,18 @@ struct LessonSessionView: View {
                     if let support = feedbackSupport(for: current) {
                         Text(support)
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.7))
+                            .foregroundStyle(GameTheme.ink.opacity(0.7))
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.white.opacity(0.05))
+                .background(Color.white.opacity(0.28))
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             } else if let current, let support = feedbackSupport(for: current) {
                 Text(support)
                     .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.7))
+                    .foregroundStyle(GameTheme.ink.opacity(0.7))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -878,7 +870,11 @@ struct LessonSessionView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(Color(red: 0.11, green: 0.13, blue: 0.17))
+                .fill(.ultraThinMaterial)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(Color.white.opacity(0.28))
+                )
         )
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -944,11 +940,11 @@ struct LessonSessionView: View {
                 .foregroundStyle(Color(red: 0.98, green: 0.72, blue: 0.22))
             Text(testIntroTitle ?? (isSkillTest ? "3-lesson test" : "Lesson test"))
                 .font(.system(size: 32, weight: .heavy, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .multilineTextAlignment(.center)
             Text(testIntroDetail ?? (isSkillTest ? "This test checks the last 3 lessons. Listen, speak, write, and choose." : "The lesson is done. This test checks listening, speaking, writing, and choosing."))
                 .font(.body)
-                .foregroundStyle(Color.white.opacity(0.78))
+                .foregroundStyle(GameTheme.ink.opacity(0.75))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 28)
             Text("Marks are out of 100")
@@ -960,11 +956,10 @@ struct LessonSessionView: View {
             } label: {
                 Text("Start test")
                     .font(.headline.bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(GameTheme.path)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .owlGlassButton(radius: 16)
             }
             .padding(.horizontal, 22)
             .padding(.bottom, 28)
@@ -1032,7 +1027,7 @@ struct LessonSessionView: View {
     }
 
     private var isAlphabetStage: Bool {
-        CourseStartCatalog.band(unitIndex: node.unitIndex, ageBand: profile.ageBand) == .alphabet
+        CourseStartCatalog.band(unitIndex: node.unitIndex, ageBand: profile.ageBand, courseId: course.id) == .alphabet
     }
 
     private var nativeLanguageName: String {
@@ -1455,8 +1450,8 @@ struct LessonSessionView: View {
                 let cityIds = cityNodeIds.isEmpty ? [node.id] : cityNodeIds
                 let alreadyCleared = cityIds.allSatisfy { gameStore.isLessonCompleted(courseId: course.id, nodeId: $0) }
                 lessonGemReward = alreadyCleared ? 0 : GameStore.lessonGemReward
-                let practice = PracticePathCatalog.practice(forWeek: week.week)
-                let levelFinished = practice.map { PracticePathCatalog.isLastPracticeOfLevel($0) } ?? false
+                let practice = PracticePathCatalog.practice(forWeek: week.week, courseId: course.id)
+                let levelFinished = practice.map { PracticePathCatalog.isLastPracticeOfLevel($0, courseId: course.id) } ?? false
                 stageChestDue = !alreadyCleared && levelFinished && (node.kind == .checkpoint || !cityNodeIds.isEmpty)
                 if let testRecordId {
                     gameStore.recordTest(courseId: course.id, testId: testRecordId, correct: correctCount, total: drills.count)

@@ -46,6 +46,7 @@ struct LevelExamView: View {
             }
         }
         .padding()
+        .background(OwlCanvasBackground())
         .navigationTitle(exam.title)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -78,7 +79,7 @@ struct LevelExamView: View {
                 listenPlays = 0
                 stage = .listening
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(OwlGlassButtonStyle())
             .frame(maxWidth: .infinity)
         }
     }
@@ -95,9 +96,8 @@ struct LevelExamView: View {
             } label: {
                 Label("\(profile.text(.playAIVoice)) (\(listenPlays)/\(exam.listening.resolvedPlayLimit))", systemImage: "play.fill")
                     .frame(maxWidth: .infinity).padding()
-                    .background(listenPlays >= exam.listening.resolvedPlayLimit ? Color.gray : Color.accentColor)
-                    .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .owlGlassButton(radius: 12, enabled: listenPlays < exam.listening.resolvedPlayLimit)
+                    .foregroundStyle(GameTheme.ink)
             }
             .disabled(listenPlays >= exam.listening.resolvedPlayLimit && !voice.isSpeaking)
             ScrollView {
@@ -110,7 +110,7 @@ struct LevelExamView: View {
                 stage = .speaking
                 askSpeaking()
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(OwlGlassButtonStyle())
             .disabled(listenPlays == 0)
         }
     }
@@ -140,7 +140,7 @@ struct LevelExamView: View {
                     .font(.title2.monospacedDigit().bold())
                 Text(profile.text(.prepareNotes)).font(.caption).foregroundStyle(.secondary)
                 Button(profile.text(.startSpeakingNow)) { beginSpeakingTurn() }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(OwlGlassButtonStyle())
             } else if speech.isRecording || !speech.transcript.isEmpty {
                 if speakLimitRemaining > 0 {
                     Text(String(format: profile.text(.speakSecondsLeft), speakLimitRemaining))
@@ -152,7 +152,7 @@ struct LevelExamView: View {
             }
             if speech.isRecording {
                 Button(profile.text(.imDoneSpeaking)) { finishSpeakingTurn() }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(OwlGlassButtonStyle())
                 .disabled(speech.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             } else if voice.isSpeaking {
                 Text(profile.text(.aiSpeaking)).foregroundStyle(.secondary)
@@ -188,7 +188,7 @@ struct LevelExamView: View {
                 writingTimerOn = minutes > 0
                 stage = .writing
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(OwlGlassButtonStyle())
             .disabled(readAnswers.allSatisfy { $0 == nil })
         }
     }
@@ -225,7 +225,7 @@ struct LevelExamView: View {
                     writingPercent = report.scorePercent
                     finalize()
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(OwlGlassButtonStyle())
                 .disabled(words < max(10, exam.writing.minWords / 4))
             }
         }
@@ -347,7 +347,9 @@ struct OfficialScorecardView: View {
 
                 ZStack {
                     RoundedRectangle(cornerRadius: 20)
-                        .fill(Color.accentColor.opacity(0.12))
+                        .fill(.ultraThinMaterial)
+                        .overlay(RoundedRectangle(cornerRadius: 20).fill(Color.white.opacity(0.28)))
+                        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.white.opacity(0.62), lineWidth: 1))
                     VStack(spacing: 6) {
                         Text(profile.text(.overallScore)).font(.caption).foregroundStyle(.secondary)
                         Text(result.overallDisplay)
@@ -372,8 +374,7 @@ struct OfficialScorecardView: View {
                             .foregroundStyle(skillAccent(skill))
                     }
                     .padding()
-                    .background(Color.gray.opacity(0.08))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .owlGlassCard(radius: 12)
                 }
 
                 Text(profile.text(.scorecardFootnote))
@@ -383,6 +384,7 @@ struct OfficialScorecardView: View {
             }
             .padding(.bottom)
         }
+        .background(OwlCanvasBackground())
     }
 
     private func skillAccent(_ skill: OfficialSkillScore) -> Color {

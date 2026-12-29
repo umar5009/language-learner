@@ -58,12 +58,13 @@ struct GemLifeChip: View {
                 .scaleEffect(pulse ? 1.18 : 1)
             Text(GameStore.unlimitedGems ? "∞" : "\(count)")
                 .font((compact ? Font.subheadline : Font.headline).bold().monospacedDigit())
-                .foregroundStyle(compact ? Color.white : Color(red: 0.12, green: 0.22, blue: 0.18))
+                .foregroundStyle(Color(red: 0.12, green: 0.22, blue: 0.18))
                 .contentTransition(.numericText())
         }
         .padding(.horizontal, compact ? 8 : 10)
         .padding(.vertical, compact ? 5 : 6)
-        .background(compact ? Color.white.opacity(0.12) : Color.white.opacity(0.88))
+        .background(.ultraThinMaterial)
+        .background(Color.white.opacity(0.28))
         .clipShape(Capsule())
         .accessibilityLabel(GameStore.unlimitedGems ? "Unlimited gem lives" : "\(count) gem lives remaining")
     }

@@ -24,194 +24,211 @@ struct StudyMaterialsView: View {
     }
 
     var body: some View {
-        List {
-            Section {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(pack.title)
                         .font(.headline)
                     Text(pack.instituteSource)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(GameTheme.ink.opacity(0.68))
                     Text("\(profile.text(.level)): \(pack.level)")
                         .font(.caption.bold())
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(GameTheme.path)
                     Text(profile.text(.studyPackIntro))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.vertical, 4)
-
-                Button {
-                    exportPDF()
-                } label: {
-                    Label(profile.text(.exportPDF), systemImage: "square.and.arrow.up")
-                        .font(.body.bold())
-                }
-            }
-
-            Section(profile.text(.mockExercises)) {
-                NavigationLink {
-                    MockPracticeHubView(languageId: languageId, week: week)
-                } label: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label(profile.text(.practiceExercises123), systemImage: "list.number")
+                        .foregroundStyle(GameTheme.ink.opacity(0.68))
+                    Button {
+                        exportPDF()
+                    } label: {
+                        Label(profile.text(.exportPDF), systemImage: "square.and.arrow.up")
                             .font(.body.bold())
-                        Text(profile.text(.mockPracticeIntro))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 10)
+                            .owlGlassButton(radius: 12)
+                            .foregroundStyle(GameTheme.ink)
                     }
+                    .buttonStyle(.plain)
                 }
+                .foregroundStyle(GameTheme.ink)
+                .padding(16)
+                .owlGlassCard(radius: 18)
 
-                if let course,
-                   let exam = course.levelExam(for: week.level) {
-                    let ready = progressStore.isPrepReadyForLevelExam(
-                        languageId: languageId,
-                        course: course,
-                        level: week.level
-                    )
+                Text(profile.text(.mockExercises))
+                    .font(.headline)
+                    .foregroundStyle(GameTheme.ink)
+                VStack(alignment: .leading, spacing: 12) {
                     NavigationLink {
-                        LevelExamView(languageId: languageId, course: course, exam: exam)
+                        MockPracticeHubView(languageId: languageId, week: week)
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
-                            Label(profile.text(.takeOfficialExam), systemImage: "rosette")
+                            Label(profile.text(.practiceExercises123), systemImage: "list.number")
                                 .font(.body.bold())
-                            Text(ready ? profile.text(.examReadyAfterPrep) : profile.text(.examLockedHint))
+                            Text(profile.text(.mockPracticeIntro))
                                 .font(.caption)
-                                .foregroundStyle(ready ? .green : .secondary)
+                                .foregroundStyle(GameTheme.ink.opacity(0.68))
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+
+                    if let course,
+                       let exam = course.levelExam(for: week.level) {
+                        let ready = progressStore.isPrepReadyForLevelExam(
+                            languageId: languageId,
+                            course: course,
+                            level: week.level
+                        )
+                        NavigationLink {
+                            LevelExamView(languageId: languageId, course: course, exam: exam)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Label(profile.text(.takeOfficialExam), systemImage: "rosette")
+                                    .font(.body.bold())
+                                Text(ready ? profile.text(.examReadyAfterPrep) : profile.text(.examLockedHint))
+                                    .font(.caption)
+                                    .foregroundStyle(ready ? .green : GameTheme.ink.opacity(0.68))
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!ready)
+
+                        if let result = progressStore.levelExamResult(languageId: languageId, level: week.level) {
+                            NavigationLink {
+                                OfficialScorecardView(result: result, courseName: course.name)
+                            } label: {
+                                HStack {
+                                    Label(profile.text(.viewScorecard), systemImage: "chart.bar.doc.horizontal")
+                                    Spacer()
+                                    Text(result.overallDisplay)
+                                        .font(.headline.monospacedDigit())
+                                        .foregroundStyle(GameTheme.path)
+                                }
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
-                    .disabled(!ready)
+                }
+                .foregroundStyle(GameTheme.ink)
+                .padding(16)
+                .owlGlassCard(radius: 18)
 
-                    if let result = progressStore.levelExamResult(languageId: languageId, level: week.level) {
-                        NavigationLink {
-                            OfficialScorecardView(result: result, courseName: course.name)
-                        } label: {
+                glassSection(profile.text(.learningObjectives)) {
+                    ForEach(Array(pack.learningObjectives.enumerated()), id: \.offset) { idx, item in
+                        Text("\(idx + 1). \(item)")
+                            .font(.subheadline)
+                    }
+                }
+
+                glassSection(profile.text(.canDoStatements)) {
+                    ForEach(pack.canDoStatements, id: \.self) { item in
+                        Label(item, systemImage: "checkmark.circle")
+                            .font(.subheadline)
+                    }
+                }
+
+                glassSection(profile.text(.readingPassage)) {
+                    NavigationLink {
+                        StudyPassageView(passage: pack.readingPassage, courseId: languageId)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(pack.readingPassage.title).font(.subheadline.bold())
+                            Text(pack.readingPassage.body)
+                                .font(.caption)
+                                .foregroundStyle(GameTheme.ink.opacity(0.68))
+                                .lineLimit(3)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                glassSection(profile.text(.grammarDeepDive)) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(pack.grammarDeepDive.title).font(.subheadline.bold())
+                        Text(pack.grammarDeepDive.explanation).font(.subheadline)
+                        Text(pack.grammarDeepDive.example)
+                            .font(.subheadline.italic())
+                            .foregroundStyle(GameTheme.ink.opacity(0.68))
+                        Text(pack.grammarDeepDive.practiceHint)
+                            .font(.caption)
+                            .foregroundStyle(GameTheme.path)
+                    }
+                }
+
+                glassSection(profile.text(.keyPhrases)) {
+                    ForEach(pack.keyPhrases) { phrase in
+                        VStack(alignment: .leading, spacing: 2) {
                             HStack {
-                                Label(profile.text(.viewScorecard), systemImage: "chart.bar.doc.horizontal")
+                                Text(phrase.phrase).font(.body.bold())
                                 Spacer()
-                                Text(result.overallDisplay)
-                                    .font(.headline.monospacedDigit())
-                                    .foregroundStyle(Color.accentColor)
+                                Text(phrase.meaning).font(.caption).foregroundStyle(GameTheme.ink.opacity(0.68))
+                            }
+                            Text(phrase.usage)
+                                .font(.caption)
+                                .italic()
+                                .foregroundStyle(GameTheme.ink.opacity(0.68))
+                        }
+                    }
+                }
+
+                glassSection(profile.text(.worksheet)) {
+                    Toggle(profile.text(.showWorksheetAnswers), isOn: $showAnswers)
+                    ForEach(Array(pack.worksheet.enumerated()), id: \.offset) { idx, item in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("\(profile.text(.worksheet)) \(idx + 1) · \(item.type)")
+                                .font(.caption.bold())
+                                .foregroundStyle(GameTheme.ink.opacity(0.68))
+                            Text(item.prompt).font(.subheadline)
+                            if showAnswers {
+                                Text("→ \(item.answer)")
+                                    .font(.caption)
+                                    .foregroundStyle(GameTheme.path)
+                            } else {
+                                Text(profile.text(.tryYourselfFirst))
+                                    .font(.caption2)
+                                    .foregroundStyle(GameTheme.ink.opacity(0.68))
                             }
                         }
                     }
                 }
-            }
 
-            Section(profile.text(.learningObjectives)) {
-                ForEach(Array(pack.learningObjectives.enumerated()), id: \.offset) { idx, item in
-                    Text("\(idx + 1). \(item)")
+                glassSection(profile.text(.prepChecklist)) {
+                    ForEach(pack.prepChecklist, id: \.self) { item in
+                        Button {
+                            if checked.contains(item) {
+                                checked.remove(item)
+                            } else {
+                                checked.insert(item)
+                            }
+                        } label: {
+                            Label(item, systemImage: checked.contains(item) ? "checkmark.square.fill" : "square")
+                                .foregroundStyle(GameTheme.ink)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                glassSection(profile.text(.examTips)) {
+                    ForEach(pack.examTips, id: \.self) { tip in
+                        Text("• \(tip)").font(.subheadline)
+                    }
+                }
+
+                glassSection(profile.text(.selfStudyPlan)) {
+                    Text(pack.selfStudyPlan)
                         .font(.subheadline)
                 }
-            }
 
-            Section(profile.text(.canDoStatements)) {
-                ForEach(pack.canDoStatements, id: \.self) { item in
-                    Label(item, systemImage: "checkmark.circle")
-                        .font(.subheadline)
+                glassSection(profile.text(.cultureNote)) {
+                    Text(week.cultureNote).font(.subheadline)
                 }
             }
-
-            Section(profile.text(.readingPassage)) {
-                NavigationLink {
-                    StudyPassageView(passage: pack.readingPassage, courseId: languageId)
-                } label: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(pack.readingPassage.title).font(.subheadline.bold())
-                        Text(pack.readingPassage.body)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(3)
-                    }
-                }
-            }
-
-            Section(profile.text(.grammarDeepDive)) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(pack.grammarDeepDive.title).font(.subheadline.bold())
-                    Text(pack.grammarDeepDive.explanation).font(.subheadline)
-                    Text(pack.grammarDeepDive.example)
-                        .font(.subheadline.italic())
-                        .foregroundStyle(.secondary)
-                    Text(pack.grammarDeepDive.practiceHint)
-                        .font(.caption)
-                        .foregroundStyle(Color.accentColor)
-                }
-                .padding(.vertical, 2)
-            }
-
-            Section(profile.text(.keyPhrases)) {
-                ForEach(pack.keyPhrases) { phrase in
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack {
-                            Text(phrase.phrase).font(.body.bold())
-                            Spacer()
-                            Text(phrase.meaning).font(.caption).foregroundStyle(.secondary)
-                        }
-                        Text(phrase.usage)
-                            .font(.caption)
-                            .italic()
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.vertical, 2)
-                }
-            }
-
-            Section {
-                Toggle(profile.text(.showWorksheetAnswers), isOn: $showAnswers)
-                ForEach(Array(pack.worksheet.enumerated()), id: \.offset) { idx, item in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("\(profile.text(.worksheet)) \(idx + 1) · \(item.type)")
-                            .font(.caption.bold())
-                            .foregroundStyle(.secondary)
-                        Text(item.prompt).font(.subheadline)
-                        if showAnswers {
-                            Text("→ \(item.answer)")
-                                .font(.caption)
-                                .foregroundStyle(Color.accentColor)
-                        } else {
-                            Text(profile.text(.tryYourselfFirst))
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    .padding(.vertical, 2)
-                }
-            } header: {
-                Text(profile.text(.worksheet))
-            }
-
-            Section(profile.text(.prepChecklist)) {
-                ForEach(pack.prepChecklist, id: \.self) { item in
-                    Button {
-                        if checked.contains(item) {
-                            checked.remove(item)
-                        } else {
-                            checked.insert(item)
-                        }
-                    } label: {
-                        Label(item, systemImage: checked.contains(item) ? "checkmark.square.fill" : "square")
-                            .foregroundStyle(.primary)
-                    }
-                }
-            }
-
-            Section(profile.text(.examTips)) {
-                ForEach(pack.examTips, id: \.self) { tip in
-                    Text("• \(tip)").font(.subheadline)
-                }
-            }
-
-            Section(profile.text(.selfStudyPlan)) {
-                Text(pack.selfStudyPlan)
-                    .font(.subheadline)
-                    .padding(.vertical, 2)
-            }
-
-            Section(profile.text(.cultureNote)) {
-                Text(week.cultureNote).font(.subheadline)
-            }
+            .padding(16)
         }
+        .background(OwlCanvasBackground())
         .navigationTitle(profile.text(.studyPrepPack))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showShare) {
@@ -226,6 +243,21 @@ struct StudyMaterialsView: View {
             Button(profile.text(.done), role: .cancel) { exportError = nil }
         } message: {
             Text(exportError ?? "")
+        }
+    }
+
+    private func glassSection<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(GameTheme.ink)
+            VStack(alignment: .leading, spacing: 8) {
+                content()
+            }
+            .foregroundStyle(GameTheme.ink)
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .owlGlassCard(radius: 18)
         }
     }
 
@@ -286,13 +318,14 @@ struct StudyPassageView: View {
                     .font(.body.bold())
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(Color.accentColor)
-                    .foregroundStyle(.white)
+                    .owlGlassButton(radius: 12)
+                    .foregroundStyle(GameTheme.ink)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
             }
             .padding()
         }
+        .background(OwlCanvasBackground())
         .navigationTitle(profile.text(.readingPassage))
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { voice.stop() }

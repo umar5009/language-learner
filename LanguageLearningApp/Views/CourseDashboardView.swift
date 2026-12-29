@@ -42,6 +42,11 @@ struct CourseDashboardView: View {
                     showSettings = true
                 } label: {
                     Image(systemName: "gearshape")
+                        .foregroundStyle(GameTheme.ink)
+                        .frame(width: 34, height: 34)
+                        .background(.ultraThinMaterial)
+                        .background(Color.white.opacity(0.36))
+                        .clipShape(Circle())
                 }
                 .accessibilityLabel(profile.text(.settings))
             }
@@ -60,8 +65,8 @@ struct CourseDashboardView: View {
         let currentLevel = progressStore.currentLevel(languageId: course.id, course: course)
         let passedLevels = progressStore.passedLevelCount(languageId: course.id, course: course)
 
-        List {
-            Section {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .top) {
                         Text(course.flagEmoji).font(.system(size: 44))
@@ -113,26 +118,34 @@ struct CourseDashboardView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 }
-                .padding(.vertical, 6)
-            }
+                .padding(16)
+                .owlGlassCard(radius: 20)
 
-            Section(profile.text(.aiCoach)) {
+                Text(profile.text(.aiCoach))
+                    .font(.headline)
+                    .foregroundStyle(GameTheme.ink)
                 NavigationLink {
                     CustomCoachView(course: course)
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         Label(profile.text(.buildPlan), systemImage: "sparkles")
                             .font(.headline)
+                            .foregroundStyle(GameTheme.ink)
                         Text(profile.text(.coachIntro))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(GameTheme.ink.opacity(0.68))
                             .lineLimit(3)
                     }
-                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .owlGlassCard(radius: 20)
                 }
-            }
+                .buttonStyle(.plain)
 
-            Section(profile.text(.levelsProgress)) {
+                Text(profile.text(.levelsProgress))
+                    .font(.headline)
+                    .foregroundStyle(GameTheme.ink)
+                VStack(alignment: .leading, spacing: 14) {
                 ForEach(course.levelsInOrder, id: \.self) { level in
                     let passed = progressStore.isLevelPassed(languageId: course.id, level: level)
                     let speakingAvg = progressStore.levelSpeakingAverage(languageId: course.id, course: course, level: level)
@@ -185,11 +198,18 @@ struct CourseDashboardView: View {
                         }
                     }
                     .padding(.vertical, 2)
+                    if level != course.levelsInOrder.last {
+                        Divider().overlay(Color.white.opacity(0.45))
+                    }
                 }
-            }
+                }
+                .padding(16)
+                .owlGlassCard(radius: 20)
 
             if let latest = progressStore.latestOfficialResult(languageId: course.id, course: course) {
-                Section(profile.text(.latestOfficialResult)) {
+                Text(profile.text(.latestOfficialResult))
+                    .font(.headline)
+                    .foregroundStyle(GameTheme.ink)
                     NavigationLink {
                         OfficialScorecardView(result: latest, courseName: course.name)
                     } label: {
@@ -206,13 +226,16 @@ struct CourseDashboardView: View {
                             Text("\(profile.text(.overallScore)): \(latest.overallDisplay)  ·  \(profile.text(.awardedLevel)): \(latest.awardedLevel)")
                                 .font(.subheadline.bold())
                         }
-                        .padding(.vertical, 4)
+                        .padding(16)
+                        .owlGlassCard(radius: 20)
                     }
-                }
+                    .buttonStyle(.plain)
             }
 
             if let currentWeek {
-                Section(profile.text(.thisWeek)) {
+                Text(profile.text(.thisWeek))
+                    .font(.headline)
+                    .foregroundStyle(GameTheme.ink)
                     NavigationLink {
                         WeekDetailView(languageId: course.id, week: currentWeek)
                     } label: {
@@ -240,21 +263,36 @@ struct CourseDashboardView: View {
                                 }
                             }
                         }
-                        .padding(.vertical, 4)
+                        .padding(16)
+                        .owlGlassCard(radius: 20)
                     }
-                }
+                    .buttonStyle(.plain)
             }
 
-            Section(profile.text(.weekScores)) {
+            Text(profile.text(.weekScores))
+                .font(.headline)
+                .foregroundStyle(GameTheme.ink)
+            VStack(spacing: 0) {
                 ForEach(course.weeks) { week in
                     NavigationLink {
                         WeekDetailView(languageId: course.id, week: week)
                     } label: {
                         WeekScoreRow(languageId: course.id, week: week)
+                            .padding(.vertical, 10)
+                    }
+                    .buttonStyle(.plain)
+                    if week.week != course.weeks.last?.week {
+                        Divider().overlay(Color.white.opacity(0.45))
                     }
                 }
             }
+            .padding(.horizontal, 16)
+            .owlGlassCard(radius: 20)
+            }
+            .padding(16)
+            .padding(.bottom, 12)
         }
+        .background(OwlCanvasBackground())
     }
 
     private func levelRow(level: String, passed: Bool, speakingAvg: Int?, overall: Int?, weekCount: Int, examResult: OfficialExamResult?) -> some View {

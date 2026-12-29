@@ -23,14 +23,14 @@ struct PracticeArcadeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                GameTheme.bg.ignoresSafeArea()
+                OwlCanvasBackground()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Text(profile.text(.practiceArcade))
                             .font(.largeTitle.bold())
-                            .foregroundStyle(GameTheme.text)
+                            .foregroundStyle(GameTheme.ink)
                         Text(profile.text(.practiceArcadeHint))
-                            .foregroundStyle(GameTheme.muted)
+                            .foregroundStyle(GameTheme.ink.opacity(0.7))
 
                         questCard
 
@@ -116,10 +116,10 @@ struct PracticeArcadeView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(profile.text(.dailyQuest))
                         .font(.caption.bold())
-                        .foregroundStyle(GameTheme.muted)
+                        .foregroundStyle(GameTheme.ink.opacity(0.7))
                     Text(profile.text(.dailyQuestBody))
                         .font(.headline)
-                        .foregroundStyle(GameTheme.text)
+                        .foregroundStyle(GameTheme.ink)
                     ProgressView(value: gameStore.dailyQuestProgress)
                         .tint(GameTheme.gold)
                 }
@@ -140,8 +140,7 @@ struct PracticeArcadeView: View {
             }
         }
         .padding()
-        .background(GameTheme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .owlGlassCard(radius: 18)
         .onAppear {
             guard gameStore.dailyQuestComplete && !gameStore.questClaimed else { return }
             withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) {
@@ -163,7 +162,7 @@ struct PracticeArcadeView: View {
     private func questFlag(_ title: String, done: Bool) -> some View {
         Label(title, systemImage: done ? "checkmark.circle.fill" : "circle")
             .font(.caption2)
-            .foregroundStyle(done ? GameTheme.path : GameTheme.muted)
+            .foregroundStyle(done ? Color(red: 0.12, green: 0.42, blue: 0.36) : GameTheme.ink.opacity(0.62))
             .frame(maxWidth: .infinity)
     }
 
@@ -172,20 +171,19 @@ struct PracticeArcadeView: View {
             HStack(spacing: 14) {
                 Image(systemName: icon)
                     .font(.title2)
-                    .foregroundStyle(tint)
+                    .foregroundStyle(GameTheme.canvasGradient)
                     .frame(width: 44, height: 44)
-                    .background(tint.opacity(0.15))
+                    .background(Color.white.opacity(0.28))
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.headline).foregroundStyle(GameTheme.text)
-                    Text(subtitle).font(.caption).foregroundStyle(GameTheme.muted)
+                    Text(title).font(.headline).foregroundStyle(GameTheme.ink)
+                    Text(subtitle).font(.caption).foregroundStyle(GameTheme.ink.opacity(0.68))
                 }
                 Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(GameTheme.muted)
+                Image(systemName: "chevron.right").foregroundStyle(GameTheme.ink.opacity(0.55))
             }
             .padding()
-            .background(GameTheme.card)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .owlGlassCard(radius: 16)
         }
     }
 }

@@ -66,8 +66,8 @@ struct WritingPracticeView: View {
                         .font(.body.bold())
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.accentColor)
-                        .foregroundStyle(.white)
+                        .owlGlassButton(radius: 12)
+                        .foregroundStyle(GameTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -117,8 +117,8 @@ struct WritingPracticeView: View {
                                 .font(.body.bold())
                                 .frame(maxWidth: .infinity)
                                 .padding()
-                                .background(Color.gray.opacity(0.15))
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                .owlGlassButton(radius: 12)
+                                .foregroundStyle(GameTheme.ink)
                         }
                     }
                     .padding()
@@ -128,6 +128,7 @@ struct WritingPracticeView: View {
             }
             .padding()
         }
+        .background(OwlCanvasBackground())
         .navigationTitle(profile.text(.writing))
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -45,17 +45,17 @@ struct LetterPair: Hashable {
 }
 
 enum CourseStartCatalog {
-    static func startUnit(for startLevel: String) -> Int {
-        PracticePathCatalog.startIndex(for: startLevel)
+    static func startUnit(for startLevel: String, courseId: String? = nil) -> Int {
+        PracticePathCatalog.startIndex(for: startLevel, courseId: courseId ?? UserProfileStore.shared.selectedCourseId)
     }
 
-    static func cefrLabel(for unitIndex: Int) -> String {
-        PracticePathCatalog.cefrLabel(forPracticeIndex: unitIndex)
+    static func cefrLabel(for unitIndex: Int, courseId: String? = nil) -> String {
+        PracticePathCatalog.cefrLabel(forPracticeIndex: unitIndex, courseId: courseId ?? UserProfileStore.shared.selectedCourseId)
     }
 
-    static func level(forPlacementPercent percent: Int) -> String {
+    static func level(forPlacementPercent percent: Int, courseId: String? = nil) -> String {
         switch percent {
-        case ..<25: return "a1"
+        case ..<25: return (courseId ?? UserProfileStore.shared.selectedCourseId) == "swedish" ? "a0" : "a1"
         case 25..<40: return "a2"
         case 40..<55: return "b1"
         case 55..<70: return "b2"
@@ -71,13 +71,14 @@ enum CourseStartCatalog {
         case "b2": return "B2"
         case "c1": return "C1"
         case "c2": return "C2"
+        case "a0": return "A0"
         default: return "A1"
         }
     }
 
-    static func band(unitIndex: Int, ageBand: String) -> CourseBand {
+    static func band(unitIndex: Int, ageBand: String, courseId: String? = nil) -> CourseBand {
         let young = ageBand == "child" || ageBand == "teen"
-        switch PracticePathCatalog.band(forPracticeIndex: unitIndex) {
+        switch PracticePathCatalog.band(forPracticeIndex: unitIndex, courseId: courseId ?? UserProfileStore.shared.selectedCourseId) {
         case .alphabet: return .alphabet
         case .words: return .words
         case .shortPhrase: return (young && unitIndex <= 3) ? .words : .shortPhrase

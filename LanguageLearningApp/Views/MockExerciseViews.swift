@@ -28,9 +28,8 @@ struct ListeningExerciseView: View {
                     Label("\(profile.text(.playAIVoice)) (\(plays)/\(exercise.resolvedPlayLimit))", systemImage: "play.fill")
                         .font(.body.bold())
                         .frame(maxWidth: .infinity).padding()
-                        .background(plays >= exercise.resolvedPlayLimit ? Color.gray : Color.accentColor)
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .owlGlassButton(radius: 12, enabled: plays < exercise.resolvedPlayLimit)
+                        .foregroundStyle(GameTheme.ink)
                 }
                 .disabled(plays >= exercise.resolvedPlayLimit && !voice.isSpeaking)
 
@@ -46,7 +45,7 @@ struct ListeningExerciseView: View {
                     voice.stop()
                     submitted = true
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(OwlGlassButtonStyle())
                 .disabled(plays == 0)
             } else {
                 mockResult(score: MockScoring.percent(answers, exercise.questions), saved: $saved) {
@@ -60,6 +59,7 @@ struct ListeningExerciseView: View {
             }
         }
         .padding()
+        .background(OwlCanvasBackground())
         .navigationTitle(exercise.title)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -104,7 +104,7 @@ struct SpeakingExerciseView: View {
                 Button(hasCueCard ? profile.text(.startPrep) : profile.text(.startRealtimeInterview)) {
                     Task { await start() }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(OwlGlassButtonStyle())
                 Spacer()
             } else if phase == 4 {
                 cueCard
@@ -115,7 +115,7 @@ struct SpeakingExerciseView: View {
                 Button(profile.text(.startSpeakingNow)) {
                     beginTimedSpeaking()
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(OwlGlassButtonStyle())
             } else if phase == 1 || phase == 2 {
                 if hasCueCard { cueCard } else {
                     Text(exercise.examinerQuestion).font(.title3.bold())
@@ -138,7 +138,7 @@ struct SpeakingExerciseView: View {
                     Button(profile.text(.imDoneSpeaking)) {
                         Task { await finish() }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(OwlGlassButtonStyle())
                     .disabled(speech.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 } else {
                     Text(profile.text(.aiSpeaking)).foregroundStyle(.secondary)
@@ -176,13 +176,14 @@ struct SpeakingExerciseView: View {
                             )
                             saved = true
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(OwlGlassButtonStyle())
                         .disabled(saved)
                     }
                 }
             }
         }
         .padding()
+        .background(OwlCanvasBackground())
         .navigationTitle(exercise.title)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -309,7 +310,7 @@ struct ReadingExerciseView: View {
                 Button(profile.text(.submitAnswers)) {
                     submitted = true
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(OwlGlassButtonStyle())
                 .disabled(answers.allSatisfy { $0 == nil })
             } else {
                 mockResult(score: MockScoring.percent(answers, exercise.questions), saved: $saved) {
@@ -323,6 +324,7 @@ struct ReadingExerciseView: View {
             }
         }
         .padding()
+        .background(OwlCanvasBackground())
         .navigationTitle(exercise.title)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -380,8 +382,8 @@ struct WritingExerciseView: View {
                         weekGrammarTitle: grammarTitle
                     )
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(wordCount < max(8, exercise.minWords / 3))
+                .buttonStyle(OwlGlassButtonStyle())
+                .disabled(wordCount < max(1, exercise.minWords))
 
                 if let report {
                     Text("\(profile.text(.score)): \(report.scorePercent)%").font(.headline)
@@ -402,12 +404,13 @@ struct WritingExerciseView: View {
                         )
                         saved = true
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(OwlGlassButtonStyle(expands: false))
                     .disabled(saved)
                 }
             }
             .padding()
         }
+        .background(OwlCanvasBackground())
         .navigationTitle(exercise.title)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -465,8 +468,11 @@ struct ExamQuestionList: View {
                                 }
                             }
                             .padding(10)
-                            .background(Color.gray.opacity(0.12))
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                            .owlGlassButton(radius: 10)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .stroke(answers.indices.contains(i) && answers[i] == optIndex ? GameTheme.path : Color.clear, lineWidth: 2)
+                            )
                         }
                         .foregroundStyle(.primary)
                     }
@@ -485,7 +491,7 @@ func mockResult(score: Int, saved: Binding<Bool>, onSave: @escaping () -> Void) 
             onSave()
             saved.wrappedValue = true
         }
-        .buttonStyle(.borderedProminent)
+                    .buttonStyle(OwlGlassButtonStyle())
         .disabled(saved.wrappedValue)
         Spacer()
     }

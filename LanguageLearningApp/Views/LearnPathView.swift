@@ -14,14 +14,20 @@ struct LearnPathView: View {
     @State private var showLeaderboard = false
     @State private var walkCue = 0
     @State private var progressFill = 0.0
+    @State private var cachedUnits: [LessonUnit]
 
-    private var units: [LessonUnit] { LessonPathBuilder.units(for: course) }
+    init(course: LanguageCourse) {
+        self.course = course
+        _cachedUnits = State(initialValue: LessonPathBuilder.units(for: course))
+    }
+
+    private var units: [LessonUnit] { cachedUnits }
     private var activeLevel: String {
-        PracticePathCatalog.groups.first { !levelReached($0.level) }?.level
+        PracticePathCatalog.groups(for: course.id).first { !levelReached($0.level) }?.level
             ?? CourseStartCatalog.displayName(for: profile.startLevel)
     }
     private var levelProgressPercent: Int {
-        let practices = PracticePathCatalog.practices.filter { $0.level == activeLevel }
+        let practices = PracticePathCatalog.practices(for: course.id).filter { $0.level == activeLevel }
         guard !practices.isEmpty else { return 0 }
         let cleared = practices.filter { practice in
             guard let unit = units.first(where: { $0.weekNumber == practice.weekNumber }) else { return false }
@@ -36,7 +42,7 @@ struct LearnPathView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                Color.white.ignoresSafeArea()
+                OwlCanvasBackground()
                 PracticePathView(
                     course: course,
                     refreshCue: walkCue,
@@ -72,7 +78,7 @@ struct LearnPathView: View {
                             unitIndex: unit.index,
                             node: node
                         ),
-                        testRecordId: PracticePathCatalog.practice(forWeek: week.week).map { SkillTestCatalog.lessonTestId(for: $0) }
+                        testRecordId: PracticePathCatalog.practice(forWeek: week.week, courseId: course.id).map { SkillTestCatalog.lessonTestId(for: $0) }
                     )
                 }
             }
@@ -109,7 +115,7 @@ struct LearnPathView: View {
                         week: week,
                         node: LessonNode(
                             id: exam.nodeId,
-                            unitIndex: PracticePathCatalog.practices.count,
+                            unitIndex: PracticePathCatalog.practices(for: course.id).count,
                             weekNumber: week.week,
                             kind: .checkpoint,
                             title: exam.title,
@@ -142,14 +148,14 @@ struct LearnPathView: View {
                 }
                 if profile.launchFirstLesson {
                     profile.launchFirstLesson = false
-                    if let test = SkillTestCatalog.blockTests.first(where: { test in
-                        PracticePathCatalog.practices.prefix(test.afterLessonCount).allSatisfy { practice in
+                    if let test = SkillTestCatalog.blockTests(for: course.id).first(where: { test in
+                        PracticePathCatalog.practices(for: course.id).prefix(test.afterLessonCount).allSatisfy { practice in
                             guard let unit = units.first(where: { $0.weekNumber == practice.weekNumber }) else { return false }
                             return gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
                         } && !gameStore.isBlockTestCleared(courseId: course.id, test: test)
                     }) {
                         openBlockTest(test)
-                    } else if let exam = ModuleExamCatalog.exams.first(where: { exam in
+                    } else if let exam = ModuleExamCatalog.exams(for: course.id).first(where: { exam in
                         exam.practices.allSatisfy { practice in
                             guard let unit = units.first(where: { $0.weekNumber == practice.weekNumber }) else { return false }
                             return gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
@@ -185,10 +191,11 @@ struct LearnPathView: View {
                     Text("\(gameStore.streak)")
                         .font(.headline.bold())
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 6)
-                .background(Color.white.opacity(0.16))
+                .background(.ultraThinMaterial)
+                .background(Color.white.opacity(0.28))
                 .clipShape(Capsule())
             }
             .buttonStyle(.plain)
@@ -198,17 +205,19 @@ struct LearnPathView: View {
                 Text("\(gameStore.xp)")
                     .font(.headline.bold())
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(GameTheme.ink)
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
-            .background(Color.white.opacity(0.16))
+                    .background(.ultraThinMaterial)
+                    .background(Color.white.opacity(0.28))
             .clipShape(Capsule())
             Button { showLeaderboard = true } label: {
                 Image(systemName: "trophy.fill")
                     .foregroundStyle(GameTheme.gold)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 6)
-                    .background(Color.white.opacity(0.16))
+                    .background(.ultraThinMaterial)
+                .background(Color.white.opacity(0.28))
                     .clipShape(Capsule())
             }
             .buttonStyle(.plain)
@@ -223,26 +232,26 @@ struct LearnPathView: View {
     private var levelProgressCircle: some View {
         ZStack {
             Circle()
-                .stroke(Color.white.opacity(0.28), lineWidth: 4)
+                .stroke(GameTheme.ink.opacity(0.18), lineWidth: 4)
             Circle()
                 .trim(from: 0, to: progressFill)
-                .stroke(Color.white, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                .stroke(Color(red: 0.08, green: 0.40, blue: 0.46), style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Text(activeLevel)
                 .font(.system(size: 13, weight: .heavy, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
         }
         .frame(width: 42, height: 42)
         .accessibilityLabel("\(activeLevel) progress \(levelProgressPercent) percent")
     }
 
     private func levelReached(_ level: String) -> Bool {
-        let practices = PracticePathCatalog.practices.filter { $0.level == level }
+        let practices = PracticePathCatalog.practices(for: course.id).filter { $0.level == level }
         let practicesClear = practices.allSatisfy { practice in
             guard let unit = units.first(where: { $0.weekNumber == practice.weekNumber }) else { return false }
             return gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
         }
-        let examClear = ModuleExamCatalog.exam(for: level).map { moduleExamPassed($0) } ?? true
+        let examClear = ModuleExamCatalog.exam(for: level, courseId: course.id).map { moduleExamPassed($0) } ?? true
         return !practices.isEmpty && practicesClear && examClear
     }
 

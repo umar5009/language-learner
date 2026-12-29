@@ -17,7 +17,7 @@ struct LeaderboardView: View {
 
     private var entries: [LeaderboardEntry] {
         var items: [LeaderboardEntry] = []
-        for practice in PracticePathCatalog.practices {
+        for practice in PracticePathCatalog.practices(for: course.id) {
             let testId = SkillTestCatalog.lessonTestId(for: practice)
             guard let result = gameStore.testResult(courseId: course.id, testId: testId) else { continue }
             items.append(
@@ -31,7 +31,7 @@ struct LeaderboardView: View {
                 )
             )
         }
-        for test in SkillTestCatalog.blockTests {
+        for test in SkillTestCatalog.blockTests(for: course.id) {
             guard let result = gameStore.testResult(courseId: course.id, testId: test.id) else { continue }
             items.append(
                 LeaderboardEntry(
@@ -44,7 +44,7 @@ struct LeaderboardView: View {
                 )
             )
         }
-        for exam in ModuleExamCatalog.exams {
+        for exam in ModuleExamCatalog.exams(for: course.id) {
             guard let result = gameStore.testResult(courseId: course.id, testId: exam.id) else { continue }
             items.append(
                 LeaderboardEntry(
@@ -65,7 +65,7 @@ struct LeaderboardView: View {
 
     private var latest: LeaderboardEntry? {
         var found: LeaderboardEntry?
-        for practice in PracticePathCatalog.practices {
+        for practice in PracticePathCatalog.practices(for: course.id) {
             let testId = SkillTestCatalog.lessonTestId(for: practice)
             if let result = gameStore.testResult(courseId: course.id, testId: testId) {
                 found = LeaderboardEntry(
@@ -77,7 +77,7 @@ struct LeaderboardView: View {
                     kind: "Lesson"
                 )
             }
-            if let test = SkillTestCatalog.blockTest(containing: practice),
+            if let test = SkillTestCatalog.blockTest(containing: practice, courseId: course.id),
                let result = gameStore.testResult(courseId: course.id, testId: test.id) {
                 found = LeaderboardEntry(
                     id: test.id,
@@ -88,7 +88,7 @@ struct LeaderboardView: View {
                     kind: "3 lessons"
                 )
             }
-            if let exam = ModuleExamCatalog.exam(after: practice),
+            if let exam = ModuleExamCatalog.exam(after: practice, courseId: course.id),
                let result = gameStore.testResult(courseId: course.id, testId: exam.id) {
                 found = LeaderboardEntry(
                     id: exam.id,
@@ -111,7 +111,7 @@ struct LeaderboardView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color(red: 0.90, green: 0.95, blue: 0.93).ignoresSafeArea()
+                OwlCanvasBackground()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         marksFront
@@ -153,8 +153,7 @@ struct LeaderboardView: View {
             }
         }
         .padding(14)
-        .background(Color.white.opacity(0.94))
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .owlGlassCard(radius: 20)
     }
 
     private var ranking: some View {
@@ -168,8 +167,7 @@ struct LeaderboardView: View {
                     .foregroundStyle(Color(red: 0.32, green: 0.42, blue: 0.44))
                     .padding(14)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.white.opacity(0.94))
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .owlGlassCard(radius: 16)
             } else {
                 ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
                     HStack(spacing: 12) {
@@ -197,8 +195,7 @@ struct LeaderboardView: View {
                         }
                     }
                     .padding(12)
-                    .background(Color.white.opacity(0.94))
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .owlGlassCard(radius: 16)
                 }
             }
         }
@@ -219,7 +216,7 @@ struct LeaderboardView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
-        .background(Color(red: 0.95, green: 0.97, blue: 0.96))
+        .background(Color.white.opacity(0.28))
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }

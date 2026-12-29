@@ -30,7 +30,7 @@ struct StreakRewardView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            OwlCanvasBackground()
             StreakSparkles(active: sparkle)
 
             VStack(spacing: 0) {
@@ -55,7 +55,7 @@ struct StreakRewardView: View {
                         championCard
                         Text("You're building an amazing habit.\nConsistency today, fluency tomorrow.")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.78))
+                            .foregroundStyle(GameTheme.ink.opacity(0.78))
                             .multilineTextAlignment(.center)
                             .padding(.top, 4)
                         keepPracticingButton
@@ -65,7 +65,7 @@ struct StreakRewardView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
         .onAppear {
             AnswerSoundPlayer.shared.playStreak()
             shownStreak = max(streak - (practiced.contains(GameStore.dayStamp()) ? 1 : 0), 0)
@@ -94,7 +94,7 @@ struct StreakRewardView: View {
                 Button(action: onKeepPracticing) {
                     Image(systemName: "chevron.left")
                         .font(.title3.bold())
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                         .frame(width: 36, height: 36)
                 }
                 .buttonStyle(.plain)
@@ -104,7 +104,7 @@ struct StreakRewardView: View {
             Spacer()
             Text("Streak Reward")
                 .font(.headline.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
             Spacer()
             Image(systemName: "flame.fill")
                 .font(.title2)
@@ -157,7 +157,7 @@ struct StreakRewardView: View {
         VStack(spacing: 8) {
             Text("You're on a \(streak)-day streak!")
                 .font(.title.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .multilineTextAlignment(.center)
             Text("Keep it going!")
                 .font(.title3.bold())
@@ -175,7 +175,7 @@ struct StreakRewardView: View {
             }
             Text("Practice every day to build your language skills and earn rewards.")
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 18)
         }
@@ -214,7 +214,7 @@ struct StreakRewardView: View {
                     .foregroundStyle(Color(red: 0.98, green: 0.78, blue: 0.28))
                 Text("\(max(streak, 0)) days in a row!")
                     .font(.subheadline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                 HStack(spacing: 6) {
                     Image(systemName: "sparkle")
                     Text("Milestones unlock bigger rewards.")
@@ -222,15 +222,15 @@ struct StreakRewardView: View {
                         .minimumScaleFactor(0.8)
                 }
                 .font(.caption)
-                .foregroundStyle(.white.opacity(0.62))
+                .foregroundStyle(GameTheme.ink.opacity(0.62))
             }
             Spacer()
             Image(systemName: "chevron.right")
                 .font(.caption.bold())
-                .foregroundStyle(.white.opacity(0.45))
+                .foregroundStyle(GameTheme.ink.opacity(0.45))
         }
         .padding(16)
-        .background(Color.white.opacity(0.06))
+        .background(Color.white.opacity(0.55))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
@@ -239,7 +239,7 @@ struct StreakRewardView: View {
             HStack {
                 Text(monthDate.formatted(.dateTime.month(.wide).year()))
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                 Spacer()
                 Button { monthOffset -= 1 } label: {
                     Image(systemName: "chevron.left")
@@ -249,13 +249,13 @@ struct StreakRewardView: View {
                 }
                 .disabled(monthOffset >= 0)
             }
-            .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
 
             HStack {
                 ForEach(["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], id: \.self) { day in
                     Text(day)
                         .font(.caption.bold())
-                        .foregroundStyle(.white.opacity(0.55))
+                        .foregroundStyle(GameTheme.ink.opacity(0.55))
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -267,7 +267,7 @@ struct StreakRewardView: View {
                         let practised = practiced.contains(stamp)
                         Text("\(Calendar.current.component(.day, from: day))")
                             .font(.subheadline.bold())
-                            .foregroundStyle(practised ? .black : .white.opacity(0.55))
+                            .foregroundStyle(practised ? .black : GameTheme.ink.opacity(0.55))
                             .frame(width: 34, height: 34)
                             .background(practised ? Color.orange : Color.clear)
                             .clipShape(Circle())
@@ -278,7 +278,7 @@ struct StreakRewardView: View {
             }
         }
         .padding(16)
-        .background(Color.white.opacity(0.06))
+        .background(Color.white.opacity(0.55))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
@@ -293,13 +293,7 @@ struct StreakRewardView: View {
             .foregroundStyle(Color(red: 0.18, green: 0.12, blue: 0.04))
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
-            .background(
-                LinearGradient(
-                    colors: [Color(red: 1.0, green: 0.86, blue: 0.38), Color(red: 0.96, green: 0.68, blue: 0.16)],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-            )
+            .owlGlassButton(radius: 24)
             .clipShape(Capsule())
         }
         .buttonStyle(.plain)

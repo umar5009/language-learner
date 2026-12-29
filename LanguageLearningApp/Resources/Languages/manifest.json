@@ -44,9 +44,9 @@
     "name": "Swedish",
     "flagEmoji": "🇸🇪",
     "institute": "LinguaPath Swedish",
-    "framework": "CEFR Pre-A1 → C2",
-    "description": "Practice course in Swedish: alphabets to debate, grouped by A1 through C2.",
+    "framework": "CEFR A0 → C2",
+    "description": "Full Swedish course from A0 alphabet and sounds through C2 precision, following the A0–C2 content plan.",
     "fileName": "swedish.json",
-    "weekCount": 24
+    "weekCount": 70
   }
 ]

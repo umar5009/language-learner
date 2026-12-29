@@ -44,6 +44,7 @@ struct ListeningPracticeView: View {
             }
         }
         .padding()
+        .background(OwlCanvasBackground())
         .navigationTitle(profile.text(.listeningExam))
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { voice.stop() }
@@ -84,9 +85,8 @@ struct ListeningPracticeView: View {
                 .font(.body.bold())
                 .frame(maxWidth: .infinity)
                 .padding()
-                .background(playCount >= maxPlays && !voice.isSpeaking ? Color.gray.opacity(0.35) : Color.accentColor)
-                .foregroundStyle(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .owlGlassButton(radius: 12, enabled: !(playCount >= maxPlays && !voice.isSpeaking))
+                .foregroundStyle(GameTheme.ink)
             }
             .disabled(playCount >= maxPlays && !voice.isSpeaking)
 
@@ -106,8 +106,8 @@ struct ListeningPracticeView: View {
                     .font(.body.bold())
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(playCount == 0 ? Color.gray.opacity(0.35) : Color.gray.opacity(0.15))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .owlGlassButton(radius: 12, enabled: playCount > 0)
+                    .foregroundStyle(GameTheme.ink)
             }
             .disabled(playCount == 0)
         }
@@ -134,8 +134,11 @@ struct ListeningPracticeView: View {
                         }
                     }
                     .padding()
-                    .background(answers[questionIndex] == index ? Color.accentColor.opacity(0.15) : Color.gray.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .owlGlassButton(radius: 10, enabled: true)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(answers[questionIndex] == index ? GameTheme.path : Color.clear, lineWidth: 2)
+                    )
                 }
                 .foregroundStyle(.primary)
             }
@@ -153,9 +156,8 @@ struct ListeningPracticeView: View {
                     .font(.body.bold())
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(answers[questionIndex] == nil ? Color.gray.opacity(0.4) : Color.accentColor)
-                    .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .owlGlassButton(radius: 12, enabled: answers[questionIndex] != nil)
+                    .foregroundStyle(GameTheme.ink)
             }
             .disabled(answers[questionIndex] == nil)
         }
@@ -231,8 +233,8 @@ struct ListeningPracticeView: View {
                         .font(.body.bold())
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.accentColor)
-                        .foregroundStyle(.white)
+                        .owlGlassButton(radius: 12)
+                        .foregroundStyle(GameTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .disabled(saved)

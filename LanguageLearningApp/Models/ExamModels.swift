@@ -225,9 +225,10 @@ struct OfficialExamResult: Codable, Hashable {
 /// Maps skill percents to the official scoring system of each language test.
 enum ExamScoreMapper {
     static func cefrBase(from levelLabel: String) -> String {
-        for key in ["C2", "C1", "B2", "B1", "A2", "A1"] where levelLabel.contains(key) {
+        for key in ["C2", "C1", "B2", "B1", "A2", "A1", "A0"] where levelLabel.contains(key) {
             return key
         }
+        if levelLabel.localizedCaseInsensitiveContains("Pre-A1") { return "A0" }
         return "A1"
     }
 

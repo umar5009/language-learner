@@ -5,6 +5,25 @@ enum ModuleExamBank {
         switch courseId {
         case "swedish":
             switch level {
+            case "A0":
+                return [
+        ModuleExamPrompt(skill: .listening, prompt: "Which letter do you hear?", speakText: "Å.", answer: "Å", wrong: ["A", "O", "Ä"], hint: "Listen, then choose"),
+        ModuleExamPrompt(skill: .listening, prompt: "Which letter do you hear?", speakText: "Ö.", answer: "Ö", wrong: ["O", "Ä", "U"], hint: "Listen, then choose"),
+        ModuleExamPrompt(skill: .listening, prompt: "What does the speaker say?", speakText: "Hej.", answer: "Hello", wrong: ["Goodbye", "Thanks", "Please"], hint: "Listen, then choose"),
+        ModuleExamPrompt(skill: .listening, prompt: "What number do you hear?", speakText: "Tre.", answer: "Three", wrong: ["Two", "Four", "Ten"], hint: "Listen, then choose"),
+        ModuleExamPrompt(skill: .reading, prompt: "Card: Jag heter Lea. What is the name?", speakText: "Card: Jag heter Lea. What is the name?", answer: "Lea", wrong: ["Hej", "Tack", "Sverige"], hint: "Read, then choose"),
+        ModuleExamPrompt(skill: .reading, prompt: "Sign: Röd. What colour is it?", speakText: "Sign: Röd. What colour is it?", answer: "Red", wrong: ["Blue", "Green", "Yellow"], hint: "Read, then choose"),
+        ModuleExamPrompt(skill: .reading, prompt: "Note: Måndag. Which day is it?", speakText: "Note: Måndag. Which day is it?", answer: "Monday", wrong: ["Sunday", "Friday", "Tuesday"], hint: "Read, then choose"),
+        ModuleExamPrompt(skill: .reading, prompt: "Word: Sverige. What does it mean?", speakText: "Word: Sverige. What does it mean?", answer: "Sweden", wrong: ["Swedish", "Stockholm", "Norway"], hint: "Read, then choose"),
+        ModuleExamPrompt(skill: .writing, prompt: "Write the Swedish for: hello", speakText: "Hej", answer: "Hej", wrong: [], hint: "Write the answer"),
+        ModuleExamPrompt(skill: .writing, prompt: "Write the Swedish for: thank you", speakText: "Tack", answer: "Tack", wrong: [], hint: "Write the answer"),
+        ModuleExamPrompt(skill: .writing, prompt: "Write the Swedish letter after A", speakText: "B", answer: "B", wrong: [], hint: "Write the letter"),
+        ModuleExamPrompt(skill: .writing, prompt: "Write the Swedish for: one", speakText: "Ett", answer: "Ett", wrong: [], hint: "Write the answer"),
+        ModuleExamPrompt(skill: .speaking, prompt: "Hej", speakText: "Hej", answer: "Hej", wrong: [], hint: "Say hello"),
+        ModuleExamPrompt(skill: .speaking, prompt: "Tack", speakText: "Tack", answer: "Tack", wrong: [], hint: "Say thank you"),
+        ModuleExamPrompt(skill: .speaking, prompt: "Å", speakText: "Å", answer: "Å", wrong: [], hint: "Say the letter"),
+        ModuleExamPrompt(skill: .speaking, prompt: "Jag heter Lea", speakText: "Jag heter Lea", answer: "Jag heter Lea", wrong: [], hint: "Say your name"),
+                ]
             case "A1":
                 return [
         ModuleExamPrompt(skill: .listening, prompt: "What does the speaker say?", speakText: "God morgon.", answer: "Good morning", wrong: ["Good night", "Goodbye", "Thank you"], hint: "Listen, then choose"),

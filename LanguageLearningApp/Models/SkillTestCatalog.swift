@@ -12,7 +12,11 @@ struct BlockSkillTest: Identifiable, Hashable {
 
 enum SkillTestCatalog {
     static var blockTests: [BlockSkillTest] {
-        let practices = PracticePathCatalog.practices
+        blockTests(for: UserProfileStore.shared.selectedCourseId)
+    }
+
+    static func blockTests(for courseId: String?) -> [BlockSkillTest] {
+        let practices = PracticePathCatalog.practices(for: courseId)
         var tests: [BlockSkillTest] = []
         var count = 3
         while count <= practices.count {
@@ -31,12 +35,12 @@ enum SkillTestCatalog {
         return tests
     }
 
-    static func blockTest(afterLessonCount: Int) -> BlockSkillTest? {
-        blockTests.first { $0.afterLessonCount == afterLessonCount }
+    static func blockTest(afterLessonCount: Int, courseId: String? = nil) -> BlockSkillTest? {
+        blockTests(for: courseId ?? UserProfileStore.shared.selectedCourseId).first { $0.afterLessonCount == afterLessonCount }
     }
 
-    static func blockTest(containing practice: PracticeItem) -> BlockSkillTest? {
-        blockTests.first { $0.practices.contains(practice) && $0.practices.last?.id == practice.id }
+    static func blockTest(containing practice: PracticeItem, courseId: String? = nil) -> BlockSkillTest? {
+        blockTests(for: courseId ?? UserProfileStore.shared.selectedCourseId).first { $0.practices.contains(practice) && $0.practices.last?.id == practice.id }
     }
 
     static func lessonTestId(for practice: PracticeItem) -> String {

@@ -74,7 +74,7 @@ struct DrillItem: Identifiable, Hashable {
 
 enum LessonPathBuilder {
     static func units(for course: LanguageCourse) -> [LessonUnit] {
-        PracticePathCatalog.practices.enumerated().compactMap { index, practice in
+        PracticePathCatalog.practices(for: course.id).enumerated().compactMap { index, practice in
             guard let week = course.weeks.first(where: { $0.week == practice.weekNumber }) else { return nil }
             let unitIndex = index + 1
             let ageBand = UserProfileStore.shared.ageBand
@@ -139,7 +139,7 @@ enum LessonPathBuilder {
     }
 
     static func isBeginnerLevel(week: CourseWeek, unitIndex: Int) -> Bool {
-        unitIndex <= 1 || week.week == 1 || ExamScoreMapper.cefrBase(from: week.level) == "A1" && week.week <= 2
+        unitIndex <= 1 || week.week == 1 || ExamScoreMapper.cefrBase(from: week.level) == "A0" || (ExamScoreMapper.cefrBase(from: week.level) == "A1" && week.week <= 2)
     }
 
     static func stageBoxLimit(week: CourseWeek, unitIndex: Int) -> Int {
@@ -176,7 +176,7 @@ enum LessonPathBuilder {
     }
 
     static func lessonTestDrills(week: CourseWeek, course: LanguageCourse, unitIndex: Int, node: LessonNode) -> [DrillItem] {
-        let practiceIndex = PracticePathCatalog.index(forWeek: week.week).map { $0 + 1 } ?? unitIndex
+        let practiceIndex = PracticePathCatalog.index(forWeek: week.week, courseId: course.id).map { $0 + 1 } ?? unitIndex
         let testNode = LessonNode(
             id: "\(node.id)-lesson-test",
             unitIndex: practiceIndex,
@@ -195,7 +195,7 @@ enum LessonPathBuilder {
         var items: [DrillItem] = []
         for practice in test.practices {
             guard let week = course.weeks.first(where: { $0.week == practice.weekNumber }) else { continue }
-            let unitIndex = (PracticePathCatalog.index(forWeek: practice.weekNumber) ?? 0) + 1
+            let unitIndex = (PracticePathCatalog.index(forWeek: practice.weekNumber, courseId: course.id) ?? 0) + 1
             let node = LessonNode(
                 id: "\(test.nodeId)-w\(practice.weekNumber)",
                 unitIndex: unitIndex,
@@ -211,7 +211,7 @@ enum LessonPathBuilder {
 
     /// One city lesson: this city's level only, with each target used once.
     static func cityDrills(week: CourseWeek, course: LanguageCourse, unitIndex: Int, node: LessonNode) -> [DrillItem] {
-        let practiceIndex = PracticePathCatalog.index(forWeek: week.week).map { $0 + 1 } ?? unitIndex
+        let practiceIndex = PracticePathCatalog.index(forWeek: week.week, courseId: course.id).map { $0 + 1 } ?? unitIndex
         let band = CourseStartCatalog.band(unitIndex: practiceIndex, ageBand: UserProfileStore.shared.ageBand)
         let lang = GrammarCoach.languageCode(forCourseId: course.id)
         let raw: [DrillItem]
@@ -659,7 +659,8 @@ enum LessonPathBuilder {
     }
 
     static func placementDrills(for course: LanguageCourse) -> [DrillItem] {
-        let weeks = [2, 5, 7, 9, 10, 11].compactMap { number in course.weeks.first { $0.week == number } }
+        let sampleWeeks = course.id == "swedish" ? [2, 12, 22, 32, 42, 52, 62] : [2, 5, 7, 9, 10, 11]
+        let weeks = sampleWeeks.compactMap { number in course.weeks.first { $0.week == number } }
         let source = weeks.isEmpty ? Array(course.weeks.prefix(3)) : weeks
         var items: [DrillItem] = []
         for week in source {

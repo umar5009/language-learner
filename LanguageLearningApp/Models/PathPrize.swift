@@ -28,8 +28,8 @@ enum PathPrizeCatalog {
         var prizes: [PathPrize] = []
         var index = 0
         for unit in LessonPathBuilder.units(for: course) {
-            guard let practice = PracticePathCatalog.practice(forWeek: unit.weekNumber),
-                  PracticePathCatalog.isLastPracticeOfLevel(practice),
+            guard let practice = PracticePathCatalog.practice(forWeek: unit.weekNumber, courseId: course.id),
+                  PracticePathCatalog.isLastPracticeOfLevel(practice, courseId: course.id),
                   let node = unit.nodes.last else { continue }
             prizes.append(
                 PathPrize(

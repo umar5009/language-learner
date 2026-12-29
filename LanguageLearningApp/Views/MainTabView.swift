@@ -30,10 +30,15 @@ struct MainTabView: View {
 
                     tabBar
                 }
-                .background(GameTheme.bg.ignoresSafeArea())
-                .preferredColorScheme(.dark)
+                .background(OwlCanvasBackground())
+                .preferredColorScheme(.light)
             } else {
-                ContentUnavailableView(profile.text(.noCourseLoaded), systemImage: "exclamationmark.triangle")
+                ContentUnavailableView(
+                    profile.text(.noCourseLoaded),
+                    systemImage: "exclamationmark.triangle",
+                    description: Text(dataStore.loadError ?? "")
+                )
+                .background(OwlCanvasBackground())
             }
         }
     }
@@ -49,22 +54,26 @@ struct MainTabView: View {
         .padding(.horizontal, 8)
         .padding(.top, 8)
         .padding(.bottom, 6)
-        .background(GameTheme.bgElevated)
+        .background(.ultraThinMaterial)
+        .background(Color.white.opacity(0.42))
     }
 
     private func tabButton(_ value: GameTab, icon: String, title: String) -> some View {
-        Button {
+        let selected = tab == value
+        let tint = selected ? GameTheme.ink : Color(red: 0.08, green: 0.28, blue: 0.32)
+        return Button {
             tab = value
         } label: {
             VStack(spacing: 4) {
                 Image(systemName: icon)
-                    .font(.title3)
+                    .font(.title3.weight(.bold))
                 Text(title)
                     .font(.caption2.bold())
             }
-            .foregroundStyle(tab == value ? GameTheme.path : GameTheme.muted)
+            .foregroundStyle(tint)
             .frame(maxWidth: .infinity)
         }
+        .buttonStyle(.plain)
     }
 }
 

@@ -15,12 +15,12 @@ struct GameProfileView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                GameTheme.bg.ignoresSafeArea()
+                OwlCanvasBackground()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Text(profile.text(.youTab))
                             .font(.largeTitle.bold())
-                            .foregroundStyle(GameTheme.text)
+                            .foregroundStyle(GameTheme.ink)
 
                         HStack(spacing: 10) {
                             Button { showStreak = true } label: {
@@ -41,38 +41,36 @@ struct GameProfileView: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text("Your look")
                                         .font(.headline)
-                                        .foregroundStyle(GameTheme.text)
+                                        .foregroundStyle(GameTheme.ink)
                                     Text("Choose skin tone and clothes")
                                         .font(.caption)
-                                        .foregroundStyle(GameTheme.muted)
+                                        .foregroundStyle(GameTheme.ink.opacity(0.68))
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right")
-                                    .foregroundStyle(GameTheme.muted)
+                                    .foregroundStyle(GameTheme.ink.opacity(0.55))
                             }
                             .padding()
-                            .background(GameTheme.card)
-                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .owlGlassCard(radius: 16)
                         }
                         .buttonStyle(.plain)
 
                         achievementRow
 
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(course.name).font(.title3.bold()).foregroundStyle(GameTheme.text)
+                            Text(course.name).font(.title3.bold()).foregroundStyle(GameTheme.ink)
                             Text("\(profile.text(.currentLevel)): \(progressStore.currentLevel(languageId: course.id, course: course))")
-                                .foregroundStyle(GameTheme.muted)
+                                .foregroundStyle(GameTheme.ink.opacity(0.68))
                             let ids = LessonPathBuilder.orderedNodeIds(for: course)
                             let done = gameStore.completedCount(courseId: course.id, nodeIds: ids)
                             ProgressView(value: Double(done), total: Double(max(ids.count, 1)))
                                 .tint(GameTheme.path)
                             Text("\(done)/\(ids.count) \(profile.text(.lessonsDone))")
                                 .font(.caption)
-                                .foregroundStyle(GameTheme.muted)
+                                .foregroundStyle(GameTheme.ink.opacity(0.68))
                         }
                         .padding()
-                        .background(GameTheme.card)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .owlGlassCard(radius: 16)
 
                         Button { showLeaderboard = true } label: {
                             labelRow("Leaderboard", icon: "trophy.fill")
@@ -123,7 +121,7 @@ struct GameProfileView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text("Achievements")
                 .font(.headline)
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
                     ForEach(badges, id: \.0) { badge in
@@ -131,7 +129,7 @@ struct GameProfileView: View {
                             AchievementBadgeIcon(symbol: badge.2, tint: badge.3, locked: !unlocked.contains(badge.0))
                             Text(badge.1)
                                 .font(.caption2)
-                                .foregroundStyle(GameTheme.muted)
+                                .foregroundStyle(GameTheme.ink.opacity(0.68))
                                 .frame(width: 72)
                                 .multilineTextAlignment(.center)
                         }
@@ -140,8 +138,7 @@ struct GameProfileView: View {
             }
         }
         .padding()
-        .background(GameTheme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .owlGlassCard(radius: 16)
     }
 
     private func statBox(_ title: String, _ value: String, icon: String? = nil, image: String? = nil, tint: Color) -> some View {
@@ -154,24 +151,22 @@ struct GameProfileView: View {
             } else if let icon {
                 Image(systemName: icon).foregroundStyle(tint)
             }
-            Text(value).font(.title2.bold().monospacedDigit()).foregroundStyle(GameTheme.text)
-            Text(title).font(.caption).foregroundStyle(GameTheme.muted)
+            Text(value).font(.title2.bold().monospacedDigit()).foregroundStyle(GameTheme.ink)
+            Text(title).font(.caption).foregroundStyle(GameTheme.ink.opacity(0.68))
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
-        .background(GameTheme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .owlGlassCard(radius: 16)
     }
 
     private func labelRow(_ title: String, icon: String) -> some View {
         HStack {
             Label(title, systemImage: icon)
-                .foregroundStyle(GameTheme.text)
+                .foregroundStyle(GameTheme.ink)
             Spacer()
-            Image(systemName: "chevron.right").foregroundStyle(GameTheme.muted)
+            Image(systemName: "chevron.right").foregroundStyle(GameTheme.ink.opacity(0.55))
         }
         .padding()
-        .background(GameTheme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .owlGlassCard(radius: 14)
     }
 }

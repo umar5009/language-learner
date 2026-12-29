@@ -33,15 +33,29 @@ struct OnboardingView: View {
         (20, "Intense", "20 minutes a day")
     ]
 
-    private let levelChoices: [(id: String, title: String, detail: String)] = [
-        ("a1", "A1 · Beginner", "Letters, words, then greetings and food"),
-        ("a2", "A2 · Elementary", "Daily routine and places in town"),
-        ("b1", "B1 · Intermediate", "Plans and the past"),
-        ("b2", "B2 · Upper intermediate", "Opinions and reasons"),
-        ("c1", "C1 · Advanced", "Work, study, and longer reasons"),
-        ("c2", "C2 · Mastery", "Nuance, debate, and precise opinions"),
-        ("find", "Find my level", "A short test. The app chooses A1 to C2 for you")
-    ]
+    private var levelChoices: [(id: String, title: String, detail: String)] {
+        if selectedCourseId == "swedish" {
+            return [
+                ("a0", "A0 · Absolute beginner", "Alphabet, sounds, then first words"),
+                ("a1", "A1 · Beginner", "Introducing yourself and everyday topics"),
+                ("a2", "A2 · Elementary", "People, health, travel, and plans"),
+                ("b1", "B1 · Intermediate", "Work, news, opinions, and problems"),
+                ("b2", "B2 · Upper intermediate", "Discussion, media, and argument"),
+                ("c1", "C1 · Advanced", "Academic, professional, and nuanced Swedish"),
+                ("c2", "C2 · Mastery", "Precision, style, and near-native use"),
+                ("find", "Find my level", "A short test. The app chooses A0 to C2 for you")
+            ]
+        }
+        return [
+            ("a1", "A1 · Beginner", "Letters, words, then greetings and food"),
+            ("a2", "A2 · Elementary", "Daily routine and places in town"),
+            ("b1", "B1 · Intermediate", "Plans and the past"),
+            ("b2", "B2 · Upper intermediate", "Opinions and reasons"),
+            ("c1", "C1 · Advanced", "Work, study, and longer reasons"),
+            ("c2", "C2 · Mastery", "Nuance, debate, and precise opinions"),
+            ("find", "Find my level", "A short test. The app chooses A1 to C2 for you")
+        ]
+    }
 
     var body: some View {
         ZStack {
@@ -60,7 +74,7 @@ struct OnboardingView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
         .onAppear {
             if selectedUI.isEmpty {
                 selectedUI = RegionalLanguage.matching(code: profile.uiLanguageCode).code
@@ -75,7 +89,7 @@ struct OnboardingView: View {
         HStack(spacing: 8) {
             ForEach(0..<stepCount, id: \.self) { index in
                 Capsule()
-                    .fill(step >= index ? Color(red: 0.45, green: 0.62, blue: 0.98) : Color.white.opacity(0.18))
+                    .fill(step >= index ? Color(red: 0.08, green: 0.40, blue: 0.46) : Color.white.opacity(0.45))
                     .frame(height: 6)
             }
         }
@@ -201,7 +215,7 @@ struct OnboardingView: View {
             if let placedLevel {
                 Text("The app placed you at \(CourseStartCatalog.displayName(for: placedLevel)) · \(placementPercent)%")
                     .font(GameTheme.body(15))
-                    .foregroundStyle(Color.white.opacity(0.78))
+                    .foregroundStyle(GameTheme.ink.opacity(0.78))
                     .padding(.horizontal, 22)
                     .padding(.bottom, 8)
             }
@@ -235,7 +249,7 @@ struct OnboardingView: View {
                     onSessionFinished: { correct, total in
                         let percent = total == 0 ? 0 : Int((Double(correct) / Double(total) * 100).rounded())
                         placementPercent = percent
-                        placedLevel = CourseStartCatalog.level(forPlacementPercent: percent)
+                        placedLevel = CourseStartCatalog.level(forPlacementPercent: percent, courseId: selectedCourseId)
                     }
                 )
             }
@@ -270,11 +284,11 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(GameTheme.display(34))
-                .foregroundStyle(.white)
+                .foregroundStyle(GameTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text(subtitle)
                 .font(GameTheme.body(16))
-                .foregroundStyle(Color.white.opacity(0.62))
+                .foregroundStyle(GameTheme.ink.opacity(0.7))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 22)
@@ -298,11 +312,11 @@ struct OnboardingView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title)
                         .font(GameTheme.title(18))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(GameTheme.ink)
                     if !detail.isEmpty {
                         Text(detail)
                             .font(GameTheme.body(15))
-                            .foregroundStyle(Color.white.opacity(0.55))
+                            .foregroundStyle(GameTheme.ink.opacity(0.65))
                     }
                 }
                 Spacer()
@@ -314,7 +328,7 @@ struct OnboardingView: View {
             }
             .padding(.vertical, 14)
             Rectangle()
-                .fill(Color.white.opacity(0.14))
+                .fill(Color.white.opacity(0.42))
                 .frame(height: 1)
         }
         .contentShape(Rectangle())
@@ -324,11 +338,10 @@ struct OnboardingView: View {
         Button(action: action) {
             Text(title)
                 .font(GameTheme.button(18))
-                .foregroundStyle(enabled ? Color.black : Color.white.opacity(0.45))
+                .foregroundStyle(enabled ? GameTheme.ink : GameTheme.ink.opacity(0.45))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
-                .background(enabled ? Color.white : Color.white.opacity(0.16))
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .owlGlassButton(radius: 16, enabled: enabled)
         }
         .disabled(!enabled)
         .padding(.horizontal, 22)
@@ -342,18 +355,17 @@ struct OnboardingView: View {
             } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(GameTheme.ink)
                     .frame(width: 54, height: 54)
-                    .background(Color.white.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .owlGlassButton(radius: 16)
             }
             Button(action: action) {
                 Text(title)
                     .font(GameTheme.button(18))
-                    .foregroundStyle(enabled ? Color.black : Color.white.opacity(0.45))
+                    .foregroundStyle(enabled ? GameTheme.ink : GameTheme.ink.opacity(0.45))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(enabled ? Color.white : Color.white.opacity(0.16))
+                    .owlGlassButton(radius: 16, enabled: enabled)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             .disabled(!enabled)
@@ -373,7 +385,7 @@ private struct OnboardingBackdrop: View {
                 background
                 decorations(in: geo.size)
                 LinearGradient(
-                    colors: [.clear, Color.black.opacity(0.55)],
+                    colors: [.clear, Color.white.opacity(0.18)],
                     startPoint: .center,
                     endPoint: .bottom
                 )
@@ -385,27 +397,10 @@ private struct OnboardingBackdrop: View {
 
     private var background: some View {
         switch step {
-        case 0:
-            return AnyView(LinearGradient(
-                colors: [Color(red: 0.16, green: 0.18, blue: 0.48), Color(red: 0.05, green: 0.06, blue: 0.16)],
-                startPoint: .top,
-                endPoint: .bottom
-            ))
-        case 1:
-            return AnyView(Color(red: 0.16, green: 0.12, blue: 0.08))
-        case 2:
-            return AnyView(Color(red: 0.18, green: 0.14, blue: 0.06))
-        case 3:
-            return AnyView(Color(red: 0.05, green: 0.16, blue: 0.16))
-        case 4:
-            return AnyView(Color(red: 0.04, green: 0.14, blue: 0.13))
+        case 0, 1, 2, 3, 4:
+            return AnyView(GameTheme.canvasGradient)
         default:
-            return AnyView(
-                HStack(spacing: 0) {
-                    Color(red: 0.28, green: 0.10, blue: 0.10)
-                    Color(red: 0.08, green: 0.10, blue: 0.22)
-                }
-            )
+            return AnyView(GameTheme.canvasGradient)
         }
     }
 
@@ -415,9 +410,9 @@ private struct OnboardingBackdrop: View {
         case 0:
             welcomeBubbles(in: size)
         case 1:
-            giantLetters(["A", "あ", "한"], tint: Color.white.opacity(0.08), in: size)
+            giantLetters(["A", "あ", "한"], tint: GameTheme.ink.opacity(0.08), in: size)
         case 2:
-            giantLetters(["Ñ", "한", "ع"], tint: Color.white.opacity(0.10), in: size)
+            giantLetters(["Ñ", "한", "ع"], tint: GameTheme.ink.opacity(0.10), in: size)
         case 3, 4:
             circles(in: size)
         default:
@@ -468,10 +463,10 @@ private struct OnboardingBackdrop: View {
                 .offset(x: size.width * 0.18, y: size.height * 0.08)
             Text(letters[2])
                 .font(.system(size: size.width * 0.55, weight: .black, design: .rounded))
-                .foregroundStyle(Color.white.opacity(0.07))
+                .foregroundStyle(GameTheme.ink.opacity(0.08))
                 .offset(x: -size.width * 0.28, y: size.height * 0.22)
             Circle()
-                .fill(Color.black.opacity(0.28))
+                .fill(Color.white.opacity(0.16))
                 .frame(width: size.width * 1.15, height: size.width * 1.15)
                 .offset(y: size.height * 0.48)
         }
@@ -488,7 +483,7 @@ private struct OnboardingBackdrop: View {
                 .frame(width: 150, height: 150)
                 .offset(x: size.width * 0.08, y: size.height * 0.02)
             Circle()
-                .fill(Color.black.opacity(0.22))
+                .fill(Color.white.opacity(0.16))
                 .frame(width: size.width * 1.2, height: size.width * 1.2)
                 .offset(y: size.height * 0.52)
         }
@@ -500,11 +495,11 @@ private struct OnboardingBackdrop: View {
                 .fill(Color(red: 0.55, green: 0.42, blue: 0.12).opacity(0.35))
                 .frame(width: 180, height: 180)
                 .offset(x: -size.width * 0.18, y: -size.height * 0.22)
-            speechBubble("Ciao!", fill: Color.white.opacity(0.16), ink: Color.white.opacity(0.55))
+            speechBubble("Ciao!", fill: Color.white.opacity(0.55), ink: GameTheme.ink.opacity(0.7))
                 .rotationEffect(.degrees(-6))
                 .offset(x: size.width * 0.12, y: size.height * 0.02)
             Circle()
-                .fill(Color.black.opacity(0.28))
+                .fill(Color.white.opacity(0.16))
                 .frame(width: size.width * 1.15, height: size.width * 1.15)
                 .offset(y: size.height * 0.50)
         }

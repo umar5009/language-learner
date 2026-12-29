@@ -98,19 +98,19 @@ struct MatchLinesBoard: View {
             if checked && !aligned { return GameTheme.heart }
             if aligned { return GameTheme.path }
             if selected { return GameTheme.gem }
-            return Color.white.opacity(0.16)
+            return Color(red: 0.78, green: 0.84, blue: 0.82)
         }()
         let fill: Color = {
             if checked && !aligned { return GameTheme.heart.opacity(0.18) }
             if aligned { return GameTheme.path.opacity(0.18) }
-            if selected { return Color.white.opacity(0.10) }
-            return Color(red: 0.16, green: 0.19, blue: 0.24)
+            if selected { return Color.white }
+            return Color.white
         }()
 
         return Text(text)
             .font(.subheadline.weight(.semibold))
             .multilineTextAlignment(.center)
-            .foregroundStyle(.white)
+            .foregroundStyle(GameTheme.ink)
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: rowHeight, maxHeight: rowHeight)
             .background(
@@ -125,7 +125,7 @@ struct MatchLinesBoard: View {
                 if movable && !checked {
                     Image(systemName: "line.3.horizontal")
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white.opacity(0.35))
+                        .foregroundStyle(GameTheme.ink.opacity(0.35))
                         .padding(8)
                 }
             }

@@ -52,6 +52,7 @@ struct SpeakingPracticeView: View {
             }
         }
         .padding()
+        .background(OwlCanvasBackground())
         .navigationTitle(profile.text(.realtimeInterview))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -115,8 +116,8 @@ struct SpeakingPracticeView: View {
                         .font(.body.bold())
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.accentColor)
-                        .foregroundStyle(.white)
+                        .owlGlassButton(radius: 12)
+                        .foregroundStyle(GameTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
             } else {
@@ -164,9 +165,8 @@ struct SpeakingPracticeView: View {
                                 .font(.body.bold())
                                 .frame(maxWidth: .infinity)
                                 .padding()
-                                .background(liveTranscript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.gray.opacity(0.35) : Color.accentColor)
-                                .foregroundStyle(.white)
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                .owlGlassButton(radius: 12, enabled: !liveTranscript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                                .foregroundStyle(GameTheme.ink)
                         }
                         .disabled(liveTranscript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
@@ -357,8 +357,8 @@ struct SpeakingPracticeView: View {
                         .font(.body.bold())
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.accentColor)
-                        .foregroundStyle(.white)
+                        .owlGlassButton(radius: 12)
+                        .foregroundStyle(GameTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .disabled(saved)
@@ -369,8 +369,8 @@ struct SpeakingPracticeView: View {
                     Text(profile.text(.tryAgain))
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.gray.opacity(0.15))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .owlGlassButton(radius: 12)
+                        .foregroundStyle(GameTheme.ink)
                 }
             }
         }

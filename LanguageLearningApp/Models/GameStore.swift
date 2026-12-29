@@ -311,17 +311,17 @@ final class GameStore: ObservableObject {
 
     /// Starting at a later CEFR level clears the earlier cities so the first module matches that level.
     func placeAtStart(courseId: String, units: [LessonUnit], startLevel: String) {
-        let startUnit = CourseStartCatalog.startUnit(for: startLevel)
+        let startUnit = CourseStartCatalog.startUnit(for: startLevel, courseId: courseId)
         guard startUnit > 1 else { return }
         for unit in units where unit.index < startUnit {
             markLessonsCleared(courseId: courseId, nodeIds: unit.nodes.map(\.id), stars: 1)
         }
-        for test in SkillTestCatalog.blockTests where test.afterLessonCount < startUnit {
+        for test in SkillTestCatalog.blockTests(for: courseId) where test.afterLessonCount < startUnit {
             markLessonsCleared(courseId: courseId, nodeIds: [test.nodeId], stars: 1)
         }
-        for exam in ModuleExamCatalog.exams {
+        for exam in ModuleExamCatalog.exams(for: courseId) {
             guard let last = exam.practices.last,
-                  let lastIndex = PracticePathCatalog.practices.firstIndex(where: { $0.id == last.id }),
+                  let lastIndex = PracticePathCatalog.practices(for: courseId).firstIndex(where: { $0.id == last.id }),
                   lastIndex + 1 < startUnit else { continue }
             markLessonsCleared(courseId: courseId, nodeIds: [exam.nodeId], stars: 1)
         }

@@ -9,48 +9,66 @@ struct QuizHubView: View {
     @EnvironmentObject var progressStore: ProgressStore
 
     var body: some View {
-        List {
-            Section {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("\(profile.text(.level)): \(week.level)")
                         .font(.subheadline.bold())
                     Text(profile.text(.endOfWeekInterview))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(GameTheme.ink.opacity(0.68))
                     Text(profile.text(.passToUnlock))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(GameTheme.ink.opacity(0.68))
                 }
-                .padding(.vertical, 4)
-            }
+                .foregroundStyle(GameTheme.ink)
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .owlGlassCard(radius: 18)
 
-            Section(profile.text(.quizHub)) {
-                NavigationLink {
-                    QuizView(languageId: languageId, week: week)
-                } label: {
-                    quizRow(
-                        title: profile.text(.knowledgeQuiz),
-                        icon: "checkmark.circle.fill",
-                        skill: .quiz
-                    )
+                Text(profile.text(.quizHub))
+                    .font(.headline)
+                    .foregroundStyle(GameTheme.ink)
+                VStack(spacing: 0) {
+                    NavigationLink {
+                        QuizView(languageId: languageId, week: week)
+                    } label: {
+                        quizRow(
+                            title: profile.text(.knowledgeQuiz),
+                            icon: "checkmark.circle.fill",
+                            skill: .quiz
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    Divider().overlay(Color.white.opacity(0.45))
+                    NavigationLink {
+                        SpeakingPracticeView(languageId: languageId, week: week)
+                    } label: {
+                        quizRow(
+                            title: profile.text(.speakingInterview),
+                            icon: "mic.fill",
+                            skill: .speaking
+                        )
+                    }
+                    .buttonStyle(.plain)
                 }
+                .padding(.horizontal, 14)
+                .owlGlassCard(radius: 18)
 
-                NavigationLink {
-                    SpeakingPracticeView(languageId: languageId, week: week)
-                } label: {
-                    quizRow(
-                        title: profile.text(.speakingInterview),
-                        icon: "mic.fill",
-                        skill: .speaking
-                    )
+                Text(profile.text(.skillScores))
+                    .font(.headline)
+                    .foregroundStyle(GameTheme.ink)
+                VStack(spacing: 0) {
+                    scoreLine(skill: .quiz)
+                    Divider().overlay(Color.white.opacity(0.45))
+                    scoreLine(skill: .speaking)
                 }
+                .padding(.horizontal, 14)
+                .owlGlassCard(radius: 18)
             }
-
-            Section(profile.text(.skillScores)) {
-                scoreLine(skill: .quiz)
-                scoreLine(skill: .speaking)
-            }
+            .padding(16)
         }
+        .background(OwlCanvasBackground())
         .navigationTitle(profile.text(.quiz))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -62,16 +80,21 @@ struct QuizHubView: View {
             if let score = progressStore.skillScore(languageId: languageId, week: week.week, skill: skill) {
                 Text("\(score)%")
                     .font(.caption.monospacedDigit().bold())
-                    .foregroundStyle(score >= ProgressStore.passThreshold ? .green : .secondary)
+                    .foregroundStyle(score >= ProgressStore.passThreshold ? .green : GameTheme.ink.opacity(0.6))
                 if score >= ProgressStore.passThreshold {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                 }
             } else {
                 Text(profile.text(.notStarted))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(GameTheme.ink.opacity(0.6))
             }
+            Image(systemName: "chevron.right")
+                .font(.caption.bold())
+                .foregroundStyle(GameTheme.ink.opacity(0.45))
         }
+        .foregroundStyle(GameTheme.ink)
+        .padding(.vertical, 12)
     }
 
     private func scoreLine(skill: SkillKind) -> some View {
@@ -81,10 +104,12 @@ struct QuizHubView: View {
             if let score = progressStore.skillScore(languageId: languageId, week: week.week, skill: skill) {
                 Text("\(score)%")
                     .font(.body.monospacedDigit().bold())
-                    .foregroundStyle(score >= ProgressStore.passThreshold ? .green : .primary)
+                    .foregroundStyle(score >= ProgressStore.passThreshold ? .green : GameTheme.ink)
             } else {
-                Text("—").foregroundStyle(.secondary)
+                Text("—").foregroundStyle(GameTheme.ink.opacity(0.55))
             }
         }
+        .foregroundStyle(GameTheme.ink)
+        .padding(.vertical, 10)
     }
 }
