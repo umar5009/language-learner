@@ -4,7 +4,7 @@
   "flagEmoji": "🇪🇸",
   "institute": "Instituto Cervantes (Spanish Ministry of Education)",
   "framework": "CEFR Pre-A1 → C2",
-  "description": "A module course in Spanish: letters to opinions, then work, study, and debate. Each city is one module with a final test.",
+  "description": "A practice course in Spanish: alphabets, words, and everyday topics, grouped from A1 through C2.",
   "weeks": [
     {
       "week": 1,
@@ -2537,7 +2537,7 @@
     },
     {
       "week": 3,
-      "level": "A1 · Greet people",
+      "level": "A1 · Greetings",
       "title": "Saludar",
       "focus": "Greet someone, say your name, and ask a simple question.",
       "vocabulary": [
@@ -3809,7 +3809,7 @@
     },
     {
       "week": 4,
-      "level": "A1 · Food and drink",
+      "level": "A1 · Order in a restaurant",
       "title": "Comida y bebida",
       "focus": "Ask for food and drink with please and thank you.",
       "vocabulary": [
@@ -5126,7 +5126,7 @@
     },
     {
       "week": 5,
-      "level": "A1 · Family and people",
+      "level": "A1 · Family",
       "title": "Familia y personas",
       "focus": "Name family members and say who someone is.",
       "vocabulary": [
@@ -12080,6 +12080,1602 @@
           ],
           "answerIndex": 0,
           "explanation": "'de hecho' = in fact."
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "level": "A1 · Phrases",
+      "title": "Frases",
+      "focus": "Usa frases cortas del día a día.",
+      "vocabulary": [
+        {
+          "word": "Ven",
+          "translation": "come",
+          "example": "Ven aquí."
+        },
+        {
+          "word": "Espera",
+          "translation": "wait",
+          "example": "Espera un poco."
+        },
+        {
+          "word": "poco",
+          "translation": "a little",
+          "example": "Espera un poco."
+        },
+        {
+          "word": "más",
+          "translation": "more",
+          "example": "Un poco más."
+        },
+        {
+          "word": "pronto",
+          "translation": "now",
+          "example": "Ven pronto."
+        },
+        {
+          "word": "luego",
+          "translation": "then",
+          "example": "Pronto, luego espera."
+        },
+        {
+          "word": "ayuda",
+          "translation": "help",
+          "example": "Ayuda, por favor."
+        },
+        {
+          "word": "comprendo",
+          "translation": "understand",
+          "example": "Comprendo."
+        }
+      ],
+      "grammar": {
+        "title": "Frases cortas",
+        "explanation": "Una frase corta puede tener dos o tres palabras.",
+        "example": "Espera un poco."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Ven pronto.",
+          "translation": "Come now."
+        },
+        {
+          "speaker": "B",
+          "line": "Espera un poco.",
+          "translation": "Wait a little."
+        },
+        {
+          "speaker": "A",
+          "line": "Ayuda, por favor.",
+          "translation": "Help, please."
+        },
+        {
+          "speaker": "B",
+          "line": "Comprendo.",
+          "translation": "I understand."
+        }
+      ],
+      "cultureNote": "Usa frases cortas del día a día.",
+      "quiz": [
+        {
+          "question": "'Ven' → ?",
+          "options": [
+            "come",
+            "wait",
+            "a little",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Ven' = come."
+        },
+        {
+          "question": "'Espera' → ?",
+          "options": [
+            "wait",
+            "come",
+            "a little",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Espera' = wait."
+        },
+        {
+          "question": "'poco' → ?",
+          "options": [
+            "a little",
+            "come",
+            "wait",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'poco' = a little."
+        },
+        {
+          "question": "'más' → ?",
+          "options": [
+            "more",
+            "come",
+            "wait",
+            "a little"
+          ],
+          "answerIndex": 0,
+          "explanation": "'más' = more."
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "level": "A1 · Introduce yourself",
+      "title": "Preséntate",
+      "focus": "Di de dónde eres y qué hablas.",
+      "vocabulary": [
+        {
+          "word": "vengo de",
+          "translation": "come from",
+          "example": "Vengo de España."
+        },
+        {
+          "word": "vivo",
+          "translation": "live",
+          "example": "Vivo aquí."
+        },
+        {
+          "word": "estudiante",
+          "translation": "student",
+          "example": "Soy estudiante."
+        },
+        {
+          "word": "hablo",
+          "translation": "speak",
+          "example": "Hablo español."
+        },
+        {
+          "word": "idioma",
+          "translation": "language",
+          "example": "El español es un idioma."
+        },
+        {
+          "word": "país",
+          "translation": "country",
+          "example": "España es un país."
+        },
+        {
+          "word": "edad",
+          "translation": "years",
+          "example": "Mi edad es veinte."
+        },
+        {
+          "word": "un poco de español",
+          "translation": "a little Spanish",
+          "example": "Hablo un poco de español."
+        }
+      ],
+      "grammar": {
+        "title": "Vengo de",
+        "explanation": "Usa Vengo de para decir tu país.",
+        "example": "Vengo de España."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿De dónde eres?",
+          "translation": "Where are you from?"
+        },
+        {
+          "speaker": "B",
+          "line": "Vengo de España.",
+          "translation": "I come from Spain."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Hablas español?",
+          "translation": "Do you speak Spanish?"
+        },
+        {
+          "speaker": "B",
+          "line": "Hablo un poco de español.",
+          "translation": "I speak a little Spanish."
+        }
+      ],
+      "cultureNote": "Di de dónde eres y qué hablas.",
+      "quiz": [
+        {
+          "question": "'vengo de' → ?",
+          "options": [
+            "come from",
+            "live",
+            "student",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'vengo de' = come from."
+        },
+        {
+          "question": "'vivo' → ?",
+          "options": [
+            "live",
+            "come from",
+            "student",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'vivo' = live."
+        },
+        {
+          "question": "'estudiante' → ?",
+          "options": [
+            "student",
+            "come from",
+            "live",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'estudiante' = student."
+        },
+        {
+          "question": "'hablo' → ?",
+          "options": [
+            "speak",
+            "come from",
+            "live",
+            "student"
+          ],
+          "answerIndex": 0,
+          "explanation": "'hablo' = speak."
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "level": "A1 · Numbers",
+      "title": "Números",
+      "focus": "Cuenta del tres al diez.",
+      "vocabulary": [
+        {
+          "word": "tres",
+          "translation": "three",
+          "example": "Tres, por favor."
+        },
+        {
+          "word": "cuatro",
+          "translation": "four",
+          "example": "Cuatro libros."
+        },
+        {
+          "word": "seis",
+          "translation": "six",
+          "example": "Seis personas."
+        },
+        {
+          "word": "ocho",
+          "translation": "eight",
+          "example": "Ocho euros."
+        },
+        {
+          "word": "diez",
+          "translation": "ten",
+          "example": "Diez, por favor."
+        },
+        {
+          "word": "cero",
+          "translation": "zero",
+          "example": "Cero, por favor."
+        },
+        {
+          "word": "once",
+          "translation": "eleven",
+          "example": "Once personas."
+        },
+        {
+          "word": "doce",
+          "translation": "twelve",
+          "example": "Doce euros."
+        },
+        {
+          "word": "cuántos",
+          "translation": "how many",
+          "example": "¿Cuántos?"
+        }
+      ],
+      "grammar": {
+        "title": "Cuántos",
+        "explanation": "Usa Cuántos para pedir un número.",
+        "example": "¿Cuántos?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿Cuántos?",
+          "translation": "How many?"
+        },
+        {
+          "speaker": "B",
+          "line": "Seis.",
+          "translation": "Six."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Diez?",
+          "translation": "Ten?"
+        },
+        {
+          "speaker": "B",
+          "line": "No, ocho.",
+          "translation": "No, eight."
+        }
+      ],
+      "cultureNote": "Cuenta del tres al diez.",
+      "quiz": [
+        {
+          "question": "'tres' → ?",
+          "options": [
+            "three",
+            "four",
+            "six",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tres' = three."
+        },
+        {
+          "question": "'cuatro' → ?",
+          "options": [
+            "four",
+            "three",
+            "six",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'cuatro' = four."
+        },
+        {
+          "question": "'seis' → ?",
+          "options": [
+            "six",
+            "three",
+            "four",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'seis' = six."
+        },
+        {
+          "question": "'ocho' → ?",
+          "options": [
+            "eight",
+            "three",
+            "four",
+            "six"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ocho' = eight."
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "level": "A1 · Grocery",
+      "title": "Supermercado",
+      "focus": "Compra comida sencilla en una tienda.",
+      "vocabulary": [
+        {
+          "word": "arroz",
+          "translation": "rice",
+          "example": "Arroz, por favor."
+        },
+        {
+          "word": "huevos",
+          "translation": "eggs",
+          "example": "Huevos, por favor."
+        },
+        {
+          "word": "queso",
+          "translation": "cheese",
+          "example": "Queso, por favor."
+        },
+        {
+          "word": "tomate",
+          "translation": "tomato",
+          "example": "Un tomate."
+        },
+        {
+          "word": "azúcar",
+          "translation": "sugar",
+          "example": "Azúcar, por favor."
+        },
+        {
+          "word": "sal",
+          "translation": "salt",
+          "example": "Sal, por favor."
+        },
+        {
+          "word": "bolsa",
+          "translation": "bag",
+          "example": "Una bolsa, por favor."
+        },
+        {
+          "word": "precio",
+          "translation": "price",
+          "example": "¿Cuál es el precio?"
+        },
+        {
+          "word": "supermercado",
+          "translation": "shop",
+          "example": "El supermercado está abierto."
+        }
+      ],
+      "grammar": {
+        "title": "Me llevo",
+        "explanation": "Usa Me llevo cuando eliges comida.",
+        "example": "Me llevo arroz."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Me llevo arroz y queso.",
+          "translation": "I'll take rice and cheese."
+        },
+        {
+          "speaker": "B",
+          "line": "¿Una bolsa?",
+          "translation": "A bag?"
+        },
+        {
+          "speaker": "A",
+          "line": "Sí, por favor.",
+          "translation": "Yes, please."
+        },
+        {
+          "speaker": "B",
+          "line": "Aquí tiene.",
+          "translation": "Here you are."
+        }
+      ],
+      "cultureNote": "Compra comida sencilla en una tienda.",
+      "quiz": [
+        {
+          "question": "'arroz' → ?",
+          "options": [
+            "rice",
+            "eggs",
+            "cheese",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'arroz' = rice."
+        },
+        {
+          "question": "'huevos' → ?",
+          "options": [
+            "eggs",
+            "rice",
+            "cheese",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'huevos' = eggs."
+        },
+        {
+          "question": "'queso' → ?",
+          "options": [
+            "cheese",
+            "rice",
+            "eggs",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'queso' = cheese."
+        },
+        {
+          "question": "'tomate' → ?",
+          "options": [
+            "tomato",
+            "rice",
+            "eggs",
+            "cheese"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tomate' = tomato."
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "level": "A1 · Sentences",
+      "title": "Frases completas",
+      "focus": "Forma frases simples sobre casa y el día.",
+      "vocabulary": [
+        {
+          "word": "libro",
+          "translation": "book",
+          "example": "Leo un libro."
+        },
+        {
+          "word": "leo",
+          "translation": "read",
+          "example": "Leo un libro."
+        },
+        {
+          "word": "cena",
+          "translation": "dinner",
+          "example": "Cenamos."
+        },
+        {
+          "word": "comemos",
+          "translation": "eat",
+          "example": "Cenamos."
+        },
+        {
+          "word": "puerta",
+          "translation": "door",
+          "example": "Abre la puerta."
+        },
+        {
+          "word": "abre",
+          "translation": "open",
+          "example": "Ella abre la puerta."
+        },
+        {
+          "word": "ventana",
+          "translation": "window",
+          "example": "Cierra la ventana."
+        },
+        {
+          "word": "silla",
+          "translation": "chair",
+          "example": "La silla está aquí."
+        }
+      ],
+      "grammar": {
+        "title": "Yo + verbo",
+        "explanation": "Una frase simple empieza con una persona y un verbo.",
+        "example": "Leo un libro."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Leo un libro.",
+          "translation": "I am reading a book."
+        },
+        {
+          "speaker": "B",
+          "line": "Cenamos.",
+          "translation": "We are eating dinner."
+        },
+        {
+          "speaker": "A",
+          "line": "Ella abre la puerta.",
+          "translation": "She opens the door."
+        },
+        {
+          "speaker": "B",
+          "line": "La silla está aquí.",
+          "translation": "The chair is here."
+        }
+      ],
+      "cultureNote": "Forma frases simples sobre casa y el día.",
+      "quiz": [
+        {
+          "question": "'libro' → ?",
+          "options": [
+            "book",
+            "read",
+            "dinner",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'libro' = book."
+        },
+        {
+          "question": "'leo' → ?",
+          "options": [
+            "read",
+            "book",
+            "dinner",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'leo' = read."
+        },
+        {
+          "question": "'cena' → ?",
+          "options": [
+            "dinner",
+            "book",
+            "read",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'cena' = dinner."
+        },
+        {
+          "question": "'comemos' → ?",
+          "options": [
+            "eat",
+            "book",
+            "read",
+            "dinner"
+          ],
+          "answerIndex": 0,
+          "explanation": "'comemos' = eat."
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "level": "A2 · Shopping",
+      "title": "Compras",
+      "focus": "Pregunta el precio y compra una cosa.",
+      "vocabulary": [
+        {
+          "word": "comprar",
+          "translation": "buy",
+          "example": "Quiero comprar esto."
+        },
+        {
+          "word": "barato",
+          "translation": "cheap",
+          "example": "Es barato."
+        },
+        {
+          "word": "caro",
+          "translation": "expensive",
+          "example": "Es caro."
+        },
+        {
+          "word": "talla",
+          "translation": "size",
+          "example": "¿Qué talla?"
+        },
+        {
+          "word": "probarme",
+          "translation": "try on",
+          "example": "¿Puedo probarme esto?"
+        },
+        {
+          "word": "recibo",
+          "translation": "receipt",
+          "example": "El recibo, por favor."
+        },
+        {
+          "word": "comercio",
+          "translation": "store",
+          "example": "El comercio está abierto."
+        },
+        {
+          "word": "pagar",
+          "translation": "pay",
+          "example": "Quiero pagar."
+        }
+      ],
+      "grammar": {
+        "title": "Puedo",
+        "explanation": "Usa Puedo para pedir con cortesía.",
+        "example": "¿Puedo probarme esto?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿Puedo probarme esto?",
+          "translation": "Can I try it on?"
+        },
+        {
+          "speaker": "B",
+          "line": "Sí. ¿Qué talla?",
+          "translation": "Yes. Which size?"
+        },
+        {
+          "speaker": "A",
+          "line": "Es barato. Me lo llevo.",
+          "translation": "It is cheap. I'll take it."
+        },
+        {
+          "speaker": "B",
+          "line": "El recibo, por favor.",
+          "translation": "The receipt, please."
+        }
+      ],
+      "cultureNote": "Pregunta el precio y compra una cosa.",
+      "quiz": [
+        {
+          "question": "'comprar' → ?",
+          "options": [
+            "buy",
+            "cheap",
+            "expensive",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'comprar' = buy."
+        },
+        {
+          "question": "'barato' → ?",
+          "options": [
+            "cheap",
+            "buy",
+            "expensive",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'barato' = cheap."
+        },
+        {
+          "question": "'caro' → ?",
+          "options": [
+            "expensive",
+            "buy",
+            "cheap",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'caro' = expensive."
+        },
+        {
+          "question": "'talla' → ?",
+          "options": [
+            "size",
+            "buy",
+            "cheap",
+            "expensive"
+          ],
+          "answerIndex": 0,
+          "explanation": "'talla' = size."
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "level": "A2 · Asking directions",
+      "title": "Pedir indicaciones",
+      "focus": "Pregunta cómo llegar a un sitio.",
+      "vocabulary": [
+        {
+          "word": "mapa",
+          "translation": "map",
+          "example": "¿Tienes un mapa?"
+        },
+        {
+          "word": "la esquina",
+          "translation": "the corner",
+          "example": "En la esquina."
+        },
+        {
+          "word": "el puente",
+          "translation": "the bridge",
+          "example": "Después del puente."
+        },
+        {
+          "word": "la plaza",
+          "translation": "the square",
+          "example": "En la plaza."
+        },
+        {
+          "word": "al lado de",
+          "translation": "beside",
+          "example": "Al lado del banco."
+        },
+        {
+          "word": "enfrente de",
+          "translation": "opposite",
+          "example": "Enfrente del parque."
+        },
+        {
+          "word": "continúa",
+          "translation": "continue",
+          "example": "Continúa recto."
+        },
+        {
+          "word": "el cruce",
+          "translation": "the crossing",
+          "example": "En el cruce."
+        }
+      ],
+      "grammar": {
+        "title": "Cómo llego",
+        "explanation": "Usa Cómo llego a para pedir el camino.",
+        "example": "¿Cómo llego a la plaza?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿Cómo llego a la plaza?",
+          "translation": "How do I get to the square?"
+        },
+        {
+          "speaker": "B",
+          "line": "Continúa recto y luego a la izquierda.",
+          "translation": "Continue straight, then left."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Está lejos?",
+          "translation": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "line": "No, en la esquina.",
+          "translation": "No, at the corner."
+        }
+      ],
+      "cultureNote": "Pregunta cómo llegar a un sitio.",
+      "quiz": [
+        {
+          "question": "'mapa' → ?",
+          "options": [
+            "map",
+            "the corner",
+            "the bridge",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'mapa' = map."
+        },
+        {
+          "question": "'la esquina' → ?",
+          "options": [
+            "the corner",
+            "map",
+            "the bridge",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'la esquina' = the corner."
+        },
+        {
+          "question": "'el puente' → ?",
+          "options": [
+            "the bridge",
+            "map",
+            "the corner",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'el puente' = the bridge."
+        },
+        {
+          "question": "'la plaza' → ?",
+          "options": [
+            "the square",
+            "map",
+            "the corner",
+            "the bridge"
+          ],
+          "answerIndex": 0,
+          "explanation": "'la plaza' = the square."
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "level": "A2 · Making plans",
+      "title": "Hacer planes",
+      "focus": "Di cuándo vas a quedar.",
+      "vocabulary": [
+        {
+          "word": "el lunes",
+          "translation": "tomorrow",
+          "example": "Nos vemos el lunes."
+        },
+        {
+          "word": "esta noche",
+          "translation": "tonight",
+          "example": "Esta noche estoy libre."
+        },
+        {
+          "word": "reservar",
+          "translation": "book",
+          "example": "Quiero reservar una mesa."
+        },
+        {
+          "word": "quedar",
+          "translation": "meet",
+          "example": "Quiero quedar contigo."
+        },
+        {
+          "word": "quizás",
+          "translation": "maybe",
+          "example": "Quizás el lunes."
+        },
+        {
+          "word": "al rato",
+          "translation": "later",
+          "example": "Nos vemos al rato."
+        },
+        {
+          "word": "libre",
+          "translation": "free",
+          "example": "¿Estás libre?"
+        },
+        {
+          "word": "a qué hora",
+          "translation": "time",
+          "example": "¿A qué hora quedamos?"
+        }
+      ],
+      "grammar": {
+        "title": "Nos vemos",
+        "explanation": "Pon una palabra de tiempo después del plan.",
+        "example": "Nos vemos el lunes."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿Estás libre esta noche?",
+          "translation": "Are you free tonight?"
+        },
+        {
+          "speaker": "B",
+          "line": "Quizás. ¿A qué hora quedamos?",
+          "translation": "Maybe. What time?"
+        },
+        {
+          "speaker": "A",
+          "line": "Nos vemos al rato.",
+          "translation": "See you later."
+        },
+        {
+          "speaker": "B",
+          "line": "Sí, el lunes.",
+          "translation": "Yes, tomorrow."
+        }
+      ],
+      "cultureNote": "Di cuándo vas a quedar.",
+      "quiz": [
+        {
+          "question": "'el lunes' → ?",
+          "options": [
+            "tomorrow",
+            "tonight",
+            "book",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'el lunes' = tomorrow."
+        },
+        {
+          "question": "'esta noche' → ?",
+          "options": [
+            "tonight",
+            "tomorrow",
+            "book",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'esta noche' = tonight."
+        },
+        {
+          "question": "'reservar' → ?",
+          "options": [
+            "book",
+            "tomorrow",
+            "tonight",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'reservar' = book."
+        },
+        {
+          "question": "'quedar' → ?",
+          "options": [
+            "meet",
+            "tomorrow",
+            "tonight",
+            "book"
+          ],
+          "answerIndex": 0,
+          "explanation": "'quedar' = meet."
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "level": "B1 · Travel",
+      "title": "Viaje",
+      "focus": "Compra un billete y pregunta por el viaje.",
+      "vocabulary": [
+        {
+          "word": "tren",
+          "translation": "train",
+          "example": "El tren llega tarde."
+        },
+        {
+          "word": "billete",
+          "translation": "ticket",
+          "example": "Un billete, por favor."
+        },
+        {
+          "word": "andén",
+          "translation": "platform",
+          "example": "Andén dos."
+        },
+        {
+          "word": "retraso",
+          "translation": "delay",
+          "example": "Hay un retraso."
+        },
+        {
+          "word": "maleta",
+          "translation": "suitcase",
+          "example": "Mi maleta pesa."
+        },
+        {
+          "word": "salida",
+          "translation": "departure",
+          "example": "Salida a las nueve."
+        },
+        {
+          "word": "llegada",
+          "translation": "arrival",
+          "example": "Llegada a las diez."
+        },
+        {
+          "word": "asiento",
+          "translation": "seat",
+          "example": "Mi asiento está aquí."
+        }
+      ],
+      "grammar": {
+        "title": "Cuándo sale",
+        "explanation": "Usa Cuándo sale para preguntar la hora.",
+        "example": "¿Cuándo sale el tren?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿Cuándo sale el tren?",
+          "translation": "When does the train leave?"
+        },
+        {
+          "speaker": "B",
+          "line": "Salida a las nueve, andén dos.",
+          "translation": "Departure at nine, platform two."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Hay un retraso?",
+          "translation": "Is there a delay?"
+        },
+        {
+          "speaker": "B",
+          "line": "No, el tren va a tiempo.",
+          "translation": "No, the train is on time."
+        }
+      ],
+      "cultureNote": "Compra un billete y pregunta por el viaje.",
+      "quiz": [
+        {
+          "question": "'tren' → ?",
+          "options": [
+            "train",
+            "ticket",
+            "platform",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tren' = train."
+        },
+        {
+          "question": "'billete' → ?",
+          "options": [
+            "ticket",
+            "train",
+            "platform",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'billete' = ticket."
+        },
+        {
+          "question": "'andén' → ?",
+          "options": [
+            "platform",
+            "train",
+            "ticket",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'andén' = platform."
+        },
+        {
+          "question": "'retraso' → ?",
+          "options": [
+            "delay",
+            "train",
+            "ticket",
+            "platform"
+          ],
+          "answerIndex": 0,
+          "explanation": "'retraso' = delay."
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "level": "B1 · Health",
+      "title": "Salud",
+      "focus": "Di qué te duele y pide ayuda.",
+      "vocabulary": [
+        {
+          "word": "médico",
+          "translation": "doctor",
+          "example": "Necesito un médico."
+        },
+        {
+          "word": "farmacia",
+          "translation": "pharmacy",
+          "example": "La farmacia está cerca."
+        },
+        {
+          "word": "dolor de cabeza",
+          "translation": "headache",
+          "example": "Tengo dolor de cabeza."
+        },
+        {
+          "word": "fiebre",
+          "translation": "fever",
+          "example": "Tengo fiebre."
+        },
+        {
+          "word": "medicina",
+          "translation": "medicine",
+          "example": "Necesito medicina."
+        },
+        {
+          "word": "reposar",
+          "translation": "rest",
+          "example": "Necesitas reposar."
+        },
+        {
+          "word": "dolor",
+          "translation": "pain",
+          "example": "Tengo dolor."
+        },
+        {
+          "word": "enfermo",
+          "translation": "ill",
+          "example": "Estoy enfermo."
+        }
+      ],
+      "grammar": {
+        "title": "Tengo",
+        "explanation": "Usa Tengo para un problema de salud.",
+        "example": "Tengo fiebre."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Estoy enfermo. Tengo fiebre.",
+          "translation": "I am ill. I have a fever."
+        },
+        {
+          "speaker": "B",
+          "line": "Necesitas reposar.",
+          "translation": "You need to rest."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Dónde está la farmacia?",
+          "translation": "Where is the pharmacy?"
+        },
+        {
+          "speaker": "B",
+          "line": "La farmacia está cerca.",
+          "translation": "The pharmacy is nearby."
+        }
+      ],
+      "cultureNote": "Di qué te duele y pide ayuda.",
+      "quiz": [
+        {
+          "question": "'médico' → ?",
+          "options": [
+            "doctor",
+            "pharmacy",
+            "headache",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'médico' = doctor."
+        },
+        {
+          "question": "'farmacia' → ?",
+          "options": [
+            "pharmacy",
+            "doctor",
+            "headache",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'farmacia' = pharmacy."
+        },
+        {
+          "question": "'dolor de cabeza' → ?",
+          "options": [
+            "headache",
+            "doctor",
+            "pharmacy",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'dolor de cabeza' = headache."
+        },
+        {
+          "question": "'fiebre' → ?",
+          "options": [
+            "fever",
+            "doctor",
+            "pharmacy",
+            "headache"
+          ],
+          "answerIndex": 0,
+          "explanation": "'fiebre' = fever."
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "level": "B2 · Discussion",
+      "title": "Debate sencillo",
+      "focus": "Muestra acuerdo, añade una idea y cierra.",
+      "vocabulary": [
+        {
+          "word": "estoy de acuerdo",
+          "translation": "I agree",
+          "example": "Estoy de acuerdo contigo."
+        },
+        {
+          "word": "primero",
+          "translation": "firstly",
+          "example": "Primero, es barato."
+        },
+        {
+          "word": "además",
+          "translation": "moreover",
+          "example": "Además, está cerca."
+        },
+        {
+          "word": "en resumen",
+          "translation": "in summary",
+          "example": "En resumen, está bien."
+        },
+        {
+          "word": "ejemplo",
+          "translation": "example",
+          "example": "Por ejemplo, esto."
+        },
+        {
+          "word": "punto",
+          "translation": "point",
+          "example": "Es un buen punto."
+        },
+        {
+          "word": "pregunta",
+          "translation": "question",
+          "example": "Tengo una pregunta."
+        },
+        {
+          "word": "respuesta",
+          "translation": "answer",
+          "example": "Esta es mi respuesta."
+        }
+      ],
+      "grammar": {
+        "title": "Estoy de acuerdo",
+        "explanation": "Empieza con acuerdo y luego da una razón.",
+        "example": "Estoy de acuerdo porque está cerca."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Estoy de acuerdo contigo.",
+          "translation": "I agree with you."
+        },
+        {
+          "speaker": "B",
+          "line": "Además, está cerca.",
+          "translation": "Moreover, it is nearby."
+        },
+        {
+          "speaker": "A",
+          "line": "Es un buen punto.",
+          "translation": "That is a good point."
+        },
+        {
+          "speaker": "B",
+          "line": "En resumen, está bien.",
+          "translation": "In summary, it is good."
+        }
+      ],
+      "cultureNote": "Muestra acuerdo, añade una idea y cierra.",
+      "quiz": [
+        {
+          "question": "'estoy de acuerdo' → ?",
+          "options": [
+            "I agree",
+            "firstly",
+            "moreover",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'estoy de acuerdo' = I agree."
+        },
+        {
+          "question": "'primero' → ?",
+          "options": [
+            "firstly",
+            "I agree",
+            "moreover",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'primero' = firstly."
+        },
+        {
+          "question": "'además' → ?",
+          "options": [
+            "moreover",
+            "I agree",
+            "firstly",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'además' = moreover."
+        },
+        {
+          "question": "'en resumen' → ?",
+          "options": [
+            "in summary",
+            "I agree",
+            "firstly",
+            "moreover"
+          ],
+          "answerIndex": 0,
+          "explanation": "'en resumen' = in summary."
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "level": "C1 · Study",
+      "title": "Estudios",
+      "focus": "Habla de clases y tareas.",
+      "vocabulary": [
+        {
+          "word": "clase",
+          "translation": "lecture",
+          "example": "La clase empieza ahora."
+        },
+        {
+          "word": "tarea",
+          "translation": "assignment",
+          "example": "La tarea es larga."
+        },
+        {
+          "word": "fecha tope",
+          "translation": "deadline",
+          "example": "La fecha tope es el viernes."
+        },
+        {
+          "word": "apuntes",
+          "translation": "notes",
+          "example": "Escribo apuntes."
+        },
+        {
+          "word": "biblioteca",
+          "translation": "library",
+          "example": "Leo en la biblioteca."
+        },
+        {
+          "word": "examen",
+          "translation": "exam",
+          "example": "El examen es la próxima semana."
+        },
+        {
+          "word": "curso",
+          "translation": "course",
+          "example": "El curso es difícil."
+        },
+        {
+          "word": "entrega",
+          "translation": "submission",
+          "example": "La entrega está lista."
+        }
+      ],
+      "grammar": {
+        "title": "Necesito",
+        "explanation": "Usa Necesito para lo que falta en el estudio.",
+        "example": "Necesito más tiempo para la tarea."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "¿Cuándo es la fecha tope?",
+          "translation": "When is the deadline?"
+        },
+        {
+          "speaker": "B",
+          "line": "La fecha tope es el viernes.",
+          "translation": "The deadline is on Friday."
+        },
+        {
+          "speaker": "A",
+          "line": "Leo en la biblioteca.",
+          "translation": "I study in the library."
+        },
+        {
+          "speaker": "B",
+          "line": "El examen es la próxima semana.",
+          "translation": "The exam is next week."
+        }
+      ],
+      "cultureNote": "Habla de clases y tareas.",
+      "quiz": [
+        {
+          "question": "'clase' → ?",
+          "options": [
+            "lecture",
+            "assignment",
+            "deadline",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'clase' = lecture."
+        },
+        {
+          "question": "'tarea' → ?",
+          "options": [
+            "assignment",
+            "lecture",
+            "deadline",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tarea' = assignment."
+        },
+        {
+          "question": "'fecha tope' → ?",
+          "options": [
+            "deadline",
+            "lecture",
+            "assignment",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'fecha tope' = deadline."
+        },
+        {
+          "question": "'apuntes' → ?",
+          "options": [
+            "notes",
+            "lecture",
+            "assignment",
+            "deadline"
+          ],
+          "answerIndex": 0,
+          "explanation": "'apuntes' = notes."
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "level": "C2 · Debate",
+      "title": "Debate",
+      "focus": "Haz una afirmación y responde a un reto.",
+      "vocabulary": [
+        {
+          "word": "afirmación",
+          "translation": "claim",
+          "example": "Tu afirmación es clara."
+        },
+        {
+          "word": "contraargumento",
+          "translation": "counterargument",
+          "example": "Aquí hay un contraargumento."
+        },
+        {
+          "word": "prueba",
+          "translation": "evidence",
+          "example": "¿Dónde está la prueba?"
+        },
+        {
+          "word": "objeción",
+          "translation": "objection",
+          "example": "Tengo una objeción."
+        },
+        {
+          "word": "revisar",
+          "translation": "question",
+          "example": "Podemos revisarlo."
+        },
+        {
+          "word": "sostenible",
+          "translation": "sustainable",
+          "example": "¿Es sostenible el plan?"
+        },
+        {
+          "word": "cierre",
+          "translation": "conclusion",
+          "example": "Mi cierre es breve."
+        },
+        {
+          "word": "responder a",
+          "translation": "respond to",
+          "example": "Quiero responder a eso."
+        }
+      ],
+      "grammar": {
+        "title": "Aunque",
+        "explanation": "Da una afirmación y luego un límite.",
+        "example": "Aunque la idea es buena, falta prueba."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Tu afirmación es clara.",
+          "translation": "Your claim is clear."
+        },
+        {
+          "speaker": "B",
+          "line": "Aquí hay un contraargumento.",
+          "translation": "Here is a counterargument."
+        },
+        {
+          "speaker": "A",
+          "line": "¿Dónde está la prueba?",
+          "translation": "Where is the evidence?"
+        },
+        {
+          "speaker": "B",
+          "line": "Mi cierre es breve.",
+          "translation": "My conclusion is short."
+        }
+      ],
+      "cultureNote": "Haz una afirmación y responde a un reto.",
+      "quiz": [
+        {
+          "question": "'afirmación' → ?",
+          "options": [
+            "claim",
+            "counterargument",
+            "evidence",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'afirmación' = claim."
+        },
+        {
+          "question": "'contraargumento' → ?",
+          "options": [
+            "counterargument",
+            "claim",
+            "evidence",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'contraargumento' = counterargument."
+        },
+        {
+          "question": "'prueba' → ?",
+          "options": [
+            "evidence",
+            "claim",
+            "counterargument",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'prueba' = evidence."
+        },
+        {
+          "question": "'objeción' → ?",
+          "options": [
+            "objection",
+            "claim",
+            "counterargument",
+            "evidence"
+          ],
+          "answerIndex": 0,
+          "explanation": "'objeción' = objection."
         }
       ]
     }

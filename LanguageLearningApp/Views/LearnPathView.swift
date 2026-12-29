@@ -7,44 +7,54 @@ struct LearnPathView: View {
     @EnvironmentObject var gameStore: GameStore
 
     @State private var activeUnit: LessonUnit?
+    @State private var activeBlockTest: BlockSkillTest?
+    @State private var activeModuleExam: ModuleExam?
     @State private var showLivesAlert = false
     @State private var showStreak = false
+    @State private var showLeaderboard = false
     @State private var walkCue = 0
     @State private var progressFill = 0.0
 
     private var units: [LessonUnit] { LessonPathBuilder.units(for: course) }
-    private var completedCities: Int {
-        units.filter { gameStore.isUnitCleared(courseId: course.id, nodeIds: $0.nodes.map(\.id)) }.count
+    private var activeLevel: String {
+        PracticePathCatalog.groups.first { !levelReached($0.level) }?.level
+            ?? CourseStartCatalog.displayName(for: profile.startLevel)
     }
-    private var progressPercent: Int {
-        guard !units.isEmpty else { return 0 }
-        return Int((Double(completedCities) / Double(units.count) * 100).rounded())
+    private var levelProgressPercent: Int {
+        let practices = PracticePathCatalog.practices.filter { $0.level == activeLevel }
+        guard !practices.isEmpty else { return 0 }
+        let cleared = practices.filter { practice in
+            guard let unit = units.first(where: { $0.weekNumber == practice.weekNumber }) else { return false }
+            return gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
+        }.count
+        let examDone = ModuleExamCatalog.exam(for: activeLevel).map { moduleExamPassed($0) } ?? false
+        let done = cleared + (examDone ? 1 : 0)
+        let total = practices.count + 1
+        return Int((Double(done) / Double(total) * 100).rounded())
     }
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottom) {
-                Color(red: 0.55, green: 0.78, blue: 0.90).ignoresSafeArea()
-                VStack(spacing: 0) {
-                    header
-                    CountryMapView(
-                        course: course,
-                        walkCue: walkCue,
-                        onSelectUnit: { openStage($0) },
-                        onHeartsEmpty: { showLivesAlert = true }
-                    )
-                    .padding(.bottom, 86)
-                }
-                progressCard
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 10)
+            ZStack(alignment: .top) {
+                Color.white.ignoresSafeArea()
+                PracticePathView(
+                    course: course,
+                    refreshCue: walkCue,
+                    levelLabel: activeLevel,
+                    levelProgress: progressFill,
+                    onSelectPractice: { openStage($0) },
+                    onSelectBlockTest: { openBlockTest($0) },
+                    onSelectModuleExam: { openModuleExam($0) },
+                    onHeartsEmpty: { showLivesAlert = true }
+                )
+                header
             }
             .navigationBarHidden(true)
             .fullScreenCover(item: $activeUnit, onDismiss: {
                 walkCue += 1
             }) { unit in
                 if let week = course.weeks.first(where: { $0.week == unit.weekNumber }) {
-                    let node = LessonPathBuilder.cityNode(for: unit, cityName: cityName(for: unit))
+                    let node = LessonPathBuilder.cityNode(for: unit, cityName: unit.title)
                     LessonSessionView(
                         course: course,
                         week: week,
@@ -55,12 +65,70 @@ struct LearnPathView: View {
                             unitIndex: unit.index,
                             node: node
                         ),
-                        cityNodeIds: unit.nodes.map(\.id)
+                        cityNodeIds: unit.nodes.map(\.id),
+                        lessonTestDrills: LessonPathBuilder.lessonTestDrills(
+                            week: week,
+                            course: course,
+                            unitIndex: unit.index,
+                            node: node
+                        ),
+                        testRecordId: PracticePathCatalog.practice(forWeek: week.week).map { SkillTestCatalog.lessonTestId(for: $0) }
+                    )
+                }
+            }
+            .fullScreenCover(item: $activeBlockTest, onDismiss: {
+                walkCue += 1
+            }) { test in
+                if let practice = test.practices.last,
+                   let week = course.weeks.first(where: { $0.week == practice.weekNumber }) {
+                    LessonSessionView(
+                        course: course,
+                        week: week,
+                        node: LessonNode(
+                            id: test.nodeId,
+                            unitIndex: test.afterLessonCount,
+                            weekNumber: week.week,
+                            kind: .checkpoint,
+                            title: test.title,
+                            subtitle: test.subtitle
+                        ),
+                        customDrills: LessonPathBuilder.blockTestDrills(course: course, test: test),
+                        testRecordId: test.id,
+                        isSkillTest: true,
+                        celebrationTitle: "Test Complete!"
+                    )
+                }
+            }
+            .fullScreenCover(item: $activeModuleExam, onDismiss: {
+                walkCue += 1
+            }) { exam in
+                if let practice = exam.practices.last,
+                   let week = course.weeks.first(where: { $0.week == practice.weekNumber }) {
+                    LessonSessionView(
+                        course: course,
+                        week: week,
+                        node: LessonNode(
+                            id: exam.nodeId,
+                            unitIndex: PracticePathCatalog.practices.count,
+                            weekNumber: week.week,
+                            kind: .checkpoint,
+                            title: exam.title,
+                            subtitle: ModuleExamCatalog.examName(for: exam.level, courseId: course.id)
+                        ),
+                        customDrills: ModuleExamCatalog.drills(for: course, exam: exam),
+                        testRecordId: exam.id,
+                        isSkillTest: true,
+                        celebrationTitle: "Module Test Complete!",
+                        testIntroTitle: exam.title,
+                        testIntroDetail: "\(ModuleExamCatalog.examName(for: exam.level, courseId: course.id)). Four papers: listening, reading, writing, and speaking. Pass mark \(ModuleExamCatalog.passMark)/100."
                     )
                 }
             }
             .fullScreenCover(isPresented: $showStreak) {
                 StreakCalendarView()
+            }
+            .fullScreenCover(isPresented: $showLeaderboard) {
+                LeaderboardView(course: course)
             }
             .alert(profile.text(.heartsEmpty), isPresented: $showLivesAlert) {
                 Button(profile.text(.done), role: .cancel) {}
@@ -70,11 +138,25 @@ struct LearnPathView: View {
             .onAppear {
                 progressFill = 0
                 withAnimation(.easeInOut(duration: 1.1).delay(0.25)) {
-                    progressFill = Double(progressPercent) / 100
+                    progressFill = Double(levelProgressPercent) / 100
                 }
                 if profile.launchFirstLesson {
                     profile.launchFirstLesson = false
-                    if let unit = LessonPathBuilder.units(for: course).first(where: { unit in
+                    if let test = SkillTestCatalog.blockTests.first(where: { test in
+                        PracticePathCatalog.practices.prefix(test.afterLessonCount).allSatisfy { practice in
+                            guard let unit = units.first(where: { $0.weekNumber == practice.weekNumber }) else { return false }
+                            return gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
+                        } && !gameStore.isBlockTestCleared(courseId: course.id, test: test)
+                    }) {
+                        openBlockTest(test)
+                    } else if let exam = ModuleExamCatalog.exams.first(where: { exam in
+                        exam.practices.allSatisfy { practice in
+                            guard let unit = units.first(where: { $0.weekNumber == practice.weekNumber }) else { return false }
+                            return gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
+                        } && !moduleExamPassed(exam)
+                    }) {
+                        openModuleExam(exam)
+                    } else if let unit = LessonPathBuilder.units(for: course).first(where: { unit in
                         !gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
                     }) {
                         openStage(unit)
@@ -83,7 +165,7 @@ struct LearnPathView: View {
             }
             .onChange(of: walkCue) { _, _ in
                 withAnimation(.easeInOut(duration: 0.8)) {
-                    progressFill = Double(progressPercent) / 100
+                    progressFill = Double(levelProgressPercent) / 100
                 }
             }
         }
@@ -92,122 +174,76 @@ struct LearnPathView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            HStack(spacing: 6) {
-                Image(systemName: "leaf.fill")
-                    .foregroundStyle(Color(red: 0.18, green: 0.62, blue: 0.48))
-                Text("LinguaPath")
-                    .font(.headline.bold())
-                    .foregroundStyle(Color(red: 0.12, green: 0.28, blue: 0.30))
-                    .lineLimit(1)
-                    .fixedSize()
-            }
+            levelProgressCircle
             Spacer()
             Button { showStreak = true } label: {
-                VStack(spacing: 1) {
-                    HStack(spacing: 4) {
-                        Image("StreakFlame")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 16, height: 16)
-                        Text("\(gameStore.streak)")
-                            .font(.headline.bold())
-                    }
-                    Text("DAY STREAK")
-                        .font(.system(size: 8, weight: .bold))
-                        .foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    Image("StreakFlame")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 16, height: 16)
+                    Text("\(gameStore.streak)")
+                        .font(.headline.bold())
                 }
-                .foregroundStyle(Color(red: 0.18, green: 0.28, blue: 0.28))
-                .padding(.horizontal, 10)
+                .foregroundStyle(.white)
+                .padding(.horizontal, 8)
                 .padding(.vertical, 6)
-                .background(Color.white.opacity(0.92))
+                .background(Color.white.opacity(0.16))
                 .clipShape(Capsule())
             }
             .buttonStyle(.plain)
-            VStack(spacing: 1) {
-                HStack(spacing: 4) {
-                    Image(systemName: "bolt.fill")
-                        .foregroundStyle(GameTheme.gold)
-                    Text("\(gameStore.xp)")
-                        .font(.headline.bold())
-                }
-                Text("XP")
-                    .font(.system(size: 8, weight: .bold))
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 4) {
+                Image(systemName: "bolt.fill")
+                    .foregroundStyle(GameTheme.gold)
+                Text("\(gameStore.xp)")
+                    .font(.headline.bold())
             }
-            .foregroundStyle(Color(red: 0.18, green: 0.28, blue: 0.28))
-            .padding(.horizontal, 10)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 8)
             .padding(.vertical, 6)
-            .background(Color.white.opacity(0.92))
+            .background(Color.white.opacity(0.16))
             .clipShape(Capsule())
+            Button { showLeaderboard = true } label: {
+                Image(systemName: "trophy.fill")
+                    .foregroundStyle(GameTheme.gold)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 6)
+                    .background(Color.white.opacity(0.16))
+                    .clipShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Leaderboard")
             GemLifeChip(count: gameStore.gems)
         }
         .padding(.horizontal, 12)
         .padding(.top, 8)
         .padding(.bottom, 8)
-        .background(Color.white.opacity(0.94))
     }
 
-    private var progressCard: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .stroke(Color(red: 0.82, green: 0.88, blue: 0.86), lineWidth: 7)
-                Circle()
-                    .trim(from: 0, to: progressFill)
-                    .stroke(Color(red: 0.12, green: 0.58, blue: 0.56), style: StrokeStyle(lineWidth: 7, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                Text("\(progressPercent)%")
-                    .font(.caption.bold())
-                    .foregroundStyle(Color(red: 0.12, green: 0.28, blue: 0.30))
-            }
-            .frame(width: 58, height: 58)
-
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Your progress in \(course.name)")
-                    .font(.subheadline.bold())
-                    .foregroundStyle(Color(red: 0.12, green: 0.20, blue: 0.22))
-                Text(progressPercent >= 100 ? "Course complete" : currentModuleLabel)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Color(red: 0.86, green: 0.90, blue: 0.88))
-                        Capsule()
-                            .fill(Color(red: 0.12, green: 0.58, blue: 0.56))
-                            .frame(width: max(8, geo.size.width * progressFill))
-                    }
-                }
-                .frame(height: 7)
-            }
-
-            VStack(spacing: 2) {
-                Image(systemName: "trophy.fill")
-                    .foregroundStyle(GameTheme.gold)
-                Text("\(completedCities)")
-                    .font(.headline.bold())
-                Text("CITIES")
-                    .font(.system(size: 8, weight: .bold))
-                    .foregroundStyle(.secondary)
-            }
-            .frame(width: 64)
+    private var levelProgressCircle: some View {
+        ZStack {
+            Circle()
+                .stroke(Color.white.opacity(0.28), lineWidth: 4)
+            Circle()
+                .trim(from: 0, to: progressFill)
+                .stroke(Color.white, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            Text(activeLevel)
+                .font(.system(size: 13, weight: .heavy, design: .rounded))
+                .foregroundStyle(.white)
         }
-        .padding(12)
-        .background(Color.white.opacity(0.96))
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
+        .frame(width: 42, height: 42)
+        .accessibilityLabel("\(activeLevel) progress \(levelProgressPercent) percent")
     }
 
-    private var currentModuleLabel: String {
-        if let unit = units.first(where: { !gameStore.isUnitCleared(courseId: course.id, nodeIds: $0.nodes.map(\.id)) }) {
-            return "\(cityName(for: unit)) · \(CourseStartCatalog.cefrLabel(for: unit.index))"
+    private func levelReached(_ level: String) -> Bool {
+        let practices = PracticePathCatalog.practices.filter { $0.level == level }
+        let practicesClear = practices.allSatisfy { practice in
+            guard let unit = units.first(where: { $0.weekNumber == practice.weekNumber }) else { return false }
+            return gameStore.isUnitCleared(courseId: course.id, nodeIds: unit.nodes.map(\.id))
         }
-        return "You're on a good path"
-    }
-
-    private func cityName(for unit: LessonUnit) -> String {
-        let stops = CountryMapCatalog.plan(for: course.id).stops
-        let index = max(unit.index - 1, 0)
-        return stops.indices.contains(index) ? stops[index].name : unit.title
+        let examClear = ModuleExamCatalog.exam(for: level).map { moduleExamPassed($0) } ?? true
+        return !practices.isEmpty && practicesClear && examClear
     }
 
     private func openStage(_ unit: LessonUnit) {
@@ -217,5 +253,31 @@ struct LearnPathView: View {
             return
         }
         activeUnit = unit
+    }
+
+    private func openBlockTest(_ test: BlockSkillTest) {
+        let cleared = gameStore.isBlockTestCleared(courseId: course.id, test: test)
+        if !cleared && !gameStore.canAffordQuestion {
+            showLivesAlert = true
+            return
+        }
+        activeBlockTest = test
+    }
+
+    private func moduleExamPassed(_ exam: ModuleExam) -> Bool {
+        guard gameStore.isLessonCompleted(courseId: course.id, nodeId: exam.nodeId) else { return false }
+        if let marks = gameStore.testResult(courseId: course.id, testId: exam.id)?.marks {
+            return marks >= ModuleExamCatalog.passMark
+        }
+        return true
+    }
+
+    private func openModuleExam(_ exam: ModuleExam) {
+        let cleared = moduleExamPassed(exam)
+        if !cleared && !gameStore.canAffordQuestion {
+            showLivesAlert = true
+            return
+        }
+        activeModuleExam = exam
     }
 }

@@ -46,26 +46,11 @@ struct LetterPair: Hashable {
 
 enum CourseStartCatalog {
     static func startUnit(for startLevel: String) -> Int {
-        switch startLevel {
-        case "a2": return 6
-        case "b1": return 8
-        case "b2": return 9
-        case "c1": return 10
-        case "c2": return 11
-        default: return 1
-        }
+        PracticePathCatalog.startIndex(for: startLevel)
     }
 
     static func cefrLabel(for unitIndex: Int) -> String {
-        switch unitIndex {
-        case ...2: return "Pre-A1"
-        case 3...5: return "A1"
-        case 6...7: return "A2"
-        case 8: return "B1"
-        case 9: return "B2"
-        case 10: return "C1"
-        default: return "C2"
-        }
+        PracticePathCatalog.cefrLabel(forPracticeIndex: unitIndex)
     }
 
     static func level(forPlacementPercent percent: Int) -> String {
@@ -92,12 +77,13 @@ enum CourseStartCatalog {
 
     static func band(unitIndex: Int, ageBand: String) -> CourseBand {
         let young = ageBand == "child" || ageBand == "teen"
-        if unitIndex <= 1 { return .alphabet }
-        if unitIndex == 2 { return .words }
-        if young && unitIndex <= 3 { return .words }
-        if unitIndex <= 5 { return .shortPhrase }
-        if unitIndex <= 8 { return .sentence }
-        return .paragraph
+        switch PracticePathCatalog.band(forPracticeIndex: unitIndex) {
+        case .alphabet: return .alphabet
+        case .words: return .words
+        case .shortPhrase: return (young && unitIndex <= 3) ? .words : .shortPhrase
+        case .sentence: return .sentence
+        case .paragraph: return .paragraph
+        }
     }
 
     static func glyphs(for courseId: String) -> [ScriptGlyph] {

@@ -27,8 +27,10 @@ enum PathPrizeCatalog {
     static func prizes(for course: LanguageCourse) -> [PathPrize] {
         var prizes: [PathPrize] = []
         var index = 0
-        for unit in LessonPathBuilder.units(for: course) where unit.index % 3 == 0 {
-            guard let node = unit.nodes.last else { continue }
+        for unit in LessonPathBuilder.units(for: course) {
+            guard let practice = PracticePathCatalog.practice(forWeek: unit.weekNumber),
+                  PracticePathCatalog.isLastPracticeOfLevel(practice),
+                  let node = unit.nodes.last else { continue }
             prizes.append(
                 PathPrize(
                     id: "\(course.id)#prize-\(node.id)",

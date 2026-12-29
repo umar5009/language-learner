@@ -4,7 +4,7 @@
   "flagEmoji": "🇬🇧",
   "institute": "LinguaPath English",
   "framework": "CEFR Pre-A1 → C2",
-  "description": "A module course in English: letters to opinions, then work, study, and debate. Each city is one module with a final test.",
+  "description": "A practice course in English: alphabets, words, and everyday topics, grouped from A1 through C2.",
   "weeks": [
     {
       "week": 1,
@@ -2564,7 +2564,7 @@
     },
     {
       "week": 3,
-      "level": "A1 · Greet people",
+      "level": "A1 · Greetings",
       "title": "Greet people",
       "focus": "Greet someone, say your name, and ask a simple question.",
       "vocabulary": [
@@ -3837,7 +3837,7 @@
     },
     {
       "week": 4,
-      "level": "A1 · Food and drink",
+      "level": "A1 · Order in a restaurant",
       "title": "Food and drink",
       "focus": "Ask for food and drink with please and thank you.",
       "vocabulary": [
@@ -5125,7 +5125,7 @@
     },
     {
       "week": 5,
-      "level": "A1 · Family and people",
+      "level": "A1 · Family",
       "title": "Family and people",
       "focus": "Name family members and say who someone is.",
       "vocabulary": [
@@ -11784,6 +11784,1602 @@
           ],
           "answerIndex": 0,
           "explanation": "'in fact' = in fact."
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "level": "A1 · Phrases",
+      "title": "Phrases",
+      "focus": "Use short everyday lines.",
+      "vocabulary": [
+        {
+          "word": "come",
+          "translation": "come",
+          "example": "Come here."
+        },
+        {
+          "word": "wait",
+          "translation": "wait",
+          "example": "Wait a little."
+        },
+        {
+          "word": "a little",
+          "translation": "a little",
+          "example": "Wait a little."
+        },
+        {
+          "word": "more",
+          "translation": "more",
+          "example": "A little more."
+        },
+        {
+          "word": "now",
+          "translation": "now",
+          "example": "Come now."
+        },
+        {
+          "word": "then",
+          "translation": "then",
+          "example": "Now, then wait."
+        },
+        {
+          "word": "help",
+          "translation": "help",
+          "example": "Help, please."
+        },
+        {
+          "word": "understand",
+          "translation": "understand",
+          "example": "I understand."
+        }
+      ],
+      "grammar": {
+        "title": "Short phrases",
+        "explanation": "A short phrase can be two or three words.",
+        "example": "Wait a little."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Come now.",
+          "translation": "Come now."
+        },
+        {
+          "speaker": "B",
+          "line": "Wait a little.",
+          "translation": "Wait a little."
+        },
+        {
+          "speaker": "A",
+          "line": "Help, please.",
+          "translation": "Help, please."
+        },
+        {
+          "speaker": "B",
+          "line": "I understand.",
+          "translation": "I understand."
+        }
+      ],
+      "cultureNote": "Use short everyday lines.",
+      "quiz": [
+        {
+          "question": "'come' → ?",
+          "options": [
+            "come",
+            "wait",
+            "a little",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'come' = come."
+        },
+        {
+          "question": "'wait' → ?",
+          "options": [
+            "wait",
+            "come",
+            "a little",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'wait' = wait."
+        },
+        {
+          "question": "'a little' → ?",
+          "options": [
+            "a little",
+            "come",
+            "wait",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'a little' = a little."
+        },
+        {
+          "question": "'more' → ?",
+          "options": [
+            "more",
+            "come",
+            "wait",
+            "a little"
+          ],
+          "answerIndex": 0,
+          "explanation": "'more' = more."
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "level": "A1 · Introduce yourself",
+      "title": "Introduce yourself",
+      "focus": "Say where you are from and what you speak.",
+      "vocabulary": [
+        {
+          "word": "come from",
+          "translation": "come from",
+          "example": "I come from Canada."
+        },
+        {
+          "word": "live",
+          "translation": "live",
+          "example": "I live here."
+        },
+        {
+          "word": "student",
+          "translation": "student",
+          "example": "I am a student."
+        },
+        {
+          "word": "speak",
+          "translation": "speak",
+          "example": "I speak English."
+        },
+        {
+          "word": "language",
+          "translation": "language",
+          "example": "English is a language."
+        },
+        {
+          "word": "country",
+          "translation": "country",
+          "example": "Canada is a country."
+        },
+        {
+          "word": "years old",
+          "translation": "years",
+          "example": "I am twenty years old."
+        },
+        {
+          "word": "a little English",
+          "translation": "a little English",
+          "example": "I speak a little English."
+        }
+      ],
+      "grammar": {
+        "title": "I come from",
+        "explanation": "Use I come from to say your country.",
+        "example": "I come from Canada."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Where are you from?",
+          "translation": "Where are you from?"
+        },
+        {
+          "speaker": "B",
+          "line": "I come from Canada.",
+          "translation": "I come from Canada."
+        },
+        {
+          "speaker": "A",
+          "line": "Do you speak English?",
+          "translation": "Do you speak English?"
+        },
+        {
+          "speaker": "B",
+          "line": "I speak a little English.",
+          "translation": "I speak a little English."
+        }
+      ],
+      "cultureNote": "Say where you are from and what you speak.",
+      "quiz": [
+        {
+          "question": "'come from' → ?",
+          "options": [
+            "come from",
+            "live",
+            "student",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'come from' = come from."
+        },
+        {
+          "question": "'live' → ?",
+          "options": [
+            "live",
+            "come from",
+            "student",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'live' = live."
+        },
+        {
+          "question": "'student' → ?",
+          "options": [
+            "student",
+            "come from",
+            "live",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'student' = student."
+        },
+        {
+          "question": "'speak' → ?",
+          "options": [
+            "speak",
+            "come from",
+            "live",
+            "student"
+          ],
+          "answerIndex": 0,
+          "explanation": "'speak' = speak."
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "level": "A1 · Numbers",
+      "title": "Numbers",
+      "focus": "Count from three to ten.",
+      "vocabulary": [
+        {
+          "word": "three",
+          "translation": "three",
+          "example": "Three, please."
+        },
+        {
+          "word": "four",
+          "translation": "four",
+          "example": "Four books."
+        },
+        {
+          "word": "six",
+          "translation": "six",
+          "example": "Six people."
+        },
+        {
+          "word": "eight",
+          "translation": "eight",
+          "example": "Eight pounds."
+        },
+        {
+          "word": "ten",
+          "translation": "ten",
+          "example": "Ten, please."
+        },
+        {
+          "word": "zero",
+          "translation": "zero",
+          "example": "Zero, please."
+        },
+        {
+          "word": "eleven",
+          "translation": "eleven",
+          "example": "Eleven people."
+        },
+        {
+          "word": "twelve",
+          "translation": "twelve",
+          "example": "Twelve pounds."
+        },
+        {
+          "word": "how many",
+          "translation": "how many",
+          "example": "How many?"
+        }
+      ],
+      "grammar": {
+        "title": "How many",
+        "explanation": "Use How many to ask for a number.",
+        "example": "How many?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "How many?",
+          "translation": "How many?"
+        },
+        {
+          "speaker": "B",
+          "line": "Six.",
+          "translation": "Six."
+        },
+        {
+          "speaker": "A",
+          "line": "Ten?",
+          "translation": "Ten?"
+        },
+        {
+          "speaker": "B",
+          "line": "No, eight.",
+          "translation": "No, eight."
+        }
+      ],
+      "cultureNote": "Count from three to ten.",
+      "quiz": [
+        {
+          "question": "'three' → ?",
+          "options": [
+            "three",
+            "four",
+            "six",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'three' = three."
+        },
+        {
+          "question": "'four' → ?",
+          "options": [
+            "four",
+            "three",
+            "six",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'four' = four."
+        },
+        {
+          "question": "'six' → ?",
+          "options": [
+            "six",
+            "three",
+            "four",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'six' = six."
+        },
+        {
+          "question": "'eight' → ?",
+          "options": [
+            "eight",
+            "three",
+            "four",
+            "six"
+          ],
+          "answerIndex": 0,
+          "explanation": "'eight' = eight."
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "level": "A1 · Grocery",
+      "title": "Grocery",
+      "focus": "Buy simple food in a shop.",
+      "vocabulary": [
+        {
+          "word": "rice",
+          "translation": "rice",
+          "example": "Rice, please."
+        },
+        {
+          "word": "eggs",
+          "translation": "eggs",
+          "example": "Eggs, please."
+        },
+        {
+          "word": "cheese",
+          "translation": "cheese",
+          "example": "Cheese, please."
+        },
+        {
+          "word": "tomato",
+          "translation": "tomato",
+          "example": "A tomato."
+        },
+        {
+          "word": "sugar",
+          "translation": "sugar",
+          "example": "Sugar, please."
+        },
+        {
+          "word": "salt",
+          "translation": "salt",
+          "example": "Salt, please."
+        },
+        {
+          "word": "bag",
+          "translation": "bag",
+          "example": "A bag, please."
+        },
+        {
+          "word": "price",
+          "translation": "price",
+          "example": "What is the price?"
+        },
+        {
+          "word": "market",
+          "translation": "shop",
+          "example": "The market is open."
+        }
+      ],
+      "grammar": {
+        "title": "I'll take",
+        "explanation": "Use I'll take when you choose food.",
+        "example": "I'll take rice."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "I'll take rice and cheese.",
+          "translation": "I'll take rice and cheese."
+        },
+        {
+          "speaker": "B",
+          "line": "A bag?",
+          "translation": "A bag?"
+        },
+        {
+          "speaker": "A",
+          "line": "Yes, please.",
+          "translation": "Yes, please."
+        },
+        {
+          "speaker": "B",
+          "line": "Here you are.",
+          "translation": "Here you are."
+        }
+      ],
+      "cultureNote": "Buy simple food in a shop.",
+      "quiz": [
+        {
+          "question": "'rice' → ?",
+          "options": [
+            "rice",
+            "eggs",
+            "cheese",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'rice' = rice."
+        },
+        {
+          "question": "'eggs' → ?",
+          "options": [
+            "eggs",
+            "rice",
+            "cheese",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'eggs' = eggs."
+        },
+        {
+          "question": "'cheese' → ?",
+          "options": [
+            "cheese",
+            "rice",
+            "eggs",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'cheese' = cheese."
+        },
+        {
+          "question": "'tomato' → ?",
+          "options": [
+            "tomato",
+            "rice",
+            "eggs",
+            "cheese"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tomato' = tomato."
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "level": "A1 · Sentences",
+      "title": "Sentences",
+      "focus": "Build simple sentences about home and the day.",
+      "vocabulary": [
+        {
+          "word": "book",
+          "translation": "book",
+          "example": "I read a book."
+        },
+        {
+          "word": "read",
+          "translation": "read",
+          "example": "I read a book."
+        },
+        {
+          "word": "supper",
+          "translation": "dinner",
+          "example": "We eat supper."
+        },
+        {
+          "word": "eat",
+          "translation": "eat",
+          "example": "We eat supper."
+        },
+        {
+          "word": "door",
+          "translation": "door",
+          "example": "Open the door."
+        },
+        {
+          "word": "opens",
+          "translation": "open",
+          "example": "She opens the door."
+        },
+        {
+          "word": "window",
+          "translation": "window",
+          "example": "Close the window."
+        },
+        {
+          "word": "chair",
+          "translation": "chair",
+          "example": "The chair is here."
+        }
+      ],
+      "grammar": {
+        "title": "I + verb",
+        "explanation": "A simple sentence starts with a person and a verb.",
+        "example": "I read a book."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "I read a book.",
+          "translation": "I am reading a book."
+        },
+        {
+          "speaker": "B",
+          "line": "We eat supper.",
+          "translation": "We are eating dinner."
+        },
+        {
+          "speaker": "A",
+          "line": "She opens the door.",
+          "translation": "She opens the door."
+        },
+        {
+          "speaker": "B",
+          "line": "The chair is here.",
+          "translation": "The chair is here."
+        }
+      ],
+      "cultureNote": "Build simple sentences about home and the day.",
+      "quiz": [
+        {
+          "question": "'book' → ?",
+          "options": [
+            "book",
+            "read",
+            "dinner",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'book' = book."
+        },
+        {
+          "question": "'read' → ?",
+          "options": [
+            "read",
+            "book",
+            "dinner",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'read' = read."
+        },
+        {
+          "question": "'supper' → ?",
+          "options": [
+            "dinner",
+            "book",
+            "read",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'supper' = dinner."
+        },
+        {
+          "question": "'eat' → ?",
+          "options": [
+            "eat",
+            "book",
+            "read",
+            "dinner"
+          ],
+          "answerIndex": 0,
+          "explanation": "'eat' = eat."
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "level": "A2 · Shopping",
+      "title": "Shopping",
+      "focus": "Ask the price and buy one thing.",
+      "vocabulary": [
+        {
+          "word": "buy",
+          "translation": "buy",
+          "example": "I want to buy this."
+        },
+        {
+          "word": "cheap",
+          "translation": "cheap",
+          "example": "It is cheap."
+        },
+        {
+          "word": "expensive",
+          "translation": "expensive",
+          "example": "It is expensive."
+        },
+        {
+          "word": "size",
+          "translation": "size",
+          "example": "Which size?"
+        },
+        {
+          "word": "try on",
+          "translation": "try on",
+          "example": "Can I try this on?"
+        },
+        {
+          "word": "receipt",
+          "translation": "receipt",
+          "example": "The receipt, please."
+        },
+        {
+          "word": "store",
+          "translation": "store",
+          "example": "The store is open."
+        },
+        {
+          "word": "pay",
+          "translation": "pay",
+          "example": "I want to pay."
+        }
+      ],
+      "grammar": {
+        "title": "Can I",
+        "explanation": "Use Can I to ask politely in a shop.",
+        "example": "Can I try this on?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Can I try this on?",
+          "translation": "Can I try it on?"
+        },
+        {
+          "speaker": "B",
+          "line": "Yes. Which size?",
+          "translation": "Yes. Which size?"
+        },
+        {
+          "speaker": "A",
+          "line": "It is cheap. I'll take it.",
+          "translation": "It is cheap. I'll take it."
+        },
+        {
+          "speaker": "B",
+          "line": "The receipt, please.",
+          "translation": "The receipt, please."
+        }
+      ],
+      "cultureNote": "Ask the price and buy one thing.",
+      "quiz": [
+        {
+          "question": "'buy' → ?",
+          "options": [
+            "buy",
+            "cheap",
+            "expensive",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'buy' = buy."
+        },
+        {
+          "question": "'cheap' → ?",
+          "options": [
+            "cheap",
+            "buy",
+            "expensive",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'cheap' = cheap."
+        },
+        {
+          "question": "'expensive' → ?",
+          "options": [
+            "expensive",
+            "buy",
+            "cheap",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'expensive' = expensive."
+        },
+        {
+          "question": "'size' → ?",
+          "options": [
+            "size",
+            "buy",
+            "cheap",
+            "expensive"
+          ],
+          "answerIndex": 0,
+          "explanation": "'size' = size."
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "level": "A2 · Asking directions",
+      "title": "Asking directions",
+      "focus": "Ask how to get to a place.",
+      "vocabulary": [
+        {
+          "word": "map",
+          "translation": "map",
+          "example": "Do you have a map?"
+        },
+        {
+          "word": "the corner",
+          "translation": "the corner",
+          "example": "At the corner."
+        },
+        {
+          "word": "the bridge",
+          "translation": "the bridge",
+          "example": "After the bridge."
+        },
+        {
+          "word": "the square",
+          "translation": "the square",
+          "example": "On the square."
+        },
+        {
+          "word": "beside",
+          "translation": "beside",
+          "example": "Beside the bank."
+        },
+        {
+          "word": "opposite",
+          "translation": "opposite",
+          "example": "Opposite the park."
+        },
+        {
+          "word": "continue",
+          "translation": "continue",
+          "example": "Continue straight."
+        },
+        {
+          "word": "the crossing",
+          "translation": "the crossing",
+          "example": "At the crossing."
+        }
+      ],
+      "grammar": {
+        "title": "How do I get",
+        "explanation": "Use How do I get to when you ask the way.",
+        "example": "How do I get to the square?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "How do I get to the square?",
+          "translation": "How do I get to the square?"
+        },
+        {
+          "speaker": "B",
+          "line": "Continue straight, then left.",
+          "translation": "Continue straight, then left."
+        },
+        {
+          "speaker": "A",
+          "line": "Is it far?",
+          "translation": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "line": "No, at the corner.",
+          "translation": "No, at the corner."
+        }
+      ],
+      "cultureNote": "Ask how to get to a place.",
+      "quiz": [
+        {
+          "question": "'map' → ?",
+          "options": [
+            "map",
+            "the corner",
+            "the bridge",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'map' = map."
+        },
+        {
+          "question": "'the corner' → ?",
+          "options": [
+            "the corner",
+            "map",
+            "the bridge",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'the corner' = the corner."
+        },
+        {
+          "question": "'the bridge' → ?",
+          "options": [
+            "the bridge",
+            "map",
+            "the corner",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'the bridge' = the bridge."
+        },
+        {
+          "question": "'the square' → ?",
+          "options": [
+            "the square",
+            "map",
+            "the corner",
+            "the bridge"
+          ],
+          "answerIndex": 0,
+          "explanation": "'the square' = the square."
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "level": "A2 · Making plans",
+      "title": "Making plans",
+      "focus": "Say when you will meet.",
+      "vocabulary": [
+        {
+          "word": "Monday",
+          "translation": "tomorrow",
+          "example": "See you Monday."
+        },
+        {
+          "word": "tonight",
+          "translation": "tonight",
+          "example": "Tonight I am free."
+        },
+        {
+          "word": "reserve",
+          "translation": "book",
+          "example": "I want to reserve a table."
+        },
+        {
+          "word": "meet",
+          "translation": "meet",
+          "example": "I want to meet you."
+        },
+        {
+          "word": "maybe",
+          "translation": "maybe",
+          "example": "Maybe Monday."
+        },
+        {
+          "word": "soon",
+          "translation": "later",
+          "example": "See you soon."
+        },
+        {
+          "word": "free",
+          "translation": "free",
+          "example": "Are you free?"
+        },
+        {
+          "word": "time",
+          "translation": "time",
+          "example": "What time?"
+        }
+      ],
+      "grammar": {
+        "title": "See you",
+        "explanation": "Put a time word after the plan.",
+        "example": "See you tomorrow."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Are you free tonight?",
+          "translation": "Are you free tonight?"
+        },
+        {
+          "speaker": "B",
+          "line": "Maybe. What time?",
+          "translation": "Maybe. What time?"
+        },
+        {
+          "speaker": "A",
+          "line": "See you soon.",
+          "translation": "See you later."
+        },
+        {
+          "speaker": "B",
+          "line": "Yes, Monday.",
+          "translation": "Yes, tomorrow."
+        }
+      ],
+      "cultureNote": "Say when you will meet.",
+      "quiz": [
+        {
+          "question": "'Monday' → ?",
+          "options": [
+            "tomorrow",
+            "tonight",
+            "book",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Monday' = tomorrow."
+        },
+        {
+          "question": "'tonight' → ?",
+          "options": [
+            "tonight",
+            "tomorrow",
+            "book",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tonight' = tonight."
+        },
+        {
+          "question": "'reserve' → ?",
+          "options": [
+            "book",
+            "tomorrow",
+            "tonight",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'reserve' = book."
+        },
+        {
+          "question": "'meet' → ?",
+          "options": [
+            "meet",
+            "tomorrow",
+            "tonight",
+            "book"
+          ],
+          "answerIndex": 0,
+          "explanation": "'meet' = meet."
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "level": "B1 · Travel",
+      "title": "Travel",
+      "focus": "Buy a ticket and ask about the trip.",
+      "vocabulary": [
+        {
+          "word": "train",
+          "translation": "train",
+          "example": "The train is late."
+        },
+        {
+          "word": "ticket",
+          "translation": "ticket",
+          "example": "A ticket, please."
+        },
+        {
+          "word": "platform",
+          "translation": "platform",
+          "example": "Platform two."
+        },
+        {
+          "word": "delay",
+          "translation": "delay",
+          "example": "There is a delay."
+        },
+        {
+          "word": "suitcase",
+          "translation": "suitcase",
+          "example": "My suitcase is heavy."
+        },
+        {
+          "word": "departure",
+          "translation": "departure",
+          "example": "Departure at nine."
+        },
+        {
+          "word": "arrival",
+          "translation": "arrival",
+          "example": "Arrival at ten."
+        },
+        {
+          "word": "seat",
+          "translation": "seat",
+          "example": "My seat is here."
+        }
+      ],
+      "grammar": {
+        "title": "When does",
+        "explanation": "Use When does to ask the time.",
+        "example": "When does the train leave?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "When does the train leave?",
+          "translation": "When does the train leave?"
+        },
+        {
+          "speaker": "B",
+          "line": "Departure at nine, platform two.",
+          "translation": "Departure at nine, platform two."
+        },
+        {
+          "speaker": "A",
+          "line": "Is there a delay?",
+          "translation": "Is there a delay?"
+        },
+        {
+          "speaker": "B",
+          "line": "No, the train is on time.",
+          "translation": "No, the train is on time."
+        }
+      ],
+      "cultureNote": "Buy a ticket and ask about the trip.",
+      "quiz": [
+        {
+          "question": "'train' → ?",
+          "options": [
+            "train",
+            "ticket",
+            "platform",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'train' = train."
+        },
+        {
+          "question": "'ticket' → ?",
+          "options": [
+            "ticket",
+            "train",
+            "platform",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ticket' = ticket."
+        },
+        {
+          "question": "'platform' → ?",
+          "options": [
+            "platform",
+            "train",
+            "ticket",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'platform' = platform."
+        },
+        {
+          "question": "'delay' → ?",
+          "options": [
+            "delay",
+            "train",
+            "ticket",
+            "platform"
+          ],
+          "answerIndex": 0,
+          "explanation": "'delay' = delay."
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "level": "B1 · Health",
+      "title": "Health",
+      "focus": "Say what hurts and ask for help.",
+      "vocabulary": [
+        {
+          "word": "doctor",
+          "translation": "doctor",
+          "example": "I need a doctor."
+        },
+        {
+          "word": "pharmacy",
+          "translation": "pharmacy",
+          "example": "The pharmacy is near."
+        },
+        {
+          "word": "headache",
+          "translation": "headache",
+          "example": "I have a headache."
+        },
+        {
+          "word": "fever",
+          "translation": "fever",
+          "example": "I have a fever."
+        },
+        {
+          "word": "medicine",
+          "translation": "medicine",
+          "example": "I need medicine."
+        },
+        {
+          "word": "rest",
+          "translation": "rest",
+          "example": "You need to rest."
+        },
+        {
+          "word": "pain",
+          "translation": "pain",
+          "example": "I am in pain."
+        },
+        {
+          "word": "ill",
+          "translation": "ill",
+          "example": "I am ill."
+        }
+      ],
+      "grammar": {
+        "title": "I have",
+        "explanation": "Use I have for a health problem.",
+        "example": "I have a fever."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "I am ill. I have a fever.",
+          "translation": "I am ill. I have a fever."
+        },
+        {
+          "speaker": "B",
+          "line": "You need to rest.",
+          "translation": "You need to rest."
+        },
+        {
+          "speaker": "A",
+          "line": "Where is the pharmacy?",
+          "translation": "Where is the pharmacy?"
+        },
+        {
+          "speaker": "B",
+          "line": "The pharmacy is nearby.",
+          "translation": "The pharmacy is nearby."
+        }
+      ],
+      "cultureNote": "Say what hurts and ask for help.",
+      "quiz": [
+        {
+          "question": "'doctor' → ?",
+          "options": [
+            "doctor",
+            "pharmacy",
+            "headache",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'doctor' = doctor."
+        },
+        {
+          "question": "'pharmacy' → ?",
+          "options": [
+            "pharmacy",
+            "doctor",
+            "headache",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'pharmacy' = pharmacy."
+        },
+        {
+          "question": "'headache' → ?",
+          "options": [
+            "headache",
+            "doctor",
+            "pharmacy",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'headache' = headache."
+        },
+        {
+          "question": "'fever' → ?",
+          "options": [
+            "fever",
+            "doctor",
+            "pharmacy",
+            "headache"
+          ],
+          "answerIndex": 0,
+          "explanation": "'fever' = fever."
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "level": "B2 · Discussion",
+      "title": "Discussion",
+      "focus": "Agree, add a point, and close.",
+      "vocabulary": [
+        {
+          "word": "I accept that",
+          "translation": "I agree",
+          "example": "I accept that point."
+        },
+        {
+          "word": "firstly",
+          "translation": "firstly",
+          "example": "Firstly, it is cheap."
+        },
+        {
+          "word": "moreover",
+          "translation": "moreover",
+          "example": "Moreover, it is near."
+        },
+        {
+          "word": "in summary",
+          "translation": "in summary",
+          "example": "In summary, it is good."
+        },
+        {
+          "word": "example",
+          "translation": "example",
+          "example": "For example, this."
+        },
+        {
+          "word": "point",
+          "translation": "point",
+          "example": "That is a good point."
+        },
+        {
+          "word": "query",
+          "translation": "question",
+          "example": "I have a query."
+        },
+        {
+          "word": "answer",
+          "translation": "answer",
+          "example": "This is my answer."
+        }
+      ],
+      "grammar": {
+        "title": "I agree",
+        "explanation": "Start with agreement, then give a reason.",
+        "example": "I agree because it is near."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "I accept that point.",
+          "translation": "I agree with you."
+        },
+        {
+          "speaker": "B",
+          "line": "Moreover, it is near.",
+          "translation": "Moreover, it is nearby."
+        },
+        {
+          "speaker": "A",
+          "line": "That is a good point.",
+          "translation": "That is a good point."
+        },
+        {
+          "speaker": "B",
+          "line": "In summary, it is good.",
+          "translation": "In summary, it is good."
+        }
+      ],
+      "cultureNote": "Agree, add a point, and close.",
+      "quiz": [
+        {
+          "question": "'I accept that' → ?",
+          "options": [
+            "I agree",
+            "firstly",
+            "moreover",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'I accept that' = I agree."
+        },
+        {
+          "question": "'firstly' → ?",
+          "options": [
+            "firstly",
+            "I agree",
+            "moreover",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'firstly' = firstly."
+        },
+        {
+          "question": "'moreover' → ?",
+          "options": [
+            "moreover",
+            "I agree",
+            "firstly",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'moreover' = moreover."
+        },
+        {
+          "question": "'in summary' → ?",
+          "options": [
+            "in summary",
+            "I agree",
+            "firstly",
+            "moreover"
+          ],
+          "answerIndex": 0,
+          "explanation": "'in summary' = in summary."
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "level": "C1 · Study",
+      "title": "Study",
+      "focus": "Talk about classes and assignments.",
+      "vocabulary": [
+        {
+          "word": "lecture",
+          "translation": "lecture",
+          "example": "The lecture starts now."
+        },
+        {
+          "word": "assignment",
+          "translation": "assignment",
+          "example": "The assignment is long."
+        },
+        {
+          "word": "due date",
+          "translation": "deadline",
+          "example": "The due date is Friday."
+        },
+        {
+          "word": "notes",
+          "translation": "notes",
+          "example": "I write notes."
+        },
+        {
+          "word": "library",
+          "translation": "library",
+          "example": "I read in the library."
+        },
+        {
+          "word": "exam",
+          "translation": "exam",
+          "example": "The exam is next week."
+        },
+        {
+          "word": "course",
+          "translation": "course",
+          "example": "The course is hard."
+        },
+        {
+          "word": "submission",
+          "translation": "submission",
+          "example": "The submission is ready."
+        }
+      ],
+      "grammar": {
+        "title": "I need",
+        "explanation": "Use I need for what study requires.",
+        "example": "I need more time for the assignment."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "When is the due date?",
+          "translation": "When is the deadline?"
+        },
+        {
+          "speaker": "B",
+          "line": "The due date is Friday.",
+          "translation": "The deadline is on Friday."
+        },
+        {
+          "speaker": "A",
+          "line": "I read in the library.",
+          "translation": "I study in the library."
+        },
+        {
+          "speaker": "B",
+          "line": "The exam is next week.",
+          "translation": "The exam is next week."
+        }
+      ],
+      "cultureNote": "Talk about classes and assignments.",
+      "quiz": [
+        {
+          "question": "'lecture' → ?",
+          "options": [
+            "lecture",
+            "assignment",
+            "deadline",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'lecture' = lecture."
+        },
+        {
+          "question": "'assignment' → ?",
+          "options": [
+            "assignment",
+            "lecture",
+            "deadline",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'assignment' = assignment."
+        },
+        {
+          "question": "'due date' → ?",
+          "options": [
+            "deadline",
+            "lecture",
+            "assignment",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'due date' = deadline."
+        },
+        {
+          "question": "'notes' → ?",
+          "options": [
+            "notes",
+            "lecture",
+            "assignment",
+            "deadline"
+          ],
+          "answerIndex": 0,
+          "explanation": "'notes' = notes."
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "level": "C2 · Debate",
+      "title": "Debate",
+      "focus": "Make a claim and answer a challenge.",
+      "vocabulary": [
+        {
+          "word": "claim",
+          "translation": "claim",
+          "example": "Your claim is clear."
+        },
+        {
+          "word": "counterargument",
+          "translation": "counterargument",
+          "example": "Here is a counterargument."
+        },
+        {
+          "word": "evidence",
+          "translation": "evidence",
+          "example": "Where is the evidence?"
+        },
+        {
+          "word": "objection",
+          "translation": "objection",
+          "example": "I have an objection."
+        },
+        {
+          "word": "challenge",
+          "translation": "question",
+          "example": "We can challenge that."
+        },
+        {
+          "word": "solid",
+          "translation": "sustainable",
+          "example": "Is the plan solid?"
+        },
+        {
+          "word": "closing",
+          "translation": "conclusion",
+          "example": "My closing is short."
+        },
+        {
+          "word": "respond to",
+          "translation": "respond to",
+          "example": "I want to respond to that."
+        }
+      ],
+      "grammar": {
+        "title": "Even if",
+        "explanation": "Give a claim, then a limit.",
+        "example": "Even if the idea is good, it needs evidence."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Your claim is clear.",
+          "translation": "Your claim is clear."
+        },
+        {
+          "speaker": "B",
+          "line": "Here is a counterargument.",
+          "translation": "Here is a counterargument."
+        },
+        {
+          "speaker": "A",
+          "line": "Where is the evidence?",
+          "translation": "Where is the evidence?"
+        },
+        {
+          "speaker": "B",
+          "line": "My closing is short.",
+          "translation": "My conclusion is short."
+        }
+      ],
+      "cultureNote": "Make a claim and answer a challenge.",
+      "quiz": [
+        {
+          "question": "'claim' → ?",
+          "options": [
+            "claim",
+            "counterargument",
+            "evidence",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'claim' = claim."
+        },
+        {
+          "question": "'counterargument' → ?",
+          "options": [
+            "counterargument",
+            "claim",
+            "evidence",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'counterargument' = counterargument."
+        },
+        {
+          "question": "'evidence' → ?",
+          "options": [
+            "evidence",
+            "claim",
+            "counterargument",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'evidence' = evidence."
+        },
+        {
+          "question": "'objection' → ?",
+          "options": [
+            "objection",
+            "claim",
+            "counterargument",
+            "evidence"
+          ],
+          "answerIndex": 0,
+          "explanation": "'objection' = objection."
         }
       ]
     }

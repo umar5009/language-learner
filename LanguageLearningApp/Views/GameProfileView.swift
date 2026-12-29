@@ -10,6 +10,7 @@ struct GameProfileView: View {
     @State private var showSettings = false
     @State private var showStreak = false
     @State private var showAvatar = false
+    @State private var showLeaderboard = false
 
     var body: some View {
         NavigationStack {
@@ -73,6 +74,11 @@ struct GameProfileView: View {
                         .background(GameTheme.card)
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
+                        Button { showLeaderboard = true } label: {
+                            labelRow("Leaderboard", icon: "trophy.fill")
+                        }
+                        .buttonStyle(.plain)
+
                         NavigationLink {
                             CustomCoachView(course: course)
                         } label: {
@@ -97,6 +103,9 @@ struct GameProfileView: View {
             }
             .sheet(isPresented: $showAvatar) {
                 AvatarPickerView()
+            }
+            .fullScreenCover(isPresented: $showLeaderboard) {
+                LeaderboardView(course: course)
             }
         }
     }

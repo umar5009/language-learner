@@ -4,7 +4,7 @@
   "flagEmoji": "🇸🇪",
   "institute": "LinguaPath Swedish",
   "framework": "CEFR Pre-A1 → C2",
-  "description": "A module course in Swedish: letters to opinions, then work, study, and debate. Each city is one module with a final test.",
+  "description": "A practice course in Swedish: alphabets, words, and everyday topics, grouped from A1 through C2.",
   "weeks": [
     {
       "week": 1,
@@ -327,7 +327,7 @@
     },
     {
       "week": 3,
-      "level": "A1 · Greet people",
+      "level": "A1 · Greetings",
       "title": "Hälsa",
       "focus": "Greet someone, say your name, and ask a simple question.",
       "vocabulary": [
@@ -474,7 +474,7 @@
     },
     {
       "week": 4,
-      "level": "A1 · Food and drink",
+      "level": "A1 · Order in a restaurant",
       "title": "Mat och dryck",
       "focus": "Ask for food and drink with please and thank you.",
       "vocabulary": [
@@ -681,7 +681,7 @@
     },
     {
       "week": 5,
-      "level": "A1 · Family and people",
+      "level": "A1 · Family",
       "title": "Familj och personer",
       "focus": "Name family members and say who someone is.",
       "vocabulary": [
@@ -2060,6 +2060,1602 @@
           ],
           "answerIndex": 0,
           "explanation": "'i själva verket' = in fact."
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "level": "A1 · Phrases",
+      "title": "Fraser",
+      "focus": "Use short everyday lines.",
+      "vocabulary": [
+        {
+          "word": "Kom",
+          "translation": "come",
+          "example": "Kom hit."
+        },
+        {
+          "word": "Vänta",
+          "translation": "wait",
+          "example": "Vänta lite."
+        },
+        {
+          "word": "Lite",
+          "translation": "a little",
+          "example": "Vänta lite."
+        },
+        {
+          "word": "Ytterligare",
+          "translation": "more",
+          "example": "Lite ytterligare."
+        },
+        {
+          "word": "Genast",
+          "translation": "now",
+          "example": "Kom genast."
+        },
+        {
+          "word": "Därefter",
+          "translation": "then",
+          "example": "Genast, därefter vänta."
+        },
+        {
+          "word": "Hjälp",
+          "translation": "help",
+          "example": "Hjälp, tack."
+        },
+        {
+          "word": "Fattar",
+          "translation": "understand",
+          "example": "Jag fattar."
+        }
+      ],
+      "grammar": {
+        "title": "Korta fraser",
+        "explanation": "A short phrase can be two or three words.",
+        "example": "Vänta lite."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Kom genast.",
+          "translation": "Come now."
+        },
+        {
+          "speaker": "B",
+          "line": "Vänta lite.",
+          "translation": "Wait a little."
+        },
+        {
+          "speaker": "A",
+          "line": "Hjälp, tack.",
+          "translation": "Help, please."
+        },
+        {
+          "speaker": "B",
+          "line": "Jag fattar.",
+          "translation": "I understand."
+        }
+      ],
+      "cultureNote": "Use short everyday lines.",
+      "quiz": [
+        {
+          "question": "'Kom' → ?",
+          "options": [
+            "come",
+            "wait",
+            "a little",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Kom' = come."
+        },
+        {
+          "question": "'Vänta' → ?",
+          "options": [
+            "wait",
+            "come",
+            "a little",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Vänta' = wait."
+        },
+        {
+          "question": "'Lite' → ?",
+          "options": [
+            "a little",
+            "come",
+            "wait",
+            "more"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Lite' = a little."
+        },
+        {
+          "question": "'Ytterligare' → ?",
+          "options": [
+            "more",
+            "come",
+            "wait",
+            "a little"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Ytterligare' = more."
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "level": "A1 · Introduce yourself",
+      "title": "Presentera dig",
+      "focus": "Say where you are from and what you speak.",
+      "vocabulary": [
+        {
+          "word": "kommer från",
+          "translation": "come from",
+          "example": "Jag kommer från Sverige."
+        },
+        {
+          "word": "bor",
+          "translation": "live",
+          "example": "Jag bor här."
+        },
+        {
+          "word": "student",
+          "translation": "student",
+          "example": "Jag är student."
+        },
+        {
+          "word": "talar",
+          "translation": "speak",
+          "example": "Jag talar svenska."
+        },
+        {
+          "word": "språk",
+          "translation": "language",
+          "example": "Svenska är ett språk."
+        },
+        {
+          "word": "land",
+          "translation": "country",
+          "example": "Sverige är ett land."
+        },
+        {
+          "word": "gammal",
+          "translation": "years",
+          "example": "Jag är tjugo år gammal."
+        },
+        {
+          "word": "lite svenska",
+          "translation": "a little Swedish",
+          "example": "Jag talar lite svenska."
+        }
+      ],
+      "grammar": {
+        "title": "Jag kommer från",
+        "explanation": "Use Jag kommer från to say your country.",
+        "example": "Jag kommer från Sverige."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Varifrån kommer du?",
+          "translation": "Where are you from?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag kommer från Sverige.",
+          "translation": "I come from Sweden."
+        },
+        {
+          "speaker": "A",
+          "line": "Talar du svenska?",
+          "translation": "Do you speak Swedish?"
+        },
+        {
+          "speaker": "B",
+          "line": "Jag talar lite svenska.",
+          "translation": "I speak a little Swedish."
+        }
+      ],
+      "cultureNote": "Say where you are from and what you speak.",
+      "quiz": [
+        {
+          "question": "'kommer från' → ?",
+          "options": [
+            "come from",
+            "live",
+            "student",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'kommer från' = come from."
+        },
+        {
+          "question": "'bor' → ?",
+          "options": [
+            "live",
+            "come from",
+            "student",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'bor' = live."
+        },
+        {
+          "question": "'student' → ?",
+          "options": [
+            "student",
+            "come from",
+            "live",
+            "speak"
+          ],
+          "answerIndex": 0,
+          "explanation": "'student' = student."
+        },
+        {
+          "question": "'talar' → ?",
+          "options": [
+            "speak",
+            "come from",
+            "live",
+            "student"
+          ],
+          "answerIndex": 0,
+          "explanation": "'talar' = speak."
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "level": "A1 · Numbers",
+      "title": "Siffror",
+      "focus": "Count from three to ten.",
+      "vocabulary": [
+        {
+          "word": "tre",
+          "translation": "three",
+          "example": "Tre, tack."
+        },
+        {
+          "word": "fyra",
+          "translation": "four",
+          "example": "Fyra häften."
+        },
+        {
+          "word": "sex",
+          "translation": "six",
+          "example": "Sex personer."
+        },
+        {
+          "word": "åtta",
+          "translation": "eight",
+          "example": "Åtta kronor."
+        },
+        {
+          "word": "tio",
+          "translation": "ten",
+          "example": "Tio, tack."
+        },
+        {
+          "word": "noll",
+          "translation": "zero",
+          "example": "Noll, tack."
+        },
+        {
+          "word": "elva",
+          "translation": "eleven",
+          "example": "Elva personer."
+        },
+        {
+          "word": "tolv",
+          "translation": "twelve",
+          "example": "Tolv kronor."
+        },
+        {
+          "word": "hur många",
+          "translation": "how many",
+          "example": "Hur många?"
+        }
+      ],
+      "grammar": {
+        "title": "Hur många",
+        "explanation": "Use Hur många to ask for a number.",
+        "example": "Hur många?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Hur många?",
+          "translation": "How many?"
+        },
+        {
+          "speaker": "B",
+          "line": "Sex.",
+          "translation": "Six."
+        },
+        {
+          "speaker": "A",
+          "line": "Tio?",
+          "translation": "Ten?"
+        },
+        {
+          "speaker": "B",
+          "line": "Nej, åtta.",
+          "translation": "No, eight."
+        }
+      ],
+      "cultureNote": "Count from three to ten.",
+      "quiz": [
+        {
+          "question": "'tre' → ?",
+          "options": [
+            "three",
+            "four",
+            "six",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tre' = three."
+        },
+        {
+          "question": "'fyra' → ?",
+          "options": [
+            "four",
+            "three",
+            "six",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'fyra' = four."
+        },
+        {
+          "question": "'sex' → ?",
+          "options": [
+            "six",
+            "three",
+            "four",
+            "eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "'sex' = six."
+        },
+        {
+          "question": "'åtta' → ?",
+          "options": [
+            "eight",
+            "three",
+            "four",
+            "six"
+          ],
+          "answerIndex": 0,
+          "explanation": "'åtta' = eight."
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "level": "A1 · Grocery",
+      "title": "Mataffär",
+      "focus": "Buy simple food in a shop.",
+      "vocabulary": [
+        {
+          "word": "ris",
+          "translation": "rice",
+          "example": "Ris, tack."
+        },
+        {
+          "word": "ägg",
+          "translation": "eggs",
+          "example": "Ägg, tack."
+        },
+        {
+          "word": "ost",
+          "translation": "cheese",
+          "example": "Ost, tack."
+        },
+        {
+          "word": "tomat",
+          "translation": "tomato",
+          "example": "En tomat."
+        },
+        {
+          "word": "socker",
+          "translation": "sugar",
+          "example": "Socker, tack."
+        },
+        {
+          "word": "salt",
+          "translation": "salt",
+          "example": "Salt, tack."
+        },
+        {
+          "word": "påse",
+          "translation": "bag",
+          "example": "En påse, tack."
+        },
+        {
+          "word": "pris",
+          "translation": "price",
+          "example": "Vad är priset?"
+        },
+        {
+          "word": "snabbköp",
+          "translation": "shop",
+          "example": "Snabbköpet är öppet."
+        }
+      ],
+      "grammar": {
+        "title": "Jag tar",
+        "explanation": "Use Jag tar when you choose food in a shop.",
+        "example": "Jag tar ris."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Jag tar ris och ost.",
+          "translation": "I'll take rice and cheese."
+        },
+        {
+          "speaker": "B",
+          "line": "En påse?",
+          "translation": "A bag?"
+        },
+        {
+          "speaker": "A",
+          "line": "Ja, tack.",
+          "translation": "Yes, please."
+        },
+        {
+          "speaker": "B",
+          "line": "Varsågod.",
+          "translation": "Here you are."
+        }
+      ],
+      "cultureNote": "Buy simple food in a shop.",
+      "quiz": [
+        {
+          "question": "'ris' → ?",
+          "options": [
+            "rice",
+            "eggs",
+            "cheese",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ris' = rice."
+        },
+        {
+          "question": "'ägg' → ?",
+          "options": [
+            "eggs",
+            "rice",
+            "cheese",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ägg' = eggs."
+        },
+        {
+          "question": "'ost' → ?",
+          "options": [
+            "cheese",
+            "rice",
+            "eggs",
+            "tomato"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ost' = cheese."
+        },
+        {
+          "question": "'tomat' → ?",
+          "options": [
+            "tomato",
+            "rice",
+            "eggs",
+            "cheese"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tomat' = tomato."
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "level": "A1 · Sentences",
+      "title": "Meningar",
+      "focus": "Build simple sentences about home and the day.",
+      "vocabulary": [
+        {
+          "word": "häfte",
+          "translation": "book",
+          "example": "Jag läser ett häfte."
+        },
+        {
+          "word": "läser",
+          "translation": "read",
+          "example": "Jag läser ett häfte."
+        },
+        {
+          "word": "middag",
+          "translation": "dinner",
+          "example": "Vi lagar middag."
+        },
+        {
+          "word": "lagar",
+          "translation": "eat",
+          "example": "Vi lagar middag."
+        },
+        {
+          "word": "dörr",
+          "translation": "door",
+          "example": "Öppna dörren."
+        },
+        {
+          "word": "öppnar",
+          "translation": "open",
+          "example": "Hon öppnar dörren."
+        },
+        {
+          "word": "fönster",
+          "translation": "window",
+          "example": "Stäng fönstret."
+        },
+        {
+          "word": "stol",
+          "translation": "chair",
+          "example": "Stolen är här."
+        }
+      ],
+      "grammar": {
+        "title": "Jag + verb",
+        "explanation": "A simple sentence starts with a person and a verb.",
+        "example": "Jag läser ett häfte."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Jag läser ett häfte.",
+          "translation": "I am reading a book."
+        },
+        {
+          "speaker": "B",
+          "line": "Vi lagar middag.",
+          "translation": "We are eating dinner."
+        },
+        {
+          "speaker": "A",
+          "line": "Hon öppnar dörren.",
+          "translation": "She opens the door."
+        },
+        {
+          "speaker": "B",
+          "line": "Stolen är här.",
+          "translation": "The chair is here."
+        }
+      ],
+      "cultureNote": "Build simple sentences about home and the day.",
+      "quiz": [
+        {
+          "question": "'häfte' → ?",
+          "options": [
+            "book",
+            "read",
+            "dinner",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'häfte' = book."
+        },
+        {
+          "question": "'läser' → ?",
+          "options": [
+            "read",
+            "book",
+            "dinner",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'läser' = read."
+        },
+        {
+          "question": "'middag' → ?",
+          "options": [
+            "dinner",
+            "book",
+            "read",
+            "eat"
+          ],
+          "answerIndex": 0,
+          "explanation": "'middag' = dinner."
+        },
+        {
+          "question": "'lagar' → ?",
+          "options": [
+            "eat",
+            "book",
+            "read",
+            "dinner"
+          ],
+          "answerIndex": 0,
+          "explanation": "'lagar' = eat."
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "level": "A2 · Shopping",
+      "title": "Handla",
+      "focus": "Ask the price and buy one thing.",
+      "vocabulary": [
+        {
+          "word": "köpa",
+          "translation": "buy",
+          "example": "Jag vill köpa den."
+        },
+        {
+          "word": "billig",
+          "translation": "cheap",
+          "example": "Den är billig."
+        },
+        {
+          "word": "dyr",
+          "translation": "expensive",
+          "example": "Den är dyr."
+        },
+        {
+          "word": "storlek",
+          "translation": "size",
+          "example": "Vilken storlek?"
+        },
+        {
+          "word": "prova",
+          "translation": "try on",
+          "example": "Kan jag prova den?"
+        },
+        {
+          "word": "kvitto",
+          "translation": "receipt",
+          "example": "Kvittot, tack."
+        },
+        {
+          "word": "butik",
+          "translation": "store",
+          "example": "Butiken är öppen."
+        },
+        {
+          "word": "betala",
+          "translation": "pay",
+          "example": "Jag vill betala."
+        }
+      ],
+      "grammar": {
+        "title": "Kan jag",
+        "explanation": "Use Kan jag to ask politely in a shop.",
+        "example": "Kan jag prova den?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Kan jag prova den?",
+          "translation": "Can I try it on?"
+        },
+        {
+          "speaker": "B",
+          "line": "Ja. Vilken storlek?",
+          "translation": "Yes. Which size?"
+        },
+        {
+          "speaker": "A",
+          "line": "Den är billig. Jag tar den.",
+          "translation": "It is cheap. I'll take it."
+        },
+        {
+          "speaker": "B",
+          "line": "Kvittot, tack.",
+          "translation": "The receipt, please."
+        }
+      ],
+      "cultureNote": "Ask the price and buy one thing.",
+      "quiz": [
+        {
+          "question": "'köpa' → ?",
+          "options": [
+            "buy",
+            "cheap",
+            "expensive",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'köpa' = buy."
+        },
+        {
+          "question": "'billig' → ?",
+          "options": [
+            "cheap",
+            "buy",
+            "expensive",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'billig' = cheap."
+        },
+        {
+          "question": "'dyr' → ?",
+          "options": [
+            "expensive",
+            "buy",
+            "cheap",
+            "size"
+          ],
+          "answerIndex": 0,
+          "explanation": "'dyr' = expensive."
+        },
+        {
+          "question": "'storlek' → ?",
+          "options": [
+            "size",
+            "buy",
+            "cheap",
+            "expensive"
+          ],
+          "answerIndex": 0,
+          "explanation": "'storlek' = size."
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "level": "A2 · Asking directions",
+      "title": "Hitta vägen",
+      "focus": "Ask how to get to a place.",
+      "vocabulary": [
+        {
+          "word": "karta",
+          "translation": "map",
+          "example": "Har du en karta?"
+        },
+        {
+          "word": "hörnet",
+          "translation": "the corner",
+          "example": "Vid hörnet."
+        },
+        {
+          "word": "bron",
+          "translation": "the bridge",
+          "example": "Efter bron."
+        },
+        {
+          "word": "torget",
+          "translation": "the square",
+          "example": "På torget."
+        },
+        {
+          "word": "bredvid",
+          "translation": "beside",
+          "example": "Bredvid banken."
+        },
+        {
+          "word": "mittemot",
+          "translation": "opposite",
+          "example": "Mittemot parken."
+        },
+        {
+          "word": "fortsätt",
+          "translation": "continue",
+          "example": "Fortsätt rakt."
+        },
+        {
+          "word": "korsningen",
+          "translation": "the crossing",
+          "example": "Vid korsningen."
+        }
+      ],
+      "grammar": {
+        "title": "Hur kommer jag",
+        "explanation": "Use Hur kommer jag till to ask the way.",
+        "example": "Hur kommer jag till torget?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Hur kommer jag till torget?",
+          "translation": "How do I get to the square?"
+        },
+        {
+          "speaker": "B",
+          "line": "Fortsätt rakt, sedan vänster.",
+          "translation": "Continue straight, then left."
+        },
+        {
+          "speaker": "A",
+          "line": "Är det långt?",
+          "translation": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "line": "Nej, vid hörnet.",
+          "translation": "No, at the corner."
+        }
+      ],
+      "cultureNote": "Ask how to get to a place.",
+      "quiz": [
+        {
+          "question": "'karta' → ?",
+          "options": [
+            "map",
+            "the corner",
+            "the bridge",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'karta' = map."
+        },
+        {
+          "question": "'hörnet' → ?",
+          "options": [
+            "the corner",
+            "map",
+            "the bridge",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'hörnet' = the corner."
+        },
+        {
+          "question": "'bron' → ?",
+          "options": [
+            "the bridge",
+            "map",
+            "the corner",
+            "the square"
+          ],
+          "answerIndex": 0,
+          "explanation": "'bron' = the bridge."
+        },
+        {
+          "question": "'torget' → ?",
+          "options": [
+            "the square",
+            "map",
+            "the corner",
+            "the bridge"
+          ],
+          "answerIndex": 0,
+          "explanation": "'torget' = the square."
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "level": "A2 · Making plans",
+      "title": "Planera",
+      "focus": "Say when you will meet.",
+      "vocabulary": [
+        {
+          "word": "på måndag",
+          "translation": "tomorrow",
+          "example": "Vi ses på måndag."
+        },
+        {
+          "word": "ikväll",
+          "translation": "tonight",
+          "example": "Ikväll är jag ledig."
+        },
+        {
+          "word": "reservera",
+          "translation": "book",
+          "example": "Jag vill reservera ett bord."
+        },
+        {
+          "word": "träffa",
+          "translation": "meet",
+          "example": "Jag vill träffa dig."
+        },
+        {
+          "word": "kanske",
+          "translation": "maybe",
+          "example": "Kanske på måndag."
+        },
+        {
+          "word": "om en stund",
+          "translation": "later",
+          "example": "Vi ses om en stund."
+        },
+        {
+          "word": "ledig",
+          "translation": "free",
+          "example": "Är du ledig?"
+        },
+        {
+          "word": "tid",
+          "translation": "time",
+          "example": "Vilken tid?"
+        }
+      ],
+      "grammar": {
+        "title": "Vi ses",
+        "explanation": "Use a time word after the plan.",
+        "example": "Vi ses på måndag."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Är du ledig ikväll?",
+          "translation": "Are you free tonight?"
+        },
+        {
+          "speaker": "B",
+          "line": "Kanske. Vilken tid?",
+          "translation": "Maybe. What time?"
+        },
+        {
+          "speaker": "A",
+          "line": "Vi ses om en stund.",
+          "translation": "See you later."
+        },
+        {
+          "speaker": "B",
+          "line": "Ja, på måndag.",
+          "translation": "Yes, tomorrow."
+        }
+      ],
+      "cultureNote": "Say when you will meet.",
+      "quiz": [
+        {
+          "question": "'på måndag' → ?",
+          "options": [
+            "tomorrow",
+            "tonight",
+            "book",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'på måndag' = tomorrow."
+        },
+        {
+          "question": "'ikväll' → ?",
+          "options": [
+            "tonight",
+            "tomorrow",
+            "book",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'ikväll' = tonight."
+        },
+        {
+          "question": "'reservera' → ?",
+          "options": [
+            "book",
+            "tomorrow",
+            "tonight",
+            "meet"
+          ],
+          "answerIndex": 0,
+          "explanation": "'reservera' = book."
+        },
+        {
+          "question": "'träffa' → ?",
+          "options": [
+            "meet",
+            "tomorrow",
+            "tonight",
+            "book"
+          ],
+          "answerIndex": 0,
+          "explanation": "'träffa' = meet."
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "level": "B1 · Travel",
+      "title": "Resa",
+      "focus": "Buy a ticket and ask about the trip.",
+      "vocabulary": [
+        {
+          "word": "tåg",
+          "translation": "train",
+          "example": "Tåget är sent."
+        },
+        {
+          "word": "biljett",
+          "translation": "ticket",
+          "example": "En biljett, tack."
+        },
+        {
+          "word": "perrong",
+          "translation": "platform",
+          "example": "Perrong två."
+        },
+        {
+          "word": "försening",
+          "translation": "delay",
+          "example": "Det är en försening."
+        },
+        {
+          "word": "resväska",
+          "translation": "suitcase",
+          "example": "Min resväska är tung."
+        },
+        {
+          "word": "avgång",
+          "translation": "departure",
+          "example": "Avgång klockan nio."
+        },
+        {
+          "word": "ankomst",
+          "translation": "arrival",
+          "example": "Ankomst klockan tio."
+        },
+        {
+          "word": "plats",
+          "translation": "seat",
+          "example": "Min plats är här."
+        }
+      ],
+      "grammar": {
+        "title": "När går",
+        "explanation": "Use När går to ask when transport leaves.",
+        "example": "När går tåget?"
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "När går tåget?",
+          "translation": "When does the train leave?"
+        },
+        {
+          "speaker": "B",
+          "line": "Avgång klockan nio, perrong två.",
+          "translation": "Departure at nine, platform two."
+        },
+        {
+          "speaker": "A",
+          "line": "Finns det en försening?",
+          "translation": "Is there a delay?"
+        },
+        {
+          "speaker": "B",
+          "line": "Nej, tåget är i tid.",
+          "translation": "No, the train is on time."
+        }
+      ],
+      "cultureNote": "Buy a ticket and ask about the trip.",
+      "quiz": [
+        {
+          "question": "'tåg' → ?",
+          "options": [
+            "train",
+            "ticket",
+            "platform",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'tåg' = train."
+        },
+        {
+          "question": "'biljett' → ?",
+          "options": [
+            "ticket",
+            "train",
+            "platform",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'biljett' = ticket."
+        },
+        {
+          "question": "'perrong' → ?",
+          "options": [
+            "platform",
+            "train",
+            "ticket",
+            "delay"
+          ],
+          "answerIndex": 0,
+          "explanation": "'perrong' = platform."
+        },
+        {
+          "question": "'försening' → ?",
+          "options": [
+            "delay",
+            "train",
+            "ticket",
+            "platform"
+          ],
+          "answerIndex": 0,
+          "explanation": "'försening' = delay."
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "level": "B1 · Health",
+      "title": "Hälsa och kropp",
+      "focus": "Say what hurts and ask for help.",
+      "vocabulary": [
+        {
+          "word": "läkare",
+          "translation": "doctor",
+          "example": "Jag behöver en läkare."
+        },
+        {
+          "word": "apotek",
+          "translation": "pharmacy",
+          "example": "Apoteket är nära."
+        },
+        {
+          "word": "huvudvärk",
+          "translation": "headache",
+          "example": "Jag har huvudvärk."
+        },
+        {
+          "word": "feber",
+          "translation": "fever",
+          "example": "Jag har feber."
+        },
+        {
+          "word": "medicin",
+          "translation": "medicine",
+          "example": "Jag behöver medicin."
+        },
+        {
+          "word": "sova",
+          "translation": "rest",
+          "example": "Du behöver sova."
+        },
+        {
+          "word": "ont",
+          "translation": "pain",
+          "example": "Jag har ont."
+        },
+        {
+          "word": "sjuk",
+          "translation": "ill",
+          "example": "Jag är sjuk."
+        }
+      ],
+      "grammar": {
+        "title": "Jag har",
+        "explanation": "Use Jag har for a health problem.",
+        "example": "Jag har feber."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Jag är sjuk. Jag har feber.",
+          "translation": "I am ill. I have a fever."
+        },
+        {
+          "speaker": "B",
+          "line": "Du behöver sova.",
+          "translation": "You need to rest."
+        },
+        {
+          "speaker": "A",
+          "line": "Var finns apoteket?",
+          "translation": "Where is the pharmacy?"
+        },
+        {
+          "speaker": "B",
+          "line": "Apoteket är nära.",
+          "translation": "The pharmacy is nearby."
+        }
+      ],
+      "cultureNote": "Say what hurts and ask for help.",
+      "quiz": [
+        {
+          "question": "'läkare' → ?",
+          "options": [
+            "doctor",
+            "pharmacy",
+            "headache",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'läkare' = doctor."
+        },
+        {
+          "question": "'apotek' → ?",
+          "options": [
+            "pharmacy",
+            "doctor",
+            "headache",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'apotek' = pharmacy."
+        },
+        {
+          "question": "'huvudvärk' → ?",
+          "options": [
+            "headache",
+            "doctor",
+            "pharmacy",
+            "fever"
+          ],
+          "answerIndex": 0,
+          "explanation": "'huvudvärk' = headache."
+        },
+        {
+          "question": "'feber' → ?",
+          "options": [
+            "fever",
+            "doctor",
+            "pharmacy",
+            "headache"
+          ],
+          "answerIndex": 0,
+          "explanation": "'feber' = fever."
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "level": "B2 · Discussion",
+      "title": "Diskutera",
+      "focus": "Agree, add a point, and close.",
+      "vocabulary": [
+        {
+          "word": "jag håller med",
+          "translation": "I agree",
+          "example": "Jag håller med dig."
+        },
+        {
+          "word": "för det första",
+          "translation": "firstly",
+          "example": "För det första är det billigt."
+        },
+        {
+          "word": "dessutom",
+          "translation": "moreover",
+          "example": "Dessutom är det nära."
+        },
+        {
+          "word": "sammanfattningsvis",
+          "translation": "in summary",
+          "example": "Sammanfattningsvis är det bra."
+        },
+        {
+          "word": "exempel",
+          "translation": "example",
+          "example": "Till exempel det här."
+        },
+        {
+          "word": "poäng",
+          "translation": "point",
+          "example": "Det är en bra poäng."
+        },
+        {
+          "word": "fråga",
+          "translation": "question",
+          "example": "Jag har en fråga."
+        },
+        {
+          "word": "svar",
+          "translation": "answer",
+          "example": "Det är mitt svar."
+        }
+      ],
+      "grammar": {
+        "title": "Jag håller med",
+        "explanation": "Start with agreement, then add a reason.",
+        "example": "Jag håller med, eftersom det är nära."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Jag håller med dig.",
+          "translation": "I agree with you."
+        },
+        {
+          "speaker": "B",
+          "line": "Dessutom är det nära.",
+          "translation": "Moreover, it is nearby."
+        },
+        {
+          "speaker": "A",
+          "line": "Det är en bra poäng.",
+          "translation": "That is a good point."
+        },
+        {
+          "speaker": "B",
+          "line": "Sammanfattningsvis är det bra.",
+          "translation": "In summary, it is good."
+        }
+      ],
+      "cultureNote": "Agree, add a point, and close.",
+      "quiz": [
+        {
+          "question": "'jag håller med' → ?",
+          "options": [
+            "I agree",
+            "firstly",
+            "moreover",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'jag håller med' = I agree."
+        },
+        {
+          "question": "'för det första' → ?",
+          "options": [
+            "firstly",
+            "I agree",
+            "moreover",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'för det första' = firstly."
+        },
+        {
+          "question": "'dessutom' → ?",
+          "options": [
+            "moreover",
+            "I agree",
+            "firstly",
+            "in summary"
+          ],
+          "answerIndex": 0,
+          "explanation": "'dessutom' = moreover."
+        },
+        {
+          "question": "'sammanfattningsvis' → ?",
+          "options": [
+            "in summary",
+            "I agree",
+            "firstly",
+            "moreover"
+          ],
+          "answerIndex": 0,
+          "explanation": "'sammanfattningsvis' = in summary."
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "level": "C1 · Study",
+      "title": "Studier",
+      "focus": "Talk about classes and assignments.",
+      "vocabulary": [
+        {
+          "word": "föreläsning",
+          "translation": "lecture",
+          "example": "Föreläsningen börjar nu."
+        },
+        {
+          "word": "uppgift",
+          "translation": "assignment",
+          "example": "Uppgiften är lång."
+        },
+        {
+          "word": "sista dag",
+          "translation": "deadline",
+          "example": "Sista dag är på fredag."
+        },
+        {
+          "word": "anteckningar",
+          "translation": "notes",
+          "example": "Jag skriver anteckningar."
+        },
+        {
+          "word": "bibliotek",
+          "translation": "library",
+          "example": "Jag läser i biblioteket."
+        },
+        {
+          "word": "examen",
+          "translation": "exam",
+          "example": "Examen är nästa vecka."
+        },
+        {
+          "word": "kurs",
+          "translation": "course",
+          "example": "Kursen är svår."
+        },
+        {
+          "word": "inlämning",
+          "translation": "submission",
+          "example": "Inlämningen är klar."
+        }
+      ],
+      "grammar": {
+        "title": "Jag behöver",
+        "explanation": "Use Jag behöver for study needs.",
+        "example": "Jag behöver mer tid för uppgiften."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "När är sista dag?",
+          "translation": "When is the deadline?"
+        },
+        {
+          "speaker": "B",
+          "line": "Sista dag är på fredag.",
+          "translation": "The deadline is on Friday."
+        },
+        {
+          "speaker": "A",
+          "line": "Jag läser i biblioteket.",
+          "translation": "I study in the library."
+        },
+        {
+          "speaker": "B",
+          "line": "Examen är nästa vecka.",
+          "translation": "The exam is next week."
+        }
+      ],
+      "cultureNote": "Talk about classes and assignments.",
+      "quiz": [
+        {
+          "question": "'föreläsning' → ?",
+          "options": [
+            "lecture",
+            "assignment",
+            "deadline",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'föreläsning' = lecture."
+        },
+        {
+          "question": "'uppgift' → ?",
+          "options": [
+            "assignment",
+            "lecture",
+            "deadline",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'uppgift' = assignment."
+        },
+        {
+          "question": "'sista dag' → ?",
+          "options": [
+            "deadline",
+            "lecture",
+            "assignment",
+            "notes"
+          ],
+          "answerIndex": 0,
+          "explanation": "'sista dag' = deadline."
+        },
+        {
+          "question": "'anteckningar' → ?",
+          "options": [
+            "notes",
+            "lecture",
+            "assignment",
+            "deadline"
+          ],
+          "answerIndex": 0,
+          "explanation": "'anteckningar' = notes."
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "level": "C2 · Debate",
+      "title": "Debatt",
+      "focus": "Make a claim and answer a challenge.",
+      "vocabulary": [
+        {
+          "word": "påstående",
+          "translation": "claim",
+          "example": "Ditt påstående är tydligt."
+        },
+        {
+          "word": "motargument",
+          "translation": "counterargument",
+          "example": "Här är ett motargument."
+        },
+        {
+          "word": "bevis",
+          "translation": "evidence",
+          "example": "Var är beviset?"
+        },
+        {
+          "word": "invändning",
+          "translation": "objection",
+          "example": "Jag har en invändning."
+        },
+        {
+          "word": "granska",
+          "translation": "question",
+          "example": "Vi kan granska det."
+        },
+        {
+          "word": "hållbar",
+          "translation": "sustainable",
+          "example": "Är planen hållbar?"
+        },
+        {
+          "word": "avslutning",
+          "translation": "conclusion",
+          "example": "Min avslutning är kort."
+        },
+        {
+          "word": "bemöta",
+          "translation": "respond to",
+          "example": "Jag vill bemöta det."
+        }
+      ],
+      "grammar": {
+        "title": "Även om",
+        "explanation": "Use a claim, then a limit.",
+        "example": "Även om idén är bra behövs bevis."
+      },
+      "dialogue": [
+        {
+          "speaker": "A",
+          "line": "Ditt påstående är tydligt.",
+          "translation": "Your claim is clear."
+        },
+        {
+          "speaker": "B",
+          "line": "Här är ett motargument.",
+          "translation": "Here is a counterargument."
+        },
+        {
+          "speaker": "A",
+          "line": "Var är beviset?",
+          "translation": "Where is the evidence?"
+        },
+        {
+          "speaker": "B",
+          "line": "Min avslutning är kort.",
+          "translation": "My conclusion is short."
+        }
+      ],
+      "cultureNote": "Make a claim and answer a challenge.",
+      "quiz": [
+        {
+          "question": "'påstående' → ?",
+          "options": [
+            "claim",
+            "counterargument",
+            "evidence",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'påstående' = claim."
+        },
+        {
+          "question": "'motargument' → ?",
+          "options": [
+            "counterargument",
+            "claim",
+            "evidence",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'motargument' = counterargument."
+        },
+        {
+          "question": "'bevis' → ?",
+          "options": [
+            "evidence",
+            "claim",
+            "counterargument",
+            "objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "'bevis' = evidence."
+        },
+        {
+          "question": "'invändning' → ?",
+          "options": [
+            "objection",
+            "claim",
+            "counterargument",
+            "evidence"
+          ],
+          "answerIndex": 0,
+          "explanation": "'invändning' = objection."
         }
       ]
     }

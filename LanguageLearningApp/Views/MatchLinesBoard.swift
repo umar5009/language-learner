@@ -8,12 +8,13 @@ struct MatchLinesBoard: View {
     let checked: Bool
     @Binding var connections: [String: String]
 
-    @Namespace private var slide
     @State private var selectedRight: String?
     @State private var draggingRight: String?
     @State private var dragOffset: CGFloat = 0
     @State private var dragStartIndex: Int?
-    @State private var rowFrames: [Int: CGRect] = [:]
+
+    private let rowHeight: CGFloat = 52
+    private let rowSpacing: CGFloat = 12
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -28,7 +29,7 @@ struct MatchLinesBoard: View {
             }
 
             HStack(alignment: .top, spacing: 14) {
-                VStack(spacing: 12) {
+                VStack(spacing: rowSpacing) {
                     ForEach(Array(pairs.enumerated()), id: \.element.id) { index, pair in
                         matchBox(
                             text: pair.left,
@@ -39,24 +40,17 @@ struct MatchLinesBoard: View {
                     }
                 }
 
-                VStack(spacing: 12) {
-                    ForEach(Array(rightItems.enumerated()), id: \.element) { index, right in
+                ZStack(alignment: .top) {
+                    ForEach(rightItems, id: \.self) { right in
+                        let index = rightItems.firstIndex(of: right) ?? 0
                         matchBox(
                             text: right,
                             aligned: isAligned(index),
                             selected: selectedRight == right || draggingRight == right,
                             movable: true
                         )
-                        .matchedGeometryEffect(id: right, in: slide)
-                        .background(
-                            GeometryReader { geo in
-                                Color.clear.preference(
-                                    key: MatchRowFrameKey.self,
-                                    value: [index: geo.frame(in: .named("matchBoard"))]
-                                )
-                            }
-                        )
-                        .offset(y: draggingRight == right ? dragOffset : 0)
+                        .frame(maxWidth: .infinity)
+                        .offset(y: blockOffset(for: right))
                         .zIndex(draggingRight == right ? 1 : 0)
                         .transaction { transaction in
                             if draggingRight == right {
@@ -69,20 +63,34 @@ struct MatchLinesBoard: View {
                         }
                     }
                 }
+                .frame(maxWidth: .infinity, minHeight: boardHeight, alignment: .top)
             }
             .coordinateSpace(name: "matchBoard")
-            .onPreferenceChange(MatchRowFrameKey.self) { rowFrames = $0 }
-            .animation(.spring(response: 0.38, dampingFraction: 0.84), value: rightItems)
-            .animation(.easeInOut(duration: 0.2), value: selectedRight)
+            .animation(.spring(response: 0.42, dampingFraction: 0.84), value: rightItems)
+            .animation(.spring(response: 0.36, dampingFraction: 0.86), value: selectedRight)
         }
         .onAppear { syncConnections() }
         .onChange(of: rightItems) { _, _ in
             syncConnections()
         }
         .onChange(of: checked) { _, _ in
-            endDrag()
+            settleDrag()
             selectedRight = nil
         }
+    }
+
+    private var boardHeight: CGFloat {
+        guard !rightItems.isEmpty else { return rowHeight }
+        return CGFloat(rightItems.count) * rowHeight + CGFloat(rightItems.count - 1) * rowSpacing
+    }
+
+    private func blockOffset(for right: String) -> CGFloat {
+        let index = rightItems.firstIndex(of: right) ?? 0
+        let slot = CGFloat(index) * rowPitch
+        if draggingRight == right {
+            return slot + dragOffset
+        }
+        return slot
     }
 
     private func matchBox(text: String, aligned: Bool, selected: Bool, movable: Bool) -> some View {
@@ -104,8 +112,7 @@ struct MatchLinesBoard: View {
             .multilineTextAlignment(.center)
             .foregroundStyle(.white)
             .padding(.horizontal, 10)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: 52)
+            .frame(maxWidth: .infinity, minHeight: rowHeight, maxHeight: rowHeight)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(fill)
@@ -122,6 +129,7 @@ struct MatchLinesBoard: View {
                         .padding(8)
                 }
             }
+            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .accessibilityAddTraits(movable ? .isButton : [])
             .accessibilityHint(movable ? "Move this word beside its match" : "Fixed word")
     }
@@ -132,7 +140,7 @@ struct MatchLinesBoard: View {
     }
 
     private func reorderGesture(for right: String) -> some Gesture {
-        DragGesture(minimumDistance: 8, coordinateSpace: .named("matchBoard"))
+        DragGesture(minimumDistance: 6, coordinateSpace: .named("matchBoard"))
             .onChanged { value in
                 guard !checked else { return }
                 if dragStartIndex == nil {
@@ -152,8 +160,8 @@ struct MatchLinesBoard: View {
                 dragOffset = value.translation.height - CGFloat(settled - start) * rowPitch
             }
             .onEnded { _ in
-                withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) {
-                    endDrag()
+                withAnimation(.spring(response: 0.38, dampingFraction: 0.82)) {
+                    settleDrag()
                 }
             }
     }
@@ -164,7 +172,9 @@ struct MatchLinesBoard: View {
            let from = rightItems.firstIndex(of: selectedRight),
            let to = rightItems.firstIndex(of: right) {
             moveRight(from: from, to: to, playSound: true)
-            self.selectedRight = nil
+            withAnimation(.spring(response: 0.36, dampingFraction: 0.86)) {
+                self.selectedRight = nil
+            }
         } else if selectedRight == right {
             selectedRight = nil
         } else {
@@ -174,7 +184,7 @@ struct MatchLinesBoard: View {
 
     private func moveRight(from: Int, to: Int, playSound: Bool) {
         guard rightItems.indices.contains(from), rightItems.indices.contains(to), from != to else { return }
-        withAnimation(.spring(response: 0.34, dampingFraction: 0.86)) {
+        withAnimation(.spring(response: 0.40, dampingFraction: 0.82)) {
             let item = rightItems.remove(at: from)
             rightItems.insert(item, at: to)
         }
@@ -183,23 +193,20 @@ struct MatchLinesBoard: View {
         }
     }
 
-    private func endDrag() {
+    private func settleDrag() {
         draggingRight = nil
         dragOffset = 0
         dragStartIndex = nil
     }
 
     private var rowPitch: CGFloat {
-        if let first = rowFrames[0], let second = rowFrames[1] {
-            return max(second.midY - first.midY, 1)
-        }
-        return 64
+        rowHeight + rowSpacing
     }
 
     private func rowIndex(at point: CGPoint) -> Int? {
-        rowFrames.min { lhs, rhs in
-            abs(lhs.value.midY - point.y) < abs(rhs.value.midY - point.y)
-        }?.key
+        guard !rightItems.isEmpty else { return nil }
+        let raw = Int((point.y / rowPitch).rounded(.down))
+        return min(max(raw, 0), rightItems.count - 1)
     }
 
     private func syncConnections() {
@@ -208,12 +215,5 @@ struct MatchLinesBoard: View {
             next[pair.left] = rightItems[index]
         }
         connections = next
-    }
-}
-
-private struct MatchRowFrameKey: PreferenceKey {
-    static var defaultValue: [Int: CGRect] = [:]
-    static func reduce(value: inout [Int: CGRect], nextValue: () -> [Int: CGRect]) {
-        value.merge(nextValue(), uniquingKeysWith: { $1 })
     }
 }

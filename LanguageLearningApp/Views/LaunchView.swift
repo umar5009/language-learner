@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Animated splash after the static launch storyboard. Uses the LinguaPath icon: a speech tile, a dotted path, and a flag.
+/// Animated splash after the static launch storyboard. Uses the LinguaPath owl graduate icon.
 struct LaunchView: View {
     var onFinished: () -> Void
 

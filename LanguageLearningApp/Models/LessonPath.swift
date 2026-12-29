@@ -74,7 +74,8 @@ struct DrillItem: Identifiable, Hashable {
 
 enum LessonPathBuilder {
     static func units(for course: LanguageCourse) -> [LessonUnit] {
-        course.weeks.enumerated().map { index, week in
+        PracticePathCatalog.practices.enumerated().compactMap { index, practice in
+            guard let week = course.weeks.first(where: { $0.week == practice.weekNumber }) else { return nil }
             let unitIndex = index + 1
             let ageBand = UserProfileStore.shared.ageBand
             let nodes: [LessonNode] = [
@@ -83,15 +84,15 @@ enum LessonPathBuilder {
                 node(week: week, unit: unitIndex, kind: .grammar, title: pointTitle(kind: .grammar, unitIndex: unitIndex, ageBand: ageBand), subtitle: week.grammar.title),
                 node(week: week, unit: unitIndex, kind: .listenSpeak, title: pointTitle(kind: .listenSpeak, unitIndex: unitIndex, ageBand: ageBand), subtitle: "Hear it, then say it"),
                 node(week: week, unit: unitIndex, kind: .review, title: pointTitle(kind: .review, unitIndex: unitIndex, ageBand: ageBand), subtitle: "Mix of this unit"),
-                node(week: week, unit: unitIndex, kind: .checkpoint, title: "Module test", subtitle: "Listen, speak, write, and boxes")
+                node(week: week, unit: unitIndex, kind: .checkpoint, title: "Practice test", subtitle: "Listen, speak, write, and boxes")
             ]
             return LessonUnit(
                 id: "u\(week.week)",
                 index: unitIndex,
                 weekNumber: week.week,
-                level: week.level,
-                title: week.title,
-                focus: week.focus,
+                level: practice.level,
+                title: practice.title,
+                focus: practice.subtitle,
                 nodes: nodes
             )
         }
@@ -174,9 +175,44 @@ enum LessonPathBuilder {
         )
     }
 
+    static func lessonTestDrills(week: CourseWeek, course: LanguageCourse, unitIndex: Int, node: LessonNode) -> [DrillItem] {
+        let practiceIndex = PracticePathCatalog.index(forWeek: week.week).map { $0 + 1 } ?? unitIndex
+        let testNode = LessonNode(
+            id: "\(node.id)-lesson-test",
+            unitIndex: practiceIndex,
+            weekNumber: week.week,
+            kind: .checkpoint,
+            title: "Lesson test",
+            subtitle: "Listen, speak, write, and choose"
+        )
+        let items = moduleTestDrills(week: week, course: course, node: testNode)
+        let lang = GrammarCoach.languageCode(forCourseId: course.id)
+        let band = CourseStartCatalog.band(unitIndex: practiceIndex, ageBand: UserProfileStore.shared.ageBand)
+        return fitProduction(items, band: band, lang: lang)
+    }
+
+    static func blockTestDrills(course: LanguageCourse, test: BlockSkillTest) -> [DrillItem] {
+        var items: [DrillItem] = []
+        for practice in test.practices {
+            guard let week = course.weeks.first(where: { $0.week == practice.weekNumber }) else { continue }
+            let unitIndex = (PracticePathCatalog.index(forWeek: practice.weekNumber) ?? 0) + 1
+            let node = LessonNode(
+                id: "\(test.nodeId)-w\(practice.weekNumber)",
+                unitIndex: unitIndex,
+                weekNumber: practice.weekNumber,
+                kind: .checkpoint,
+                title: test.title,
+                subtitle: practice.title
+            )
+            items.append(contentsOf: lessonTestDrills(week: week, course: course, unitIndex: unitIndex, node: node).prefix(3))
+        }
+        return Array(items.prefix(9))
+    }
+
     /// One city lesson: this city's level only, with each target used once.
     static func cityDrills(week: CourseWeek, course: LanguageCourse, unitIndex: Int, node: LessonNode) -> [DrillItem] {
-        let band = CourseStartCatalog.band(unitIndex: unitIndex, ageBand: UserProfileStore.shared.ageBand)
+        let practiceIndex = PracticePathCatalog.index(forWeek: week.week).map { $0 + 1 } ?? unitIndex
+        let band = CourseStartCatalog.band(unitIndex: practiceIndex, ageBand: UserProfileStore.shared.ageBand)
         let lang = GrammarCoach.languageCode(forCourseId: course.id)
         let raw: [DrillItem]
         switch band {

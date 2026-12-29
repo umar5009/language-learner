@@ -93,6 +93,12 @@
 		AA00000000000000000000DA /* WordHintExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000DB /* WordHintExamples.swift */; };
 		AA00000000000000000000EA /* SentenceRuleCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000EB /* SentenceRuleCatalog.swift */; };
 		AA00000000000000000000EE /* CityModuleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000EF /* CityModuleView.swift */; };
+		AA00000000000000000000F0 /* PracticePathCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F1 /* PracticePathCatalog.swift */; };
+		AA00000000000000000000F2 /* PracticePathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F3 /* PracticePathView.swift */; };
+		AA00000000000000000000F4 /* SkillTestCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F5 /* SkillTestCatalog.swift */; };
+		AA00000000000000000000F6 /* LeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F7 /* LeaderboardView.swift */; };
+		AA00000000000000000000F8 /* ModuleExamCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F9 /* ModuleExamCatalog.swift */; };
+		AA00000000000000000000FA /* ModuleExamBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000FB /* ModuleExamBank.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -183,6 +189,12 @@
 		AA00000000000000000000ED /* chest_open_gold.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = chest_open_gold.mp4; sourceTree = "<group>"; };
 		AA00000000000000000000E9 /* AnimatedGIFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedGIFView.swift; sourceTree = "<group>"; };
 		AA00000000000000000000EF /* CityModuleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityModuleView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000F1 /* PracticePathCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticePathCatalog.swift; sourceTree = "<group>"; };
+		AA00000000000000000000F3 /* PracticePathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticePathView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000F5 /* SkillTestCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillTestCatalog.swift; sourceTree = "<group>"; };
+		AA00000000000000000000F7 /* LeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000F9 /* ModuleExamCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleExamCatalog.swift; sourceTree = "<group>"; };
+		AA00000000000000000000FB /* ModuleExamBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleExamBank.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -242,6 +254,10 @@
 				AA00000000000000000000D1 /* PathPrize.swift */,
 				AA00000000000000000000D3 /* CountryMapCatalog.swift */,
 				AA00000000000000000000D7 /* CourseStartCatalog.swift */,
+				AA00000000000000000000F1 /* PracticePathCatalog.swift */,
+				AA00000000000000000000F5 /* SkillTestCatalog.swift */,
+				AA00000000000000000000F9 /* ModuleExamCatalog.swift */,
+				AA00000000000000000000FB /* ModuleExamBank.swift */,
 				AA00000000000000000000D9 /* WordHintCatalog.swift */,
 				AA00000000000000000000DB /* WordHintExamples.swift */,
 				AA00000000000000000000EB /* SentenceRuleCatalog.swift */,
@@ -305,6 +321,8 @@
 				AA00000000000000000000C7 /* PathMapView.swift */,
 				AA00000000000000000000D5 /* CountryMapView.swift */,
 				AA00000000000000000000EF /* CityModuleView.swift */,
+				AA00000000000000000000F3 /* PracticePathView.swift */,
+				AA00000000000000000000F7 /* LeaderboardView.swift */,
 				AA00000000000000000000E9 /* AnimatedGIFView.swift */,
 				AA00000000000000000000CD /* LearnerAvatarView.swift */,
 				AA00000000000000000000CF /* PathMapBackground.swift */,
@@ -491,6 +509,7 @@
 				AA00000000000000000000C6 /* PathMapView.swift in Sources */,
 				AA00000000000000000000D4 /* CountryMapView.swift in Sources */,
 				AA00000000000000000000D6 /* CourseStartCatalog.swift in Sources */,
+				AA00000000000000000000F0 /* PracticePathCatalog.swift in Sources */,
 				AA00000000000000000000D8 /* WordHintCatalog.swift in Sources */,
 				AA00000000000000000000DA /* WordHintExamples.swift in Sources */,
 				AA00000000000000000000EA /* SentenceRuleCatalog.swift in Sources */,
@@ -498,6 +517,11 @@
 				AA00000000000000000000CE /* PathMapBackground.swift in Sources */,
 				AA00000000000000000000E8 /* AnimatedGIFView.swift in Sources */,
 				AA00000000000000000000EE /* CityModuleView.swift in Sources */,
+				AA00000000000000000000F2 /* PracticePathView.swift in Sources */,
+				AA00000000000000000000F4 /* SkillTestCatalog.swift in Sources */,
+				AA00000000000000000000F6 /* LeaderboardView.swift in Sources */,
+				AA00000000000000000000F8 /* ModuleExamCatalog.swift in Sources */,
+				AA00000000000000000000FA /* ModuleExamBank.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -7,6 +7,12 @@ struct LessonSessionView: View {
     var customDrills: [DrillItem]? = nil
     var awardsLessonCredit: Bool = true
     var cityNodeIds: [String] = []
+    var lessonTestDrills: [DrillItem] = []
+    var testRecordId: String? = nil
+    var isSkillTest: Bool = false
+    var celebrationTitle: String = "Lesson Complete!"
+    var testIntroTitle: String? = nil
+    var testIntroDetail: String? = nil
     var onSessionFinished: ((Int, Int) -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
@@ -45,6 +51,8 @@ struct LessonSessionView: View {
     @State private var hintLeaving = false
     @State private var hintToken = 0
     @State private var showingSentenceRule = false
+    @State private var awaitingTestStart = false
+    @State private var inSkillTest = false
     @State private var speakArmed = false
     @State private var speakSettleToken = 0
     @Namespace private var wordFlight
@@ -73,6 +81,8 @@ struct LessonSessionView: View {
             Color(red: 0.07, green: 0.09, blue: 0.12).ignoresSafeArea()
             if finished {
                 resultsView
+            } else if awaitingTestStart {
+                testIntroView
             } else if let current {
                 ZStack {
                     VStack(spacing: 0) {
@@ -163,6 +173,15 @@ struct LessonSessionView: View {
                 }
             }
             .frame(height: 14)
+            if inSkillTest || isSkillTest {
+                Text("TEST")
+                    .font(.system(size: 10, weight: .heavy))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Color(red: 0.98, green: 0.58, blue: 0.12))
+                    .clipShape(Capsule())
+            }
             ZStack(alignment: .topTrailing) {
                 GemLifeChip(
                     count: gameStore.gems,
@@ -278,7 +297,7 @@ struct LessonSessionView: View {
                 .minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .onTapGesture {
-                    if hintNote != nil, !hintShown {
+                    if hintNote != nil, !hintShown, !(testRecordId?.hasPrefix("module-") ?? false) {
                         replayHint()
                     }
                 }
@@ -530,7 +549,7 @@ struct LessonSessionView: View {
 
     @ViewBuilder
     private var hintNoteButton: some View {
-        if hintNote != nil, !hintShown {
+        if hintNote != nil, !hintShown, !(testRecordId?.hasPrefix("module-") ?? false) {
             Button(action: replayHint) {
                 Image(systemName: "note.text")
                     .font(.title3.weight(.bold))
@@ -668,7 +687,7 @@ struct LessonSessionView: View {
                 .font(.title2.bold())
                 .foregroundStyle(GameTheme.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            if item.kind == .typeListen || item.kind == .speak {
+            if (item.kind == .typeListen || item.kind == .speak) && !item.speakText.isEmpty {
                 Button {
                     voice.speak(item.speakText, courseId: course.id)
                 } label: {
@@ -917,13 +936,51 @@ struct LessonSessionView: View {
         return rights
     }
 
+    private var testIntroView: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 54, weight: .bold))
+                .foregroundStyle(Color(red: 0.98, green: 0.72, blue: 0.22))
+            Text(testIntroTitle ?? (isSkillTest ? "3-lesson test" : "Lesson test"))
+                .font(.system(size: 32, weight: .heavy, design: .rounded))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+            Text(testIntroDetail ?? (isSkillTest ? "This test checks the last 3 lessons. Listen, speak, write, and choose." : "The lesson is done. This test checks listening, speaking, writing, and choosing."))
+                .font(.body)
+                .foregroundStyle(Color.white.opacity(0.78))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 28)
+            Text("Marks are out of 100")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color(red: 0.98, green: 0.78, blue: 0.28))
+            Spacer()
+            Button {
+                startSkillTest()
+            } label: {
+                Text("Start test")
+                    .font(.headline.bold())
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(GameTheme.path)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .padding(.horizontal, 22)
+            .padding(.bottom, 28)
+        }
+    }
+
     private var resultsView: some View {
         let percent = drills.isEmpty ? 0 : Int((Double(correctCount) / Double(drills.count) * 100).rounded())
         let gainedXP = awardsLessonCredit ? GameStore.lessonXP + (percent == 100 ? GameStore.perfectBonus : 0) : 0
+        let marks = SkillTestCatalog.marks(correct: correctCount, total: drills.count)
         return StageCelebrationView(
             scoreText: "\(correctCount)/\(drills.count)",
             xpText: "+\(gainedXP) XP",
             gemText: lessonGemReward > 0 ? "+\(lessonGemReward) gems" : nil,
+            marksText: (inSkillTest || isSkillTest || testRecordId != nil) ? "Marks \(marks)/100 · \(marks >= ModuleExamCatalog.passMark ? "Pass" : "Keep practising")" : nil,
+            celebrationTitle: celebrationTitle,
             streak: gameStore.streak,
             streakIncreased: gameStore.streak > streakBefore || (streakBefore == 0 && gameStore.streak > 0),
             showChest: stageChestDue,
@@ -1017,9 +1074,11 @@ struct LessonSessionView: View {
             }
             switch item.kind {
             case .listenSelect, .selectMeaning: return "Choose the matching letter"
-            case .matchPairs: return "Match the letters"
             default: break
             }
+        }
+        if item.kind == .listenSelect, item.prompt != item.speakText {
+            return item.hint
         }
         switch item.kind {
         case .selectMeaning, .listenSelect:
@@ -1038,7 +1097,10 @@ struct LessonSessionView: View {
     private func bubbleText(_ item: DrillItem) -> String {
         if isAlphabetStage { return item.prompt }
         switch item.kind {
-        case .selectMeaning, .listenSelect:
+        case .listenSelect:
+            if item.prompt != item.speakText { return item.prompt }
+            return item.speakText.isEmpty ? item.prompt : item.speakText
+        case .selectMeaning:
             return item.speakText.isEmpty ? item.prompt : item.speakText
         case .selectWord, .wordBank:
             return item.prompt
@@ -1050,6 +1112,10 @@ struct LessonSessionView: View {
     }
 
     private func promptSpeech(_ item: DrillItem) -> (text: String, courseId: String) {
+        if item.kind == .listenSelect {
+            let spoken = item.speakText.isEmpty ? item.prompt : item.speakText
+            return (spoken, course.id)
+        }
         let text = bubbleText(item)
         if isAlphabetStage {
             // The speaker always teaches the learning language, even when the prompt shows the main-language letter.
@@ -1090,6 +1156,21 @@ struct LessonSessionView: View {
             )
         }
         loadingDrills = false
+        if isSkillTest {
+            awaitingTestStart = true
+        } else {
+            prepareCurrent()
+        }
+    }
+
+    private func startSkillTest() {
+        awaitingTestStart = false
+        inSkillTest = true
+        if !lessonTestDrills.isEmpty {
+            drills = lessonTestDrills
+        }
+        index = 0
+        correctCount = 0
         prepareCurrent()
     }
 
@@ -1176,7 +1257,7 @@ struct LessonSessionView: View {
     }
 
     private func replayHint() {
-        guard hintNote != nil, !hintShown else { return }
+        guard hintNote != nil, !hintShown, !(testRecordId?.hasPrefix("module-") ?? false) else { return }
         hintToken += 1
         let token = hintToken
         hintLeaving = false
@@ -1366,13 +1447,26 @@ struct LessonSessionView: View {
         showCorrectBurst = false
         questionPop = false
         if index + 1 >= drills.count {
+            if !inSkillTest && !isSkillTest && !lessonTestDrills.isEmpty {
+                awaitingTestStart = true
+                return
+            }
             if awardsLessonCredit {
                 let cityIds = cityNodeIds.isEmpty ? [node.id] : cityNodeIds
                 let alreadyCleared = cityIds.allSatisfy { gameStore.isLessonCompleted(courseId: course.id, nodeId: $0) }
                 lessonGemReward = alreadyCleared ? 0 : GameStore.lessonGemReward
-                stageChestDue = !alreadyCleared && node.unitIndex % 3 == 0 && (node.kind == .checkpoint || !cityNodeIds.isEmpty)
+                let practice = PracticePathCatalog.practice(forWeek: week.week)
+                let levelFinished = practice.map { PracticePathCatalog.isLastPracticeOfLevel($0) } ?? false
+                stageChestDue = !alreadyCleared && levelFinished && (node.kind == .checkpoint || !cityNodeIds.isEmpty)
+                if let testRecordId {
+                    gameStore.recordTest(courseId: course.id, testId: testRecordId, correct: correctCount, total: drills.count)
+                }
                 if cityNodeIds.isEmpty {
-                    gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
+                    let marks = SkillTestCatalog.marks(correct: correctCount, total: drills.count)
+                    let moduleFailed = node.id.hasPrefix("module-") && marks < ModuleExamCatalog.passMark
+                    if !moduleFailed {
+                        gameStore.completeLesson(courseId: course.id, nodeId: node.id, correct: correctCount, total: drills.count)
+                    }
                 } else {
                     gameStore.completeCity(
                         courseId: course.id,

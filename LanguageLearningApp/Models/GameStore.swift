@@ -23,6 +23,7 @@ final class GameStore: ObservableObject {
     @Published private(set) var completedLessons: Set<String> = []
     @Published private(set) var lessonStars: [String: Int] = [:]
     @Published private(set) var lessonScores: [String: String] = [:]
+    @Published private(set) var testMarks: [String: String] = [:]
     @Published private(set) var lastPracticeDay: String = ""
     @Published private(set) var dailyLessonDone = false
     @Published private(set) var dailySpeakCount = 0
@@ -38,6 +39,7 @@ final class GameStore: ObservableObject {
     private let lessonsKey = "game.lessons.v1"
     private let starsKey = "game.stars.v1"
     private let scoresKey = "game.scores.v1"
+    private let testMarksKey = "game.testMarks.v1"
     private let lastDayKey = "game.lastDay.v1"
     private let heartsDayKey = "game.heartsDay.v1"
     private let dailyLessonKey = "game.dailyLesson.v1"
@@ -75,6 +77,9 @@ final class GameStore: ObservableObject {
         }
         if let saved = defaults.dictionary(forKey: scoresKey) {
             lessonScores = saved.compactMapValues { $0 as? String }
+        }
+        if let saved = defaults.dictionary(forKey: testMarksKey) {
+            testMarks = saved.compactMapValues { $0 as? String }
         }
         lastPracticeDay = defaults.string(forKey: lastDayKey) ?? ""
         if let saved = defaults.array(forKey: practicedDaysKey) as? [String] {
@@ -153,6 +158,26 @@ final class GameStore: ObservableObject {
 
     func scoreLabel(courseId: String, nodeId: String) -> String? {
         lessonScores[lessonKey(courseId: courseId, nodeId: nodeId)]
+    }
+
+    func testResult(courseId: String, testId: String) -> (correct: Int, total: Int, marks: Int)? {
+        guard let label = testMarks[lessonKey(courseId: courseId, nodeId: testId)] else { return nil }
+        let parts = label.split(separator: "/")
+        guard parts.count == 2, let correct = Int(parts[0]), let total = Int(parts[1]), total > 0 else { return nil }
+        return (correct, total, SkillTestCatalog.marks(correct: correct, total: total))
+    }
+
+    func recordTest(courseId: String, testId: String, correct: Int, total: Int) {
+        let key = lessonKey(courseId: courseId, nodeId: testId)
+        let previous = testResult(courseId: courseId, testId: testId)?.correct ?? -1
+        if correct >= previous {
+            testMarks[key] = "\(correct)/\(total)"
+        }
+        persist()
+    }
+
+    func isBlockTestCleared(courseId: String, test: BlockSkillTest) -> Bool {
+        isLessonCompleted(courseId: courseId, nodeId: test.nodeId)
     }
 
     func scorePair(courseId: String, nodeId: String) -> (correct: Int, total: Int)? {
@@ -291,6 +316,15 @@ final class GameStore: ObservableObject {
         for unit in units where unit.index < startUnit {
             markLessonsCleared(courseId: courseId, nodeIds: unit.nodes.map(\.id), stars: 1)
         }
+        for test in SkillTestCatalog.blockTests where test.afterLessonCount < startUnit {
+            markLessonsCleared(courseId: courseId, nodeIds: [test.nodeId], stars: 1)
+        }
+        for exam in ModuleExamCatalog.exams {
+            guard let last = exam.practices.last,
+                  let lastIndex = PracticePathCatalog.practices.firstIndex(where: { $0.id == last.id }),
+                  lastIndex + 1 < startUnit else { continue }
+            markLessonsCleared(courseId: courseId, nodeIds: [exam.nodeId], stars: 1)
+        }
     }
 
     /// Older saves stored several lessons inside one city. A finished lesson now clears that city.
@@ -426,6 +460,7 @@ final class GameStore: ObservableObject {
         defaults.set(Array(completedLessons), forKey: lessonsKey)
         defaults.set(lessonStars, forKey: starsKey)
         defaults.set(lessonScores, forKey: scoresKey)
+        defaults.set(testMarks, forKey: testMarksKey)
         defaults.set(lastPracticeDay, forKey: lastDayKey)
         defaults.set(dailyLessonDone, forKey: dailyLessonKey)
         defaults.set(dailySpeakCount, forKey: dailySpeakKey)

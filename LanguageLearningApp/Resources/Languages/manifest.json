@@ -5,9 +5,9 @@
     "flagEmoji": "🇬🇧",
     "institute": "LinguaPath English",
     "framework": "CEFR Pre-A1 → C2",
-    "description": "Module course in English: city modules from letters to debate, each with a final test.",
+    "description": "Practice course in English: alphabets to debate, grouped by A1 through C2.",
     "fileName": "ielts_english.json",
-    "weekCount": 11
+    "weekCount": 24
   },
   {
     "id": "spanish",
@@ -15,9 +15,9 @@
     "flagEmoji": "🇪🇸",
     "institute": "LinguaPath Spanish",
     "framework": "CEFR Pre-A1 → C2",
-    "description": "Module course in Spanish: city modules from letters to debate, each with a final test.",
+    "description": "Practice course in Spanish: alphabets to debate, grouped by A1 through C2.",
     "fileName": "spanish.json",
-    "weekCount": 11
+    "weekCount": 24
   },
   {
     "id": "french",
@@ -25,9 +25,9 @@
     "flagEmoji": "🇫🇷",
     "institute": "LinguaPath French",
     "framework": "CEFR Pre-A1 → C2",
-    "description": "Module course in French: city modules from letters to debate, each with a final test.",
+    "description": "Practice course in French: alphabets to debate, grouped by A1 through C2.",
     "fileName": "french.json",
-    "weekCount": 11
+    "weekCount": 24
   },
   {
     "id": "german",
@@ -35,9 +35,9 @@
     "flagEmoji": "🇩🇪",
     "institute": "LinguaPath German",
     "framework": "CEFR Pre-A1 → C2",
-    "description": "Module course in German: city modules from letters to debate, each with a final test.",
+    "description": "Practice course in German: alphabets to debate, grouped by A1 through C2.",
     "fileName": "german.json",
-    "weekCount": 11
+    "weekCount": 24
   },
   {
     "id": "swedish",
@@ -45,8 +45,8 @@
     "flagEmoji": "🇸🇪",
     "institute": "LinguaPath Swedish",
     "framework": "CEFR Pre-A1 → C2",
-    "description": "Module course in Swedish: city modules from letters to debate, each with a final test.",
+    "description": "Practice course in Swedish: alphabets to debate, grouped by A1 through C2.",
     "fileName": "swedish.json",
-    "weekCount": 11
+    "weekCount": 24
   }
 ]

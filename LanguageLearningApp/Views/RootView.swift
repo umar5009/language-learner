@@ -9,22 +9,16 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            Group {
-                if profile.hasCompletedOnboarding, let courseId = profile.selectedCourseId {
-                    MainTabView(courseId: courseId)
-                } else {
-                    OnboardingView()
-                }
-            }
-
             if showLaunch {
                 LaunchView {
                     withAnimation(.easeInOut(duration: 0.35)) {
                         showLaunch = false
                     }
                 }
-                .transition(.opacity)
-                .zIndex(1)
+            } else if profile.hasCompletedOnboarding, let courseId = profile.selectedCourseId {
+                MainTabView(courseId: courseId)
+            } else {
+                OnboardingView()
             }
         }
         .fontDesign(.rounded)

@@ -4,6 +4,8 @@ struct StageCelebrationView: View {
     let scoreText: String
     let xpText: String
     var gemText: String? = nil
+    var marksText: String? = nil
+    var celebrationTitle: String = "Lesson Complete!"
     let streak: Int
     let streakIncreased: Bool
     let showChest: Bool
@@ -239,7 +241,7 @@ struct StageCelebrationView: View {
 
             HStack(spacing: 8) {
                 titleBurst
-                Text("Lesson Complete!")
+                Text(celebrationTitle)
                     .font(.system(size: 34, weight: .heavy, design: .rounded))
                     .foregroundStyle(Color(red: 0.08, green: 0.28, blue: 0.32))
                     .minimumScaleFactor(0.7)
@@ -275,6 +277,14 @@ struct StageCelebrationView: View {
                     .font(.system(size: 22, weight: .bold, design: .rounded))
                     .foregroundStyle(Color(red: 0.08, green: 0.28, blue: 0.32))
                     .padding(.top, 2)
+                    .opacity(titleIn ? 1 : 0)
+            }
+
+            if let marksText {
+                Text(marksText)
+                    .font(.system(size: 24, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Color(red: 0.08, green: 0.28, blue: 0.32))
+                    .padding(.top, 4)
                     .opacity(titleIn ? 1 : 0)
             }
 
